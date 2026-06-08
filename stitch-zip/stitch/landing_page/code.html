@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InnovatorOS | The AI OS for Student Innovation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #000000;
+            color: #e3e2e2;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(18, 18, 18, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid #2A2A2A;
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.2);
+        }
+        .neon-glow-hover:hover {
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.4);
+        }
+        .pulse-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #39ff14;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #39ff14;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .gradient-text {
+            background: linear-gradient(180deg, #FFFFFF 0%, #39ff14 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "on-secondary-fixed-variant": "#474747",
+                "on-error": "#690005",
+                "on-primary-fixed-variant": "#095300",
+                "on-primary-container": "#107100",
+                "on-tertiary-fixed": "#1c1b1b",
+                "tertiary-fixed": "#e5e2e1",
+                "on-tertiary": "#313030",
+                "on-secondary-container": "#b5b5b5",
+                "secondary-container": "#474747",
+                "tertiary-fixed-dim": "#c8c6c5",
+                "surface-container-lowest": "#0d0e0f",
+                "surface-bright": "#383939",
+                "on-secondary-fixed": "#1b1b1b",
+                "primary": "#efffe3",
+                "primary-container": "#39ff14",
+                "on-background": "#e3e2e2",
+                "inverse-surface": "#e3e2e2",
+                "on-surface": "#e3e2e2",
+                "error": "#ffb4ab",
+                "on-tertiary-container": "#626161",
+                "on-secondary": "#303030",
+                "primary-fixed-dim": "#2ae500",
+                "surface-dim": "#121414",
+                "surface-tint": "#2ae500",
+                "secondary": "#c6c6c6",
+                "on-error-container": "#ffdad6",
+                "surface-container-high": "#292a2a",
+                "surface-container": "#1e2020",
+                "surface-container-highest": "#343535",
+                "on-surface-variant": "#baccb0",
+                "tertiary-container": "#e0dddc",
+                "surface-variant": "#343535",
+                "on-primary": "#053900",
+                "on-tertiary-fixed-variant": "#474646",
+                "primary-fixed": "#79ff5b",
+                "error-container": "#93000a",
+                "background": "#121414",
+                "outline": "#85967c",
+                "secondary-fixed": "#e2e2e2",
+                "surface": "#121414",
+                "tertiary": "#fdf9f9",
+                "on-primary-fixed": "#022100",
+                "inverse-primary": "#106e00",
+                "outline-variant": "#3c4b35",
+                "inverse-on-surface": "#2f3131",
+                "secondary-fixed-dim": "#c6c6c6",
+                "surface-container-low": "#1a1c1c"
+              },
+              "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+              },
+              "spacing": {
+                "margin-desktop": "40px",
+                "margin-mobile": "16px",
+                "unit": "4px",
+                "gutter": "24px",
+                "container-max": "1440px"
+              },
+              "fontFamily": {
+                "headline-md": ["Geist"],
+                "display-lg": ["Geist"],
+                "headline-lg-mobile": ["Geist"],
+                "body-lg": ["Geist"],
+                "body-sm": ["Geist"],
+                "button": ["Geist"],
+                "mono-label": ["JetBrains Mono"],
+                "headline-lg": ["Geist"]
+              },
+              "fontSize": {
+                "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "button": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                "mono-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-background/70 backdrop-blur-xl border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="terminal">terminal</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold tracking-tighter text-primary">InnovatorOS</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-body-sm text-body-sm text-primary font-bold hover:text-primary transition-colors duration-200" href="#">Dashboard</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Agents</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Projects</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="hidden md:block font-button text-button px-4 py-2 border border-outline-variant rounded-lg text-on-surface hover:bg-surface-variant transition-colors">Login</button>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-sm" data-icon="person">person</span>
+</div>
+</div>
+</header>
+<main class="pt-16">
+<!-- Hero Section -->
+<section class="relative min-h-[795px] flex flex-col items-center justify-center text-center px-margin-mobile overflow-hidden">
+<!-- Decorative Glows -->
+<div class="absolute top-1/4 -left-20 w-96 h-96 bg-primary-container/10 blur-[120px] rounded-full"></div>
+<div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-primary-container/5 blur-[120px] rounded-full"></div>
+<div class="max-w-4xl z-10">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary-container/30 bg-primary-container/5 mb-6">
+<span class="pulse-dot"></span>
+<span class="font-mono-label text-mono-label text-primary uppercase tracking-widest">Now in Beta v1.0.4</span>
+</div>
+<h1 class="font-display-lg text-[40px] md:text-display-lg leading-tight mb-6">
+                    The AI Operating System for <span class="gradient-text">Student Innovation</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-10">
+                    Transform ideas into impactful projects through AI-powered problem discovery, validation, innovation, and execution.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="font-button text-button bg-primary-container text-on-primary px-8 py-4 rounded-xl font-bold flex items-center justify-center gap-2 neon-glow-hover transition-all active:scale-95">
+                        Start Building
+                        <span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+</button>
+<button class="font-button text-button border border-outline-variant text-on-surface px-8 py-4 rounded-xl font-medium hover:bg-surface-variant transition-all active:scale-95">
+                        Explore Problems
+                    </button>
+</div>
+</div>
+<!-- Dashboard Preview -->
+<div class="mt-20 w-full max-w-5xl px-4">
+<div class="glass-card rounded-t-2xl p-2 border-b-0 shadow-2xl relative">
+<div class="flex gap-1.5 mb-2 ml-2">
+<div class="w-3 h-3 rounded-full bg-red-500/50"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
+<div class="w-3 h-3 rounded-full bg-green-500/50"></div>
+</div>
+<img alt="InnovatorOS Interface" class="w-full rounded-lg opacity-80" data-alt="A sophisticated dark mode dashboard interface for a high-tech AI operating system. The screen shows complex data visualizations, monospaced code snippets, and glowing neon green progress bars. The background is a deep charcoal black, while the UI elements have a frosted glass effect with thin, sharp borders. The aesthetic is clean, professional, and futuristic, reminiscent of a specialized developer tool or advanced mission control center." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdFNBQTSUJNIkEE2kU8hgVoThvUjs0I7NHB49AU8O09VgAwDAzweXnKglmoFk0VxUIZI5Sq2mtTKupgbpjr3K-Tm_xiRuydL8ET-L53gyXirob7ojAjgiHRzA4Flhr3NzWyddtRxKEuDkZA0pSVe3Afx60kkPu4JYl97_bJjPdqqLCO8lJi8G0VYq-XcL8EDzmCIqE47RcMmhX-_RFIkyPAPjyHkr5K9n_nspyTYqOWY1ZxApQITHeDVjsXbnkQ0zMYCNVRDeQILvx"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent pointer-events-none"></div>
+</div>
+</div>
+</section>
+<!-- Problem Statement -->
+<section class="py-24 px-margin-mobile max-w-container-max mx-auto text-center">
+<div class="max-w-3xl mx-auto">
+<span class="font-mono-label text-mono-label text-primary-container uppercase mb-4 block tracking-widest">The Challenge</span>
+<h2 class="font-headline-lg text-headline-lg mb-6">Bridging the Innovation Gap</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                    Most student projects fail not because of a lack of effort, but due to solving the wrong problems. InnovatorOS uses advanced AI agents to ensure your technical skills are applied to real-world pain points that matter.
+                </p>
+</div>
+</section>
+<!-- How It Works (Bento-ish Grid) -->
+<section class="py-24 px-margin-mobile max-w-container-max mx-auto">
+<h2 class="font-headline-lg text-headline-lg text-center mb-16">The AI-Guided Workflow</h2>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<!-- Step 1 -->
+<div class="glass-card p-8 rounded-xl flex flex-col h-full border-primary-container/10">
+<div class="w-12 h-12 rounded-lg bg-primary-container/10 flex items-center justify-center text-primary-container mb-6">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3">Discovery</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex-grow">AI scans industry trends and user feedback to surface unaddressed problems.</p>
+</div>
+<!-- Step 2 -->
+<div class="glass-card p-8 rounded-xl flex flex-col h-full border-primary-container/10">
+<div class="w-12 h-12 rounded-lg bg-primary-container/10 flex items-center justify-center text-primary-container mb-6">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3">Validation</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex-grow">Automated logic testing and market sizing to confirm your idea's potential.</p>
+</div>
+<!-- Step 3 -->
+<div class="glass-card p-8 rounded-xl flex flex-col h-full border-primary-container/10">
+<div class="w-12 h-12 rounded-lg bg-primary-container/10 flex items-center justify-center text-primary-container mb-6">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3">Innovation</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex-grow">Generative agents assist in technical architecture and feature prioritization.</p>
+</div>
+<!-- Step 4 -->
+<div class="glass-card p-8 rounded-xl flex flex-col h-full border-primary-container/10">
+<div class="w-12 h-12 rounded-lg bg-primary-container/10 flex items-center justify-center text-primary-container mb-6">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3">Execution</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex-grow">Seamless roadmap generation and CI/CD integration for rapid deployment.</p>
+</div>
+</div>
+</section>
+<!-- AI Agents Overview -->
+<section class="py-24 px-margin-mobile bg-surface-container-low/30 overflow-hidden">
+<div class="max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row gap-12 items-center">
+<div class="md:w-1/2">
+<span class="font-mono-label text-mono-label text-primary-container uppercase mb-4 block tracking-widest">Our Intelligence Layer</span>
+<h2 class="font-headline-lg text-headline-lg mb-8">Specialized AI Agents for Every Stage</h2>
+<div class="space-y-6">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary-container mt-1" data-icon="psychology">psychology</span>
+<div>
+<h4 class="font-headline-md text-headline-md text-[18px]">Intelligence Agent</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Synthesizes data from academic papers and market reports.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary-container mt-1" data-icon="shield">shield</span>
+<div>
+<h4 class="font-headline-md text-headline-md text-[18px]">Validation Guard</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Stress-tests project assumptions against real-world constraints.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary-container mt-1" data-icon="code">code</span>
+<div>
+<h4 class="font-headline-md text-headline-md text-[18px]">Architect Agent</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Generates scalable system designs and database schemas.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="md:w-1/2 relative">
+<div class="relative z-10 glass-card p-4 rounded-2xl overflow-hidden shadow-2xl">
+<img alt="AI Core Illustration" class="w-full rounded-xl filter grayscale hover:grayscale-0 transition-all duration-700" data-alt="A futuristic close-up of a central processing unit glowing with intricate neon green circuits and light paths. The visual style is dark, sleek, and high-contrast, symbolizing deep artificial intelligence. Floating holographic data points and neural network nodes surround the core in a dark, infinite space. The image conveys a mood of high intelligence, precision, and power, utilizing a strict black and electric green color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnKviT_azd0mUQAyiAHFtGImgzG1zE2wwd4y6ZOpRJrL1y-otNy_JaYMWsR-obPDEPFvcCBCpoWygZcqDCho68wxxtYk261L1wP2PWnHxfjIGKDKuWfnUGSVmXn6Nd_hLeSH3KHVncTmFjKcLj-QIysUBgdYox197tD2-QQNHvGQ_OzohSYeErAXxsGbIFvrrdxF-CH_EZ2QhVKtOm4aaH4nTSgLQAlOecsuS5I_CJdYfzvjERd3j-LKtNmV7fRQdMKzx1sU1IgPdZ"/>
+</div>
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-primary-container/20 rounded-full blur-[60px]"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-32 px-margin-mobile text-center">
+<div class="max-w-2xl mx-auto glass-card p-12 rounded-3xl border-primary-container/20 neon-glow">
+<h2 class="font-headline-lg text-headline-lg mb-6">Ready to lead the next wave of innovation?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10">
+                    Join over 5,000+ student innovators who are building the future with AI.
+                </p>
+<button class="font-button text-button bg-primary-container text-on-primary px-10 py-5 rounded-xl font-extrabold text-lg flex items-center justify-center gap-3 mx-auto neon-glow-hover transition-all active:scale-95">
+                    Launch Your First Project
+                    <span class="material-symbols-outlined" data-icon="rocket">rocket</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low pt-20 pb-12 px-margin-mobile border-t border-outline-variant">
+<div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+<div class="md:col-span-1">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="terminal">terminal</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">InnovatorOS</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                    The platform designed to empower students with technical tools and AI strategic insights.
+                </p>
+</div>
+<div>
+<h5 class="font-mono-label text-mono-label text-primary uppercase mb-6 tracking-widest">Platform</h5>
+<ul class="space-y-4 font-body-sm text-body-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Agents Library</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Project Vault</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">API Documentation</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-mono-label text-mono-label text-primary uppercase mb-6 tracking-widest">Community</h5>
+<ul class="space-y-4 font-body-sm text-body-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Showcase</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Forums</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Hackathons</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-mono-label text-mono-label text-primary uppercase mb-6 tracking-widest">Legal</h5>
+<ul class="space-y-4 font-body-sm text-body-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Cookie Policy</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-6 pt-8 border-t border-outline-variant">
+<p class="font-mono-label text-mono-label text-on-surface-variant">© 2024 InnovatorOS. All rights reserved.</p>
+<div class="font-mono-label text-mono-label text-primary font-bold uppercase tracking-[0.2em]">
+                Discover. Validate. Innovate. Execute.
+            </div>
+</div>
+</footer>
+<!-- Mobile Navigation Shell -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe h-20 bg-surface-container/80 backdrop-blur-xl border-t border-outline-variant shadow-2xl">
+<a class="flex flex-col items-center justify-center text-primary font-bold bg-primary-container/20 rounded-xl px-3 py-1 scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-mono-label text-mono-label">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50" href="#">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+<span class="font-mono-label text-mono-label">Agents</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50" href="#">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+<span class="font-mono-label text-mono-label">Projects</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50" href="#">
+<span class="material-symbols-outlined" data-icon="folder_special">folder_special</span>
+<span class="font-mono-label text-mono-label">Vault</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-mono-label text-mono-label">AI</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions and subtle glow tracking
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            // Subtle perspective shift on hero imagery could go here
+            // But for now, we'll keep it simple for performance
+        });
+
+        // Scroll reveal logic
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section > div').forEach(el => {
+            el.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+    </script>
+</body></html>

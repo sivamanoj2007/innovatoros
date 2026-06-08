@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(18, 20, 20, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid #3c4b35;
+        }
+        .neon-glow:hover {
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+        }
+        .scanning-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #39ff14;
+            box-shadow: 0 0 10px #39ff14;
+            animation: scan 2s linear infinite;
+            display: none;
+        }
+        @keyframes scan {
+            0% { top: 0; opacity: 0; }
+            50% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        .pulse-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #39ff14;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            box-shadow: 0 0 8px #39ff14;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.9); opacity: 0.7; }
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #121414; }
+        ::-webkit-scrollbar-thumb { background: #3c4b35; border-radius: 10px; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#39ff14",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "surface-tint": "#2ae500",
+                        "tertiary-fixed": "#e5e2e1",
+                        "surface-container-highest": "#343535",
+                        "primary": "#efffe3",
+                        "on-primary-container": "#107100",
+                        "surface-container": "#1e2020",
+                        "on-secondary": "#303030",
+                        "background": "#121414",
+                        "surface-container-low": "#1a1c1c",
+                        "outline": "#85967c",
+                        "tertiary-container": "#e0dddc",
+                        "surface-variant": "#343535",
+                        "surface-dim": "#121414",
+                        "secondary": "#c6c6c6",
+                        "on-primary-fixed": "#022100",
+                        "inverse-surface": "#e3e2e2",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed": "#1b1b1b",
+                        "on-primary": "#053900",
+                        "on-surface-variant": "#baccb0",
+                        "on-tertiary-container": "#626161",
+                        "on-surface": "#e3e2e2",
+                        "on-primary-fixed-variant": "#095300",
+                        "inverse-primary": "#106e00",
+                        "primary-fixed": "#79ff5b",
+                        "on-tertiary-fixed-variant": "#474646",
+                        "inverse-on-surface": "#2f3131",
+                        "surface-container-high": "#292a2a",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-error": "#690005",
+                        "secondary-container": "#474747",
+                        "on-tertiary": "#313030",
+                        "error": "#ffb4ab",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "surface-bright": "#383939",
+                        "on-secondary-container": "#b5b5b5",
+                        "tertiary": "#fdf9f9",
+                        "on-secondary-fixed-variant": "#474747",
+                        "on-background": "#e3e2e2",
+                        "primary-fixed-dim": "#2ae500",
+                        "outline-variant": "#3c4b35",
+                        "secondary-fixed": "#e2e2e2",
+                        "surface-container-lowest": "#0d0e0f",
+                        "surface": "#121414"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "40px",
+                        "container-max": "1440px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "button": ["Geist"],
+                        "mono-label": ["JetBrains Mono"],
+                        "headline-md": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "body-sm": ["Geist"],
+                        "body-lg": ["Geist"],
+                        "display-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "button": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "mono-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-lg min-h-screen selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top AppBar Shell -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-background/70 backdrop-blur-xl border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="terminal">terminal</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold tracking-tighter text-primary">InnovatorOS</span>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex gap-8">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Dashboard</a>
+<a class="font-body-sm text-body-sm text-primary font-bold" href="#">Agents</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Projects</a>
+</nav>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A clean, high-resolution 3D avatar profile picture of a young professional innovator in a futuristic digital environment. The lighting is soft and cyber-cool with neon green highlights reflecting on a dark, minimalist background. The style is sharp, modern, and aligned with a technical software developer aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCB59dUseTdTgK8Ei3Xg1u1qfD8aHrolG1KS7g0UWLbZ0j-6ay0D2LKLxAZcsGswchrAUCCNVcZLMmCaKuaoSqogfteC1N6j5M1vQgkED6Pn2B1Ruf-silawMxzkI8ydvOn21z4yUIszvNskyb6ZFOhaiYd9YxmUTw4RmxSyqNGz04sjfv6ZmgULeJo6A9vvbirH65jqsreCxILaASPv3nlTJbMY7UauQdO0mP1qRvRCnrhTZDoldUewU-pwX81dEtKyUhqwOMEygC7"/>
+</div>
+</div>
+</header>
+<!-- Sidebar Navigation Shell -->
+<aside class="fixed left-0 top-0 h-full w-[240px] z-40 bg-surface-container dark:bg-surface-container border-r border-outline-variant hidden md:flex flex-col pt-20">
+<div class="px-6 mb-8 flex flex-col gap-1">
+<span class="font-headline-md text-headline-md text-primary">InnovatorOS</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">AI Innovation OS</span>
+</div>
+<nav class="flex-1 px-4 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-sm text-body-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-primary font-bold rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-body-sm text-body-sm">Agents</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span class="font-body-sm text-body-sm">Projects</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined" data-icon="library_books">library_books</span>
+<span class="font-body-sm text-body-sm">Resources</span>
+</a>
+</nav>
+<div class="p-6 border-t border-outline-variant">
+<div class="flex items-center justify-between font-mono-label text-mono-label text-on-surface-variant">
+<span>v1.0.4</span>
+<span class="pulse-dot"></span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:pl-[240px] pt-16 pb-24 md:pb-8 min-h-screen">
+<div class="max-w-5xl mx-auto px-6 py-8">
+<!-- Header Section -->
+<div class="mb-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
+<div class="flex items-center gap-2 mb-2">
+<span class="font-mono-label text-mono-label text-primary-container px-2 py-0.5 border border-primary-container/30 rounded uppercase">Active Agent</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-background mb-2">Problem Discovery Agent</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-2xl">Leverage LLM-driven research to pinpoint high-impact inefficiencies across technical and industrial domains tailored to your expertise.</p>
+</div>
+<!-- Discovery Form -->
+<section class="glass-card rounded-xl p-8 mb-12 relative overflow-hidden">
+<div class="scanning-line" id="scanningLine"></div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Column 1 -->
+<div class="space-y-6">
+<div>
+<label class="block font-mono-label text-mono-label text-on-surface-variant mb-2 uppercase tracking-wider">Year of Study</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 text-primary focus:border-primary-container focus:ring-0 transition-all font-body-sm outline-none" placeholder="e.g. 3" type="number"/>
+</div>
+<div>
+<label class="block font-mono-label text-mono-label text-on-surface-variant mb-2 uppercase tracking-wider">Preferred Domain</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 text-primary focus:border-primary-container focus:ring-0 transition-all font-body-sm outline-none appearance-none cursor-pointer">
+<option>Sustainability</option>
+<option>Healthcare Tech</option>
+<option>Fintech Infrastructure</option>
+<option>Logistics &amp; Supply Chain</option>
+<option>EdTech Solutions</option>
+</select>
+</div>
+</div>
+<!-- Column 2 -->
+<div class="space-y-6">
+<div>
+<label class="block font-mono-label text-mono-label text-on-surface-variant mb-2 uppercase tracking-wider">Interests</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 text-primary focus:border-primary-container focus:ring-0 transition-all font-body-sm outline-none" placeholder="e.g. Clean Energy, Automation" type="text"/>
+</div>
+<div>
+<label class="block font-mono-label text-mono-label text-on-surface-variant mb-2 uppercase tracking-wider">Skills (Multi-select)</label>
+<div class="flex flex-wrap gap-2 p-2 bg-surface-container-lowest border border-outline-variant rounded-lg min-h-[50px]">
+<span class="bg-primary-container/10 text-primary-container text-[10px] font-mono-label px-2 py-1 rounded flex items-center gap-1 border border-primary-container/20">
+                                    Python <span class="material-symbols-outlined text-[12px] cursor-pointer" data-icon="close">close</span>
+</span>
+<span class="bg-primary-container/10 text-primary-container text-[10px] font-mono-label px-2 py-1 rounded flex items-center gap-1 border border-primary-container/20">
+                                    Machine Learning <span class="material-symbols-outlined text-[12px] cursor-pointer" data-icon="close">close</span>
+</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm text-primary p-0 ml-2 placeholder:text-outline-variant" placeholder="Add skill..." type="text"/>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-10 flex justify-center">
+<button class="bg-primary-container text-on-primary-container font-button text-button px-12 py-4 rounded-full flex items-center gap-3 neon-glow transition-all active:scale-95 group" id="discoverBtn" onclick="simulateScan()">
+<span class="material-symbols-outlined group-hover:rotate-180 transition-transform duration-500" data-icon="bolt">bolt</span>
+                        DISCOVER PROBLEMS
+                    </button>
+</div>
+</section>
+<!-- Results Section -->
+<section class="space-y-6" id="resultsSection">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-headline-md text-headline-md text-on-background flex items-center gap-2">
+                        Research Results
+                        <span class="text-on-surface-variant font-mono-label text-mono-label bg-surface-container-high px-2 py-1 rounded">3 Found</span>
+</h2>
+<div class="flex gap-2">
+<button class="p-2 border border-outline-variant rounded-lg hover:border-primary-container transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="sort">sort</span>
+</button>
+</div>
+</div>
+<!-- Problem Card 1 -->
+<div class="glass-card rounded-xl p-6 hover:border-primary-container transition-all group flex flex-col md:flex-row gap-6">
+<div class="w-full md:w-48 h-32 rounded-lg bg-surface-container-highest flex-shrink-0 overflow-hidden border border-outline-variant">
+<img alt="Solar Farm" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity" data-alt="A wide-angle, cinematic photograph of a futuristic solar panel farm integrated with high-tech sensors and glowing blue LED data lines under a moody, indigo twilight sky. The scene is sharp, technical, and clean, featuring dark metallic textures and vibrant neon accents consistent with an AI-driven energy management interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLwlHVaSwTqNA5QOtrXDii8wbeKFQgjlQJ8RgspdfRpVd3pWIAhh3juX_DqMzdqqxKvp2toHNAqt5iBxGg9MOnfiL7c1NSkbPVamZEcmdUxoravIJcQEiM_dV_25xTn_c0QgN4cQDIapMl3k-StEX8aED-toaB2R5FTbFwp5iB14aE74KbpPLSDq9ALtPCK1BN-wZRw02VfGlcJxwncaRaYcSfn1eLIDIMGmsImNj6QSpiHhUEIqooMg3auYuCLB06m5gHZJHniKhQ"/>
+</div>
+<div class="flex-1">
+<div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+<div>
+<span class="font-mono-label text-mono-label text-primary-container bg-primary-container/10 px-2 py-0.5 rounded border border-primary-container/20 uppercase tracking-tighter">Sustainability</span>
+<h3 class="font-headline-md text-headline-md text-on-background mt-1">Inefficient Solar Grid Management</h3>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-right">
+<p class="font-mono-label text-[10px] text-on-surface-variant uppercase">Impact Score</p>
+<span class="text-primary-container font-bold font-mono-label uppercase">High</span>
+</div>
+<div class="w-[1px] h-8 bg-outline-variant"></div>
+<div class="w-32">
+<p class="font-mono-label text-[10px] text-on-surface-variant uppercase mb-1">Difficulty</p>
+<div class="h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[75%]"></div>
+</div>
+</div>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-4">Current decentralized energy systems lack real-time predictive load-balancing, causing 15% energy waste during peak surges in residential microgrids.</p>
+<div class="flex items-center justify-between flex-wrap gap-4">
+<div class="flex gap-2">
+<span class="bg-surface-container-high text-on-surface-variant font-mono-label text-[10px] px-2 py-1 rounded border border-outline-variant">Python</span>
+<span class="bg-surface-container-high text-on-surface-variant font-mono-label text-[10px] px-2 py-1 rounded border border-outline-variant">IoT</span>
+<span class="bg-surface-container-high text-on-surface-variant font-mono-label text-[10px] px-2 py-1 rounded border border-outline-variant">TensorFlow</span>
+</div>
+<button class="font-button text-button text-primary border border-primary/20 px-6 py-2 rounded-lg hover:bg-primary/10 transition-all flex items-center gap-2">
+                                View Details
+                                <span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Problem Card 2 -->
+<div class="glass-card rounded-xl p-6 hover:border-primary-container transition-all group flex flex-col md:flex-row gap-6">
+<div class="w-full md:w-48 h-32 rounded-lg bg-surface-container-highest flex-shrink-0 overflow-hidden border border-outline-variant">
+<img alt="Supply Chain Analytics" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity" data-alt="A detailed digital visualization of global shipping routes and supply chain nodes represented by glowing orange and white data points on a dark, matte black world map background. The aesthetic is ultra-modern, featuring sharp geometric overlays and thin grid lines, reflecting high-end logistics and technical analysis tools." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCP8vUwNiHU-7uK-nvyM_m-1SrQ-tVNYyjk1tlWJM_g98eVBmqjBd9yJKk4Np7UwHLzzkMKAy8caffcdyuHKgH2umsxlowgHgI5gtMXKBWRL5rejWkWPKH7-R-puPy3HukwhimyosQH9YFGr0RXwJliGO0pR0ZEXdGtkC4_a_Gn2mQJC-iIvLdjnD_z37-4BsWm5ZDdTUM6Q93ZahKqbnPNFOOwb7RDptqxUEdxjXDo5qcUNtQLmb37twcci7zcSIu23v_OkUeq0vt"/>
+</div>
+<div class="flex-1">
+<div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+<div>
+<span class="font-mono-label text-mono-label text-secondary bg-secondary-container/20 px-2 py-0.5 rounded border border-secondary-container/40 uppercase tracking-tighter">Logistics</span>
+<h3 class="font-headline-md text-headline-md text-on-background mt-1">Last-Mile Bottleneck Detection</h3>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-right">
+<p class="font-mono-label text-[10px] text-on-surface-variant uppercase">Impact Score</p>
+<span class="text-on-surface-variant font-bold font-mono-label uppercase">Med</span>
+</div>
+<div class="w-[1px] h-8 bg-outline-variant"></div>
+<div class="w-32">
+<p class="font-mono-label text-[10px] text-on-surface-variant uppercase mb-1">Difficulty</p>
+<div class="h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[40%]"></div>
+</div>
+</div>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-4">Inconsistent data logging between international carriers and local courier services results in opaque delivery windows and high insurance premiums for transit.</p>
+<div class="flex items-center justify-between flex-wrap gap-4">
+<div class="flex gap-2">
+<span class="bg-surface-container-high text-on-surface-variant font-mono-label text-[10px] px-2 py-1 rounded border border-outline-variant">Data Viz</span>
+<span class="bg-surface-container-high text-on-surface-variant font-mono-label text-[10px] px-2 py-1 rounded border border-outline-variant">API Dev</span>
+</div>
+<button class="font-button text-button text-primary border border-primary/20 px-6 py-2 rounded-lg hover:bg-primary/10 transition-all flex items-center gap-2">
+                                View Details
+                                <span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Problem Card 3 -->
+<div class="glass-card rounded-xl p-6 hover:border-primary-container transition-all group flex flex-col md:flex-row gap-6">
+<div class="w-full md:w-48 h-32 rounded-lg bg-surface-container-highest flex-shrink-0 overflow-hidden border border-outline-variant">
+<img alt="Healthcare AI" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity" data-alt="A clean, clinical 3D render of a futuristic medical laboratory with glowing green DNA helices and holographic patient data screens. The atmosphere is professional and sterile, illuminated by soft cool white and neon green light, highlighting the intersection of advanced biology and computer science in a dark minimalist setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAucvWlIgcAXH0nSKQXKFaDrMmWXTa4qsDOAysKDSGy4YDHZiI00cVyIBgoBcCt1XRjwHSpTewVd5LdqJljyoRI8CZgXgreprFnlFHH8sLvG3RjCPW-lVSPT9JOd4fy0I79Z44bEzHZl8AK0-uDaOnDUprxB9mBus0BUPWj4O7CLCiqIftGqTWg7Cl-nsFRJUHtR3mHeWUZy8bswlruBkkR7D0zqRg63Y_FUIpnuI6qUiCzT2OS1McbLEwIOaC6rt8b26ojc1jWFVVe"/>
+</div>
+<div class="flex-1">
+<div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+<div>
+<span class="font-mono-label text-mono-label text-primary-container bg-primary-container/10 px-2 py-0.5 rounded border border-primary-container/20 uppercase tracking-tighter">Healthcare Tech</span>
+<h3 class="font-headline-md text-headline-md text-on-background mt-1">Clinical Trial Recruitment Friction</h3>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-right">
+<p class="font-mono-label text-[10px] text-on-surface-variant uppercase">Impact Score</p>
+<span class="text-primary-container font-bold font-mono-label uppercase">High</span>
+</div>
+<div class="w-[1px] h-8 bg-outline-variant"></div>
+<div class="w-32">
+<p class="font-mono-label text-[10px] text-on-surface-variant uppercase mb-1">Difficulty</p>
+<div class="h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[90%]"></div>
+</div>
+</div>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-4">A high dropout rate in Phase II clinical trials is currently attributed to poor mobile engagement and cumbersome symptom reporting interfaces for participants.</p>
+<div class="flex items-center justify-between flex-wrap gap-4">
+<div class="flex gap-2">
+<span class="bg-surface-container-high text-on-surface-variant font-mono-label text-[10px] px-2 py-1 rounded border border-outline-variant">UX Design</span>
+<span class="bg-surface-container-high text-on-surface-variant font-mono-label text-[10px] px-2 py-1 rounded border border-outline-variant">React Native</span>
+<span class="bg-surface-container-high text-on-surface-variant font-mono-label text-[10px] px-2 py-1 rounded border border-outline-variant">HIPAA Compliance</span>
+</div>
+<button class="font-button text-button text-primary border border-primary/20 px-6 py-2 rounded-lg hover:bg-primary/10 transition-all flex items-center gap-2">
+                                View Details
+                                <span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Mobile Bottom Navigation Shell -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe h-20 bg-surface-container/80 backdrop-blur-xl border-t border-outline-variant md:hidden">
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 px-3 py-1 rounded-xl transition-all">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-mono-label text-[10px] mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary font-bold bg-primary-container/20 rounded-xl px-4 py-2 transition-all">
+<span class="material-symbols-outlined" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-mono-label text-[10px] mt-1">Agents</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 px-3 py-1 rounded-xl transition-all">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+<span class="font-mono-label text-[10px] mt-1">Projects</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 px-3 py-1 rounded-xl transition-all">
+<span class="material-symbols-outlined" data-icon="folder_special">folder_special</span>
+<span class="font-mono-label text-[10px] mt-1">Vault</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 px-3 py-1 rounded-xl transition-all">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-mono-label text-[10px] mt-1">AI</span>
+</button>
+</nav>
+<script>
+        function simulateScan() {
+            const btn = document.getElementById('discoverBtn');
+            const line = document.getElementById('scanningLine');
+            const results = document.getElementById('resultsSection');
+            
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin" data-icon="refresh">refresh</span> ANALYZING ECOSYSTEM...';
+            btn.classList.add('opacity-80', 'scale-95');
+            line.style.display = 'block';
+            results.style.opacity = '0.4';
+            results.style.pointerEvents = 'none';
+
+            setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span> DISCOVERY COMPLETE';
+                btn.classList.remove('opacity-80', 'scale-95');
+                btn.classList.add('bg-primary-container', 'text-on-primary-container');
+                line.style.display = 'none';
+                results.style.opacity = '1';
+                results.style.pointerEvents = 'auto';
+                
+                // Revert button text after 3 seconds
+                setTimeout(() => {
+                    btn.innerHTML = '<span class="material-symbols-outlined group-hover:rotate-180 transition-transform duration-500" data-icon="bolt">bolt</span> DISCOVER PROBLEMS';
+                }, 3000);
+            }, 2500);
+        }
+    </script>
+</body></html>

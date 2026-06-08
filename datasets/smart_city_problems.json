@@ -1,0 +1,362 @@
+[
+  {
+    "id": "sc-1",
+    "title": "Intelligent Traffic Signal Coordination",
+    "text": "Intelligent Traffic Signal Coordination requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Intelligent Traffic Signal Coordination",
+      "domain": "Smart City",
+      "difficulty": "Medium",
+      "impact_score": 8.3,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Smart City Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "sc-2",
+    "title": "Public Transit Crowd Prediction",
+    "text": "Public Transit Crowd Prediction requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Public Transit Crowd Prediction",
+      "domain": "Smart City",
+      "difficulty": "Medium",
+      "impact_score": 8.6,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Smart City Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "sc-3",
+    "title": "Urban Air Quality Alert System",
+    "text": "Urban Air Quality Alert System requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Urban Air Quality Alert System",
+      "domain": "Smart City",
+      "difficulty": "High",
+      "impact_score": 8.9,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Smart City Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "sc-4",
+    "title": "Smart Streetlight Energy Optimization",
+    "text": "Smart Streetlight Energy Optimization requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Smart Streetlight Energy Optimization",
+      "domain": "Smart City",
+      "difficulty": "Medium",
+      "impact_score": 9.2,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Smart City Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "sc-5",
+    "title": "Emergency Response Dispatch Routing",
+    "text": "Emergency Response Dispatch Routing requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Emergency Response Dispatch Routing",
+      "domain": "Smart City",
+      "difficulty": "Medium",
+      "impact_score": 8.0,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Smart City Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "sc-6",
+    "title": "Parking Availability Prediction",
+    "text": "Parking Availability Prediction requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Parking Availability Prediction",
+      "domain": "Smart City",
+      "difficulty": "High",
+      "impact_score": 8.3,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Smart City Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "sc-7",
+    "title": "Waste Collection Route Intelligence",
+    "text": "Waste Collection Route Intelligence requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Waste Collection Route Intelligence",
+      "domain": "Smart City",
+      "difficulty": "Medium",
+      "impact_score": 8.6,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Smart City Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "sc-8",
+    "title": "Accessible Mobility Wayfinding",
+    "text": "Accessible Mobility Wayfinding requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Accessible Mobility Wayfinding",
+      "domain": "Smart City",
+      "difficulty": "Medium",
+      "impact_score": 8.9,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Smart City Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "sc-9",
+    "title": "City Assets Condition Monitoring",
+    "text": "City Assets Condition Monitoring requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "City Assets Condition Monitoring",
+      "domain": "Smart City",
+      "difficulty": "High",
+      "impact_score": 9.2,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Smart City Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "sc-10",
+    "title": "Pedestrian Safety Risk Alerts",
+    "text": "Pedestrian Safety Risk Alerts requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Pedestrian Safety Risk Alerts",
+      "domain": "Smart City",
+      "difficulty": "Medium",
+      "impact_score": 8.0,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Smart City Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "sc-11",
+    "title": "Shared Mobility Integration Hub",
+    "text": "Shared Mobility Integration Hub requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Shared Mobility Integration Hub",
+      "domain": "Smart City",
+      "difficulty": "Medium",
+      "impact_score": 8.3,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Smart City Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "sc-12",
+    "title": "City Service Request Prioritization",
+    "text": "City Service Request Prioritization requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "City Service Request Prioritization",
+      "domain": "Smart City",
+      "difficulty": "High",
+      "impact_score": 8.6,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Smart City Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "sc-13",
+    "title": "Urban Noise Mapping Insights",
+    "text": "Urban Noise Mapping Insights requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Urban Noise Mapping Insights",
+      "domain": "Smart City",
+      "difficulty": "Medium",
+      "impact_score": 8.9,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Smart City Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "sc-14",
+    "title": "Smart Grid Load Balancing",
+    "text": "Smart Grid Load Balancing requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Smart Grid Load Balancing",
+      "domain": "Smart City",
+      "difficulty": "Medium",
+      "impact_score": 9.2,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Smart City Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "sc-15",
+    "title": "Neighborhood Resource Discovery",
+    "text": "Neighborhood Resource Discovery requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Neighborhood Resource Discovery",
+      "domain": "Smart City",
+      "difficulty": "High",
+      "impact_score": 8.0,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Smart City Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "sc-16",
+    "title": "Digital Inclusion Access Mapping",
+    "text": "Digital Inclusion Access Mapping requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Digital Inclusion Access Mapping",
+      "domain": "Smart City",
+      "difficulty": "Medium",
+      "impact_score": 8.3,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Smart City Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "sc-17",
+    "title": "Event Traffic Management",
+    "text": "Event Traffic Management requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Event Traffic Management",
+      "domain": "Smart City",
+      "difficulty": "Medium",
+      "impact_score": 8.6,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Smart City Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "sc-18",
+    "title": "Water Distribution Leak Detection",
+    "text": "Water Distribution Leak Detection requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Water Distribution Leak Detection",
+      "domain": "Smart City",
+      "difficulty": "High",
+      "impact_score": 8.9,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Smart City Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "sc-19",
+    "title": "Transit Fare Equity Analysis",
+    "text": "Transit Fare Equity Analysis requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Transit Fare Equity Analysis",
+      "domain": "Smart City",
+      "difficulty": "Medium",
+      "impact_score": 9.2,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Smart City Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "sc-20",
+    "title": "Urban Resilience Coordination",
+    "text": "Urban Resilience Coordination requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Urban Resilience Coordination",
+      "domain": "Smart City",
+      "difficulty": "Medium",
+      "impact_score": 8.0,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Smart City Research Report",
+      "sourceType": "Report"
+    }
+  }
+]

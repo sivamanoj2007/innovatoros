@@ -1,0 +1,362 @@
+[
+  {
+    "id": "su-1",
+    "title": "Campus Energy Demand Reduction",
+    "text": "Campus Energy Demand Reduction requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Campus Energy Demand Reduction",
+      "domain": "Sustainability",
+      "difficulty": "Medium",
+      "impact_score": 8.3,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Sustainability Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "su-2",
+    "title": "Urban Waste Diversion Tracking",
+    "text": "Urban Waste Diversion Tracking requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Urban Waste Diversion Tracking",
+      "domain": "Sustainability",
+      "difficulty": "Medium",
+      "impact_score": 8.6,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Sustainability Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "su-3",
+    "title": "Renewable Project Community Engagement",
+    "text": "Renewable Project Community Engagement requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Renewable Project Community Engagement",
+      "domain": "Sustainability",
+      "difficulty": "High",
+      "impact_score": 8.9,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Sustainability Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "su-4",
+    "title": "Sustainable Transportation Incentives",
+    "text": "Sustainable Transportation Incentives requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Sustainable Transportation Incentives",
+      "domain": "Sustainability",
+      "difficulty": "Medium",
+      "impact_score": 9.2,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Sustainability Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "su-5",
+    "title": "Plastic Reduction Feedback Loop",
+    "text": "Plastic Reduction Feedback Loop requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Plastic Reduction Feedback Loop",
+      "domain": "Sustainability",
+      "difficulty": "Medium",
+      "impact_score": 8.0,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Sustainability Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "su-6",
+    "title": "Green Building Performance Monitor",
+    "text": "Green Building Performance Monitor requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Green Building Performance Monitor",
+      "domain": "Sustainability",
+      "difficulty": "High",
+      "impact_score": 8.3,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Sustainability Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "su-7",
+    "title": "Carbon Footprint Education Tool",
+    "text": "Carbon Footprint Education Tool requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Carbon Footprint Education Tool",
+      "domain": "Sustainability",
+      "difficulty": "Medium",
+      "impact_score": 8.6,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Sustainability Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "su-8",
+    "title": "Food Waste Rescue Platform",
+    "text": "Food Waste Rescue Platform requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Food Waste Rescue Platform",
+      "domain": "Sustainability",
+      "difficulty": "Medium",
+      "impact_score": 8.9,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Sustainability Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "su-9",
+    "title": "Circular Materials Marketplace",
+    "text": "Circular Materials Marketplace requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Circular Materials Marketplace",
+      "domain": "Sustainability",
+      "difficulty": "High",
+      "impact_score": 9.2,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Sustainability Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "su-10",
+    "title": "Sustainable Procurement Scorecard",
+    "text": "Sustainable Procurement Scorecard requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Sustainable Procurement Scorecard",
+      "domain": "Sustainability",
+      "difficulty": "Medium",
+      "impact_score": 8.0,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Sustainability Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "su-11",
+    "title": "Biodiversity Impact Mapping",
+    "text": "Biodiversity Impact Mapping requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Biodiversity Impact Mapping",
+      "domain": "Sustainability",
+      "difficulty": "Medium",
+      "impact_score": 8.3,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Sustainability Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "su-12",
+    "title": "Water Conservation Behavior Nudges",
+    "text": "Water Conservation Behavior Nudges requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Water Conservation Behavior Nudges",
+      "domain": "Sustainability",
+      "difficulty": "High",
+      "impact_score": 8.6,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Sustainability Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "su-13",
+    "title": "Climate Resilience Planning Dashboard",
+    "text": "Climate Resilience Planning Dashboard requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Climate Resilience Planning Dashboard",
+      "domain": "Sustainability",
+      "difficulty": "Medium",
+      "impact_score": 8.9,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Sustainability Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "su-14",
+    "title": "Urban Heat Island Mitigation",
+    "text": "Urban Heat Island Mitigation requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Urban Heat Island Mitigation",
+      "domain": "Sustainability",
+      "difficulty": "Medium",
+      "impact_score": 9.2,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Sustainability Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "su-15",
+    "title": "Eco-friendly Commute Scheduling",
+    "text": "Eco-friendly Commute Scheduling requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Eco-friendly Commute Scheduling",
+      "domain": "Sustainability",
+      "difficulty": "High",
+      "impact_score": 8.0,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Sustainability Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "su-16",
+    "title": "Smart Recycling Route Planning",
+    "text": "Smart Recycling Route Planning requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Smart Recycling Route Planning",
+      "domain": "Sustainability",
+      "difficulty": "Medium",
+      "impact_score": 8.3,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Sustainability Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "su-17",
+    "title": "Sustainable Event Management",
+    "text": "Sustainable Event Management requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Sustainable Event Management",
+      "domain": "Sustainability",
+      "difficulty": "Medium",
+      "impact_score": 8.6,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Sustainability Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "su-18",
+    "title": "Nature-based Stormwater Design",
+    "text": "Nature-based Stormwater Design requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Nature-based Stormwater Design",
+      "domain": "Sustainability",
+      "difficulty": "High",
+      "impact_score": 8.9,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Sustainability Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "su-19",
+    "title": "Energy Efficiency Retrofits Tracker",
+    "text": "Energy Efficiency Retrofits Tracker requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Energy Efficiency Retrofits Tracker",
+      "domain": "Sustainability",
+      "difficulty": "Medium",
+      "impact_score": 9.2,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Sustainability Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "su-20",
+    "title": "Community Sustainability Challenge",
+    "text": "Community Sustainability Challenge requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Community Sustainability Challenge",
+      "domain": "Sustainability",
+      "difficulty": "Medium",
+      "impact_score": 8.0,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Sustainability Research Report",
+      "sourceType": "Report"
+    }
+  }
+]

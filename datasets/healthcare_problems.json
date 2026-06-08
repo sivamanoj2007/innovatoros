@@ -1,0 +1,362 @@
+[
+  {
+    "id": "hc-1",
+    "title": "Hospital Queue Optimization",
+    "text": "Hospital Queue Optimization requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Hospital Queue Optimization",
+      "domain": "Healthcare",
+      "difficulty": "Medium",
+      "impact_score": 8.3,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Healthcare Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "hc-2",
+    "title": "Telehealth Access Personalization",
+    "text": "Telehealth Access Personalization requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Telehealth Access Personalization",
+      "domain": "Healthcare",
+      "difficulty": "Medium",
+      "impact_score": 8.6,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Healthcare Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "hc-3",
+    "title": "Prescription Compliance Support",
+    "text": "Prescription Compliance Support requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Prescription Compliance Support",
+      "domain": "Healthcare",
+      "difficulty": "High",
+      "impact_score": 8.9,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Healthcare Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "hc-4",
+    "title": "Clinical Staffing Demand Forecasting",
+    "text": "Clinical Staffing Demand Forecasting requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Clinical Staffing Demand Forecasting",
+      "domain": "Healthcare",
+      "difficulty": "Medium",
+      "impact_score": 9.2,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Healthcare Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "hc-5",
+    "title": "Patient Discharge Coordination",
+    "text": "Patient Discharge Coordination requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Patient Discharge Coordination",
+      "domain": "Healthcare",
+      "difficulty": "Medium",
+      "impact_score": 8.0,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Healthcare Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "hc-6",
+    "title": "Chronic Care Engagement",
+    "text": "Chronic Care Engagement requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Chronic Care Engagement",
+      "domain": "Healthcare",
+      "difficulty": "High",
+      "impact_score": 8.3,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Healthcare Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "hc-7",
+    "title": "Emergency Room Triage Automation",
+    "text": "Emergency Room Triage Automation requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Emergency Room Triage Automation",
+      "domain": "Healthcare",
+      "difficulty": "Medium",
+      "impact_score": 8.6,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Healthcare Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "hc-8",
+    "title": "Mental Health Outreach Tracking",
+    "text": "Mental Health Outreach Tracking requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Mental Health Outreach Tracking",
+      "domain": "Healthcare",
+      "difficulty": "Medium",
+      "impact_score": 8.9,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Healthcare Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "hc-9",
+    "title": "Medical Supplies Inventory Visibility",
+    "text": "Medical Supplies Inventory Visibility requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Medical Supplies Inventory Visibility",
+      "domain": "Healthcare",
+      "difficulty": "High",
+      "impact_score": 9.2,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Healthcare Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "hc-10",
+    "title": "Remote Monitoring for Senior Care",
+    "text": "Remote Monitoring for Senior Care requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Remote Monitoring for Senior Care",
+      "domain": "Healthcare",
+      "difficulty": "Medium",
+      "impact_score": 8.0,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Healthcare Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "hc-11",
+    "title": "Diagnostics Report Prioritization",
+    "text": "Diagnostics Report Prioritization requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Diagnostics Report Prioritization",
+      "domain": "Healthcare",
+      "difficulty": "Medium",
+      "impact_score": 8.3,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Healthcare Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "hc-12",
+    "title": "Preventive Screening Nudges",
+    "text": "Preventive Screening Nudges requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Preventive Screening Nudges",
+      "domain": "Healthcare",
+      "difficulty": "High",
+      "impact_score": 8.6,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Healthcare Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "hc-13",
+    "title": "Clinical Trial Recruitment Matching",
+    "text": "Clinical Trial Recruitment Matching requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Clinical Trial Recruitment Matching",
+      "domain": "Healthcare",
+      "difficulty": "Medium",
+      "impact_score": 8.9,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Healthcare Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "hc-14",
+    "title": "Specialty Referral Pathways",
+    "text": "Specialty Referral Pathways requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Specialty Referral Pathways",
+      "domain": "Healthcare",
+      "difficulty": "Medium",
+      "impact_score": 9.2,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Healthcare Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "hc-15",
+    "title": "Health Insurance Navigation",
+    "text": "Health Insurance Navigation requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Health Insurance Navigation",
+      "domain": "Healthcare",
+      "difficulty": "High",
+      "impact_score": 8.0,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Healthcare Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "hc-16",
+    "title": "Medication Refill Prediction",
+    "text": "Medication Refill Prediction requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Medication Refill Prediction",
+      "domain": "Healthcare",
+      "difficulty": "Medium",
+      "impact_score": 8.3,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Healthcare Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "hc-17",
+    "title": "Patient Feedback Synthesis",
+    "text": "Patient Feedback Synthesis requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Patient Feedback Synthesis",
+      "domain": "Healthcare",
+      "difficulty": "Medium",
+      "impact_score": 8.6,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Healthcare Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "hc-18",
+    "title": "Care Team Collaboration Hub",
+    "text": "Care Team Collaboration Hub requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Care Team Collaboration Hub",
+      "domain": "Healthcare",
+      "difficulty": "High",
+      "impact_score": 8.9,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Healthcare Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "hc-19",
+    "title": "Postoperative Recovery Check-ins",
+    "text": "Postoperative Recovery Check-ins requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Postoperative Recovery Check-ins",
+      "domain": "Healthcare",
+      "difficulty": "Medium",
+      "impact_score": 9.2,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Healthcare Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "hc-20",
+    "title": "Wellness Program Participation",
+    "text": "Wellness Program Participation requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Wellness Program Participation",
+      "domain": "Healthcare",
+      "difficulty": "Medium",
+      "impact_score": 8.0,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Healthcare Research Report",
+      "sourceType": "Report"
+    }
+  }
+]

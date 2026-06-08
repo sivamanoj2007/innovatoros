@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InnovatorOS | Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root {
+            scrollbar-width: thin;
+            scrollbar-color: #2A2A2A #000000;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #000000; }
+        ::-webkit-scrollbar-thumb { background: #2A2A2A; border-radius: 10px; }
+        
+        .glass-card {
+            background: rgba(18, 18, 18, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid #2A2A2A;
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: #39ff14;
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.1);
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+        }
+        .pulse-dot {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#474747",
+                        "on-error": "#690005",
+                        "on-primary-fixed-variant": "#095300",
+                        "on-primary-container": "#107100",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "tertiary-fixed": "#e5e2e1",
+                        "on-tertiary": "#313030",
+                        "on-secondary-container": "#b5b5b5",
+                        "secondary-container": "#474747",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "surface-container-lowest": "#0d0e0f",
+                        "surface-bright": "#383939",
+                        "on-secondary-fixed": "#1b1b1b",
+                        "primary": "#efffe3",
+                        "primary-container": "#39ff14",
+                        "on-background": "#e3e2e2",
+                        "inverse-surface": "#e3e2e2",
+                        "on-surface": "#e3e2e2",
+                        "error": "#ffb4ab",
+                        "on-tertiary-container": "#626161",
+                        "on-secondary": "#303030",
+                        "primary-fixed-dim": "#2ae500",
+                        "surface-dim": "#121414",
+                        "surface-tint": "#2ae500",
+                        "secondary": "#c6c6c6",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-high": "#292a2a",
+                        "surface-container": "#1e2020",
+                        "surface-container-highest": "#343535",
+                        "on-surface-variant": "#baccb0",
+                        "tertiary-container": "#e0dddc",
+                        "surface-variant": "#343535",
+                        "on-primary": "#053900",
+                        "on-tertiary-fixed-variant": "#474646",
+                        "primary-fixed": "#79ff5b",
+                        "error-container": "#93000a",
+                        "background": "#121414",
+                        "outline": "#85967c",
+                        "secondary-fixed": "#e2e2e2",
+                        "surface": "#121414",
+                        "tertiary": "#fdf9f9",
+                        "on-primary-fixed": "#022100",
+                        "inverse-primary": "#106e00",
+                        "outline-variant": "#3c4b35",
+                        "inverse-on-surface": "#2f3131",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "surface-container-low": "#1a1c1c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "body-lg": ["Geist"],
+                        "body-sm": ["Geist"],
+                        "button": ["Geist"],
+                        "mono-label": ["JetBrains Mono"],
+                        "headline-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "button": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "mono-label": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-sm overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-background/70 backdrop-blur-xl border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="terminal">terminal</span>
+<h1 class="font-headline-lg-mobile md:font-headline-lg font-bold tracking-tighter text-primary">InnovatorOS</h1>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-primary font-bold font-body-sm hover:text-primary transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-on-surface-variant font-body-sm hover:text-primary transition-colors duration-200" href="#">Agents</a>
+<a class="text-on-surface-variant font-body-sm hover:text-primary transition-colors duration-200" href="#">Projects</a>
+<a class="text-on-surface-variant font-body-sm hover:text-primary transition-colors duration-200" href="#">Resources</a>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer" data-icon="search">search</span>
+<div class="w-8 h-8 rounded-full bg-primary-container/20 border border-primary/30 flex items-center justify-center overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A clean, minimalist vector avatar of a professional innovator with high-tech glasses, styled in a modern dark-themed software aesthetic. The avatar is set against a deep charcoal background with subtle neon green accents, echoing a sophisticated AI SaaS platform visual language." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRdeD_be_iyzNIC7H2shNP8-wXHCvbMHrNv7Tl10dziRnGj5Usb94PwsCOsxnK6RZ2nwMfieSl4piKyVijgUdYSepnmD7GKmqq3RAE20BNlGE9CgYnklCfyEMzcrOG72RlmSdMsSAmz1fUTpfh0dm86_gxFEIEO62oUvgrid9SDHHlpk74gjkFsWBbg25l3y4SS1KATUfc50dP0tRFFqlhBVGaihPQiob2cx7xlKmOkA9McUSlz1uqeHMU3nC34PwqrbKeywj_iXQn"/>
+</div>
+</div>
+</header>
+<!-- Sidebar Navigation (Desktop) -->
+<aside class="fixed left-0 top-0 h-full w-[240px] z-40 hidden md:flex flex-col bg-surface-container border-r border-outline-variant pt-20 px-4">
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-primary font-bold rounded-lg transition-transform active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-mono-label text-mono-label">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-mono-label text-mono-label">Agents</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span class="font-mono-label text-mono-label">Projects</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="library_books">library_books</span>
+<span class="font-mono-label text-mono-label">Resources</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="font-mono-label text-mono-label">Notifications</span>
+</a>
+</div>
+<div class="mt-auto pb-8 px-4 border-t border-outline-variant pt-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary" data-icon="bolt">bolt</span>
+</div>
+<div>
+<p class="font-body-sm font-bold text-primary">v1.0.4</p>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-mono-label">AI Innovation OS</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-[240px] pt-24 pb-32 md:pb-12 px-margin-mobile md:px-margin-desktop min-h-screen">
+<!-- Welcome Section -->
+<section class="mb-10">
+<h2 class="font-display-lg text-display-lg text-primary mb-2">Welcome back, Innovator.</h2>
+<p class="text-on-surface-variant font-body-lg max-w-2xl">Your neural network agents have synthesized 12 new market gaps overnight. Ready to deploy your next architecture?</p>
+</section>
+<!-- Metric Cards -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+<div class="glass-card p-6 rounded-xl flex flex-col gap-2">
+<span class="text-on-surface-variant font-mono-label uppercase tracking-widest">Problems Explored</span>
+<div class="flex items-end justify-between">
+<span class="text-3xl font-bold font-headline-lg text-on-surface">1,284</span>
+<span class="text-primary-container text-xs font-mono-label">+12%</span>
+</div>
+<div class="w-full h-1 bg-surface-variant rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary-container to-on-primary-fixed-variant w-[75%]"></div>
+</div>
+</div>
+<div class="glass-card p-6 rounded-xl flex flex-col gap-2">
+<span class="text-on-surface-variant font-mono-label uppercase tracking-widest">Projects Created</span>
+<div class="flex items-end justify-between">
+<span class="text-3xl font-bold font-headline-lg text-on-surface">42</span>
+<span class="text-primary-container text-xs font-mono-label">Active</span>
+</div>
+<div class="w-full h-1 bg-surface-variant rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary-container to-on-primary-fixed-variant w-[40%]"></div>
+</div>
+</div>
+<div class="glass-card p-6 rounded-xl flex flex-col gap-2">
+<span class="text-on-surface-variant font-mono-label uppercase tracking-widest">Innovation Score</span>
+<div class="flex items-end justify-between">
+<span class="text-3xl font-bold font-headline-lg text-on-surface">94.8</span>
+<span class="material-symbols-outlined text-primary-container text-sm" data-icon="trending_up">trending_up</span>
+</div>
+<div class="w-full h-1 bg-surface-variant rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary-container to-on-primary-fixed-variant w-[94%]"></div>
+</div>
+</div>
+<div class="glass-card p-6 rounded-xl flex flex-col gap-2">
+<span class="text-on-surface-variant font-mono-label uppercase tracking-widest">Success Rate</span>
+<div class="flex items-end justify-between">
+<span class="text-3xl font-bold font-headline-lg text-on-surface">88%</span>
+<span class="text-primary-container text-xs font-mono-label">Top 5%</span>
+</div>
+<div class="w-full h-1 bg-surface-variant rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary-container to-on-primary-fixed-variant w-[88%]"></div>
+</div>
+</div>
+</div>
+<!-- Quick Actions & Progress Tracker -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-10">
+<!-- Quick Actions -->
+<div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+<button class="glass-card p-6 rounded-xl text-left group hover:bg-primary-container/10">
+<div class="w-12 h-12 rounded-lg bg-surface-variant flex items-center justify-center mb-4 group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined group-hover:text-on-primary" data-icon="search_insights">search_insights</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-1 text-on-surface">Discover Problems</h3>
+<p class="text-on-surface-variant text-body-sm">AI agent search for underserved market niches.</p>
+</button>
+<button class="glass-card p-6 rounded-xl text-left group hover:bg-primary-container/10">
+<div class="w-12 h-12 rounded-lg bg-surface-variant flex items-center justify-center mb-4 group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined group-hover:text-on-primary" data-icon="check_circle">check_circle</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-1 text-on-surface">Validate Idea</h3>
+<p class="text-on-surface-variant text-body-sm">Instant feasibility analysis and market sizing.</p>
+</button>
+<button class="glass-card p-6 rounded-xl text-left group hover:bg-primary-container/10">
+<div class="w-12 h-12 rounded-lg bg-surface-variant flex items-center justify-center mb-4 group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined group-hover:text-on-primary" data-icon="architecture">architecture</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-1 text-on-surface">Generate Architecture</h3>
+<p class="text-on-surface-variant text-body-sm">Technical stack blueprint and API mapping.</p>
+</button>
+<button class="glass-card p-6 rounded-xl text-left group hover:bg-primary-container/10">
+<div class="w-12 h-12 rounded-lg bg-surface-variant flex items-center justify-center mb-4 group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined group-hover:text-on-primary" data-icon="presentation_play">present_to_all</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-1 text-on-surface">Create Pitch Deck</h3>
+<p class="text-on-surface-variant text-body-sm">Automated visual storytelling for investors.</p>
+</button>
+</div>
+<!-- Progress Tracker -->
+<div class="lg:col-span-4 glass-card p-6 rounded-xl">
+<h3 class="font-headline-md text-headline-md mb-6 text-primary">Current Project Status</h3>
+<div class="flex flex-col gap-6 relative">
+<div class="absolute left-4 top-2 bottom-2 w-0.5 bg-outline-variant"></div>
+<div class="flex gap-4 relative z-10">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center neon-glow">
+<span class="material-symbols-outlined text-xs text-on-primary" data-icon="done">done</span>
+</div>
+<div>
+<p class="font-body-sm font-bold text-on-surface">Problem Scoping</p>
+<p class="text-xs text-on-surface-variant font-mono-label">COMPLETED • 2h ago</p>
+</div>
+</div>
+<div class="flex gap-4 relative z-10">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center neon-glow">
+<span class="material-symbols-outlined text-xs text-on-primary" data-icon="done">done</span>
+</div>
+<div>
+<p class="font-body-sm font-bold text-on-surface">Market Validation</p>
+<p class="text-xs text-on-surface-variant font-mono-label">COMPLETED • 30m ago</p>
+</div>
+</div>
+<div class="flex gap-4 relative z-10">
+<div class="w-8 h-8 rounded-full border-2 border-primary-container bg-background flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-primary-container pulse-dot"></div>
+</div>
+<div>
+<p class="font-body-sm font-bold text-primary">Architecture Design</p>
+<p class="text-xs text-primary-container font-mono-label">IN PROGRESS • Agent: Atlas</p>
+</div>
+</div>
+<div class="flex gap-4 relative z-10">
+<div class="w-8 h-8 rounded-full border-2 border-outline-variant bg-background flex items-center justify-center"></div>
+<div>
+<p class="font-body-sm font-bold text-on-surface-variant">MVP Launch</p>
+<p class="text-xs text-on-surface-variant font-mono-label">QUEUED</p>
+</div>
+</div>
+</div>
+<div class="mt-8">
+<button class="w-full py-3 bg-primary-container text-on-primary font-button text-button rounded-lg font-bold hover:brightness-110 transition-all active:scale-95 neon-glow">
+                        View Project Full Details
+                    </button>
+</div>
+</div>
+</div>
+<!-- Recent Activities -->
+<section>
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Neural Feed &amp; Activities</h3>
+<button class="text-primary font-mono-label text-[10px] uppercase tracking-widest hover:underline">View All Updates</button>
+</div>
+<div class="space-y-3 max-h-[400px] overflow-y-auto pr-2">
+<div class="glass-card p-4 rounded-xl flex items-center gap-4 border-l-4 border-l-primary-container">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="flex-grow">
+<p class="text-body-sm text-on-surface"><span class="font-bold text-primary">Agent Orion</span> identified a scalability bottleneck in the current architecture.</p>
+<p class="text-[10px] text-on-surface-variant font-mono-label mt-1">12 MINUTES AGO</p>
+</div>
+<button class="p-2 hover:bg-surface-variant rounded-lg">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<div class="glass-card p-4 rounded-xl flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<div class="flex-grow">
+<p class="text-body-sm text-on-surface">Project <span class="font-bold">EcoSystem-v2</span> successfully deployed to dev-sandbox.</p>
+<p class="text-[10px] text-on-surface-variant font-mono-label mt-1">2 HOURS AGO</p>
+</div>
+<button class="p-2 hover:bg-surface-variant rounded-lg">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<div class="glass-card p-4 rounded-xl flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+</div>
+<div class="flex-grow">
+<p class="text-body-sm text-on-surface">Competitor <span class="font-bold">AlphaCorp</span> launched a similar feature to 'Project Nexus'.</p>
+<p class="text-[10px] text-on-surface-variant font-mono-label mt-1">4 HOURS AGO</p>
+</div>
+<button class="px-3 py-1 bg-surface-container-highest text-[10px] font-bold text-on-surface rounded-md">Analyze Impact</button>
+</div>
+<div class="glass-card p-4 rounded-xl flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="person_add">person_add</span>
+</div>
+<div class="flex-grow">
+<p class="text-body-sm text-on-surface"><span class="font-bold">New Innovator</span> joined your workspace: Sarah Jenkins (Full Stack AI).</p>
+<p class="text-[10px] text-on-surface-variant font-mono-label mt-1">6 HOURS AGO</p>
+</div>
+<button class="p-2 hover:bg-surface-variant rounded-lg">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe h-20 bg-surface-container/80 backdrop-blur-xl border-t border-outline-variant shadow-2xl">
+<a class="flex flex-col items-center justify-center text-primary font-bold bg-primary-container/20 rounded-xl px-3 py-1 transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-mono-label text-mono-label">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+<span class="font-mono-label text-mono-label">Agents</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+<span class="font-mono-label text-mono-label">Projects</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="folder_special">folder_special</span>
+<span class="font-mono-label text-mono-label">Vault</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="psychology" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="font-mono-label text-mono-label">AI</span>
+</a>
+</nav>
+<!-- Floating AI Assistant Button -->
+<button class="fixed bottom-24 right-6 md:bottom-10 md:right-10 w-16 h-16 bg-primary-container text-on-primary rounded-full shadow-[0_0_30px_rgba(57,255,20,0.4)] flex items-center justify-center group z-50 transition-transform hover:scale-110 active:scale-95" onclick="toggleAIChat()">
+<span class="material-symbols-outlined text-3xl font-bold" data-icon="psychology" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<div class="absolute -top-1 -right-1 w-4 h-4 bg-error rounded-full border-2 border-background animate-bounce"></div>
+</button>
+<!-- Minimal Chat Backdrop Overlay -->
+<div class="fixed inset-y-0 right-0 w-full md:w-96 bg-surface-container-high border-l border-outline-variant z-[60] translate-x-full transition-transform duration-300 ease-in-out flex flex-col" id="ai-chat-panel">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="psychology" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<h4 class="font-headline-md text-on-surface">Innovator Assistant</h4>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface" onclick="toggleAIChat()">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<div class="flex-grow p-6 overflow-y-auto space-y-4">
+<div class="bg-surface-container p-4 rounded-lg text-body-sm text-on-surface">
+                Greetings, Innovator. I've analyzed your recent project metrics. Your innovation score has peaked. Would you like to review the architecture blueprints?
+            </div>
+<div class="bg-primary-container/10 border border-primary-container/20 p-4 rounded-lg text-body-sm text-on-surface ml-8">
+                Yes, show me the latest bottleneck Orion found.
+            </div>
+</div>
+<div class="p-4 border-t border-outline-variant bg-surface-container-highest">
+<div class="relative">
+<input class="w-full bg-surface-dim border-outline-variant rounded-full py-3 px-5 text-body-sm focus:border-primary-container focus:ring-0" placeholder="Type a command..." type="text"/>
+<button class="absolute right-2 top-2 p-1.5 bg-primary-container text-on-primary rounded-full">
+<span class="material-symbols-outlined text-sm" data-icon="send">send</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+        function toggleAIChat() {
+            const panel = document.getElementById('ai-chat-panel');
+            panel.classList.toggle('translate-x-full');
+        }
+
+        // Add some atmospheric micro-interactions
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+</body></html>

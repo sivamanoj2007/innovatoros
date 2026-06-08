@@ -1,0 +1,362 @@
+[
+  {
+    "id": "fn-1",
+    "title": "Personal Budgeting Behavior Insight",
+    "text": "Personal Budgeting Behavior Insight requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Personal Budgeting Behavior Insight",
+      "domain": "Fintech",
+      "difficulty": "Medium",
+      "impact_score": 8.3,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Fintech Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "fn-2",
+    "title": "Credit Risk Transparency Portal",
+    "text": "Credit Risk Transparency Portal requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Credit Risk Transparency Portal",
+      "domain": "Fintech",
+      "difficulty": "Medium",
+      "impact_score": 8.6,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Fintech Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "fn-3",
+    "title": "Invoice Payment Automation",
+    "text": "Invoice Payment Automation requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Invoice Payment Automation",
+      "domain": "Fintech",
+      "difficulty": "High",
+      "impact_score": 8.9,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Fintech Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "fn-4",
+    "title": "Microloan Eligibility Matching",
+    "text": "Microloan Eligibility Matching requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Microloan Eligibility Matching",
+      "domain": "Fintech",
+      "difficulty": "Medium",
+      "impact_score": 9.2,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Fintech Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "fn-5",
+    "title": "Fraud Alert Personalization",
+    "text": "Fraud Alert Personalization requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Fraud Alert Personalization",
+      "domain": "Fintech",
+      "difficulty": "Medium",
+      "impact_score": 8.0,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Fintech Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "fn-6",
+    "title": "Savings Goal Recommendation Engine",
+    "text": "Savings Goal Recommendation Engine requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Savings Goal Recommendation Engine",
+      "domain": "Fintech",
+      "difficulty": "High",
+      "impact_score": 8.3,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Fintech Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "fn-7",
+    "title": "Investment Education Pathways",
+    "text": "Investment Education Pathways requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Investment Education Pathways",
+      "domain": "Fintech",
+      "difficulty": "Medium",
+      "impact_score": 8.6,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Fintech Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "fn-8",
+    "title": "Expense Categorization AI Assistant",
+    "text": "Expense Categorization AI Assistant requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Expense Categorization AI Assistant",
+      "domain": "Fintech",
+      "difficulty": "Medium",
+      "impact_score": 8.9,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Fintech Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "fn-9",
+    "title": "Regulatory Compliance Monitoring",
+    "text": "Regulatory Compliance Monitoring requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Regulatory Compliance Monitoring",
+      "domain": "Fintech",
+      "difficulty": "High",
+      "impact_score": 9.2,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Fintech Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "fn-10",
+    "title": "Digital Identity Verification Flow",
+    "text": "Digital Identity Verification Flow requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Digital Identity Verification Flow",
+      "domain": "Fintech",
+      "difficulty": "Medium",
+      "impact_score": 8.0,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Fintech Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "fn-11",
+    "title": "SMB Cash Flow Forecasting",
+    "text": "SMB Cash Flow Forecasting requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "SMB Cash Flow Forecasting",
+      "domain": "Fintech",
+      "difficulty": "Medium",
+      "impact_score": 8.3,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Fintech Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "fn-12",
+    "title": "Subscription Management Simplification",
+    "text": "Subscription Management Simplification requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Subscription Management Simplification",
+      "domain": "Fintech",
+      "difficulty": "High",
+      "impact_score": 8.6,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Fintech Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "fn-13",
+    "title": "Cross-border Payment Optimization",
+    "text": "Cross-border Payment Optimization requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Cross-border Payment Optimization",
+      "domain": "Fintech",
+      "difficulty": "Medium",
+      "impact_score": 8.9,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Fintech Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "fn-14",
+    "title": "Fintech Adoption Support for Students",
+    "text": "Fintech Adoption Support for Students requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Fintech Adoption Support for Students",
+      "domain": "Fintech",
+      "difficulty": "Medium",
+      "impact_score": 9.2,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Fintech Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "fn-15",
+    "title": "Insurance Claim Workflow Guidance",
+    "text": "Insurance Claim Workflow Guidance requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Insurance Claim Workflow Guidance",
+      "domain": "Fintech",
+      "difficulty": "High",
+      "impact_score": 8.0,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Fintech Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "fn-16",
+    "title": "Loan Prequalification Experience",
+    "text": "Loan Prequalification Experience requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Loan Prequalification Experience",
+      "domain": "Fintech",
+      "difficulty": "Medium",
+      "impact_score": 8.3,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Fintech Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "fn-17",
+    "title": "Payroll Reconciliation Insights",
+    "text": "Payroll Reconciliation Insights requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Payroll Reconciliation Insights",
+      "domain": "Fintech",
+      "difficulty": "Medium",
+      "impact_score": 8.6,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Fintech Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "fn-18",
+    "title": "Financial Wellness Chat Support",
+    "text": "Financial Wellness Chat Support requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Financial Wellness Chat Support",
+      "domain": "Fintech",
+      "difficulty": "High",
+      "impact_score": 8.9,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Fintech Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "fn-19",
+    "title": "Billing Dispute Resolution Hub",
+    "text": "Billing Dispute Resolution Hub requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Billing Dispute Resolution Hub",
+      "domain": "Fintech",
+      "difficulty": "Medium",
+      "impact_score": 9.2,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Fintech Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "fn-20",
+    "title": "Open Banking API Discovery",
+    "text": "Open Banking API Discovery requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Open Banking API Discovery",
+      "domain": "Fintech",
+      "difficulty": "Medium",
+      "impact_score": 8.0,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Fintech Research Report",
+      "sourceType": "Report"
+    }
+  }
+]

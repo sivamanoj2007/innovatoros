@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InnovatorOS | Innovation Agent</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root {
+            --neon-green: #39FF14;
+        }
+        body {
+            background-color: #000000;
+            color: #e3e2e2;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-panel {
+            background: rgba(18, 18, 18, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid #2A2A2A;
+        }
+        .neon-glow:hover {
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+        }
+        .pulse-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--neon-green);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--neon-green);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+            100% { opacity: 0.4; transform: scale(1); }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #2A2A2A; border-radius: 10px; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#474747",
+                        "on-primary-fixed": "#022100",
+                        "primary-fixed": "#79ff5b",
+                        "on-error": "#690005",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "on-background": "#e3e2e2",
+                        "background": "#121414",
+                        "tertiary": "#fdf9f9",
+                        "on-secondary": "#303030",
+                        "on-primary": "#053900",
+                        "error": "#ffb4ab",
+                        "on-error-container": "#ffdad6",
+                        "on-surface": "#e3e2e2",
+                        "surface-tint": "#2ae500",
+                        "surface-dim": "#121414",
+                        "primary": "#efffe3",
+                        "on-tertiary": "#313030",
+                        "primary-fixed-dim": "#2ae500",
+                        "on-primary-fixed-variant": "#095300",
+                        "secondary-container": "#474747",
+                        "surface-bright": "#383939",
+                        "inverse-surface": "#e3e2e2",
+                        "on-secondary-fixed": "#1b1b1b",
+                        "surface-variant": "#343535",
+                        "on-tertiary-fixed-variant": "#474646",
+                        "on-tertiary-container": "#626161",
+                        "error-container": "#93000a",
+                        "surface-container-highest": "#343535",
+                        "outline": "#85967c",
+                        "tertiary-fixed": "#e5e2e1",
+                        "surface-container-low": "#1a1c1c",
+                        "outline-variant": "#3c4b35",
+                        "surface-container-lowest": "#0d0e0f",
+                        "surface": "#121414",
+                        "secondary-fixed": "#e2e2e2",
+                        "secondary": "#c6c6c6",
+                        "surface-container": "#1e2020",
+                        "on-primary-container": "#107100",
+                        "tertiary-container": "#e0dddc",
+                        "surface-container-high": "#292a2a",
+                        "on-surface-variant": "#baccb0",
+                        "on-secondary-container": "#b5b5b5",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "inverse-on-surface": "#2f3131",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "primary-container": "#39ff14",
+                        "inverse-primary": "#106e00"
+                    },
+                    "fontFamily": {
+                        "mono-label": ["JetBrains Mono"],
+                        "headline-lg": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "button": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-sm": ["Geist"],
+                        "body-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "mono-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "button": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "container-max": "1440px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "margin-desktop": "40px"
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-black">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-background/70 backdrop-blur-xl border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="terminal">terminal</span>
+<span class="font-headline-lg-mobile md:font-headline-md text-headline-lg-mobile md:text-headline-md font-bold tracking-tighter text-primary">InnovatorOS</span>
+</div>
+<div class="hidden md:flex gap-8 items-center">
+<nav class="flex gap-6">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Dashboard</a>
+<a class="font-body-sm text-body-sm text-primary font-bold" href="#">Agents</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Projects</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Resources</a>
+</nav>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden">
+<img alt="User Profile" data-alt="A close-up portrait of a tech professional looking into the camera, illuminated by cool blue and warm orange rim lighting against a dark studio background. The visual style is crisp and professional, reflecting a high-performance executive identity within a dark-mode minimalist UI. The mood is focused and authoritative." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUJc3vqG37Fe6TgdDAO4bevWLl2Ry79tkYlbUbKIXdjMLPndzguR-Ddo00UO6L4zAjXe6SoNiAMnKWGgZt5P2Ud7vyRxRYfMnAmfksDlylDPXk2Nbj8mjGpNunjzWzHtFwq6sltMRzgUa-5ThuDJtzQgeyGmQaWuJmBZWfzjyzDOjatW2IC3WoWbjKSugn3XZE8uNjp4CN0eOT1OI6NgOESPvvrmdQs4OkW24hLXJSbpowPYMaPns2mLfy6sXviHU5wy5sCfdpoeri"/>
+</div>
+</div>
+</header>
+<!-- Sidebar Navigation (Desktop) -->
+<aside class="fixed left-0 top-0 h-full w-[240px] z-40 hidden md:flex flex-col bg-surface-container dark:bg-surface-container border-r border-outline-variant pt-20">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 py-4 border-b border-outline-variant/30">
+<div class="w-10 h-10 rounded-lg bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="bolt" data-weight="fill" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<h3 class="font-mono-label text-mono-label text-primary">Innovation Agent</h3>
+<p class="text-[10px] text-on-surface-variant">v1.0.4 - Active</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-2">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-sm text-body-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-secondary-container text-primary font-bold rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-body-sm text-body-sm">Agents</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span class="font-body-sm text-body-sm">Projects</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="library_books">library_books</span>
+<span class="font-body-sm text-body-sm">Resources</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-variant hover:text-on-surface rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="font-body-sm text-body-sm">Notifications</span>
+</a>
+</nav>
+<div class="p-6 border-t border-outline-variant/30">
+<div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant">
+<p class="font-mono-label text-[10px] text-primary uppercase mb-2">Sync Status</p>
+<div class="flex items-center gap-2">
+<div class="pulse-dot"></div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">P2P Protocols OK</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-[240px] pt-24 pb-32 px-margin-mobile md:px-margin-desktop min-h-screen">
+<div class="max-w-container-max mx-auto">
+<!-- Header Section -->
+<section class="mb-12">
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight mb-2">Innovation Agent</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Bridging the gap between current limitations and future architectures for <span class="text-primary-container font-medium">Project: Autonomous Logistics Sync</span>.</p>
+</section>
+<!-- Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Primary Gap High-Impact Card -->
+<div class="md:col-span-8">
+<div class="relative overflow-hidden group glass-panel rounded-xl p-8 border border-primary-container/20 hover:border-primary-container/50 transition-all duration-300 h-full">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-container/5 blur-[120px] -mr-32 -mt-32"></div>
+<div class="flex flex-col h-full justify-between gap-6">
+<div>
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary-container" data-icon="warning" data-weight="fill" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="font-mono-label text-mono-label text-primary-container uppercase">Critical Innovation Gap Detected</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-white mb-4 leading-tight">Lack of Decentralized P2P Protocol Synchronization</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Current centralized hub models create a single point of failure in logistics chains. Scaling requires an autonomous mesh that reconciles state without a central authority.</p>
+</div>
+<div class="flex flex-wrap gap-3">
+<span class="px-3 py-1 bg-surface-container-highest rounded-full text-[12px] font-mono-label text-on-surface border border-outline-variant">Severity: High</span>
+<span class="px-3 py-1 bg-surface-container-highest rounded-full text-[12px] font-mono-label text-on-surface border border-outline-variant">Impact: Architectural Scalability</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottlenecks Grid -->
+<div class="md:col-span-4 flex flex-col gap-gutter">
+<div class="glass-panel rounded-xl p-6 h-full">
+<h3 class="font-headline-md text-headline-md text-primary mb-6">Detected Limitations</h3>
+<ul class="space-y-4">
+<li class="flex items-start gap-4 p-3 rounded-lg hover:bg-surface-variant/30 transition-colors">
+<span class="material-symbols-outlined text-error mt-1" data-icon="block">block</span>
+<div>
+<p class="font-body-sm text-body-sm font-bold text-on-surface">Latency Spikes</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cloud roundtrips exceeding 200ms per agent transaction.</p>
+</div>
+</li>
+<li class="flex items-start gap-4 p-3 rounded-lg hover:bg-surface-variant/30 transition-colors">
+<span class="material-symbols-outlined text-error mt-1" data-icon="lock">lock</span>
+<div>
+<p class="font-body-sm text-body-sm font-bold text-on-surface">Data Siloing</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Legacy ERP systems lack event-driven interoperability.</p>
+</div>
+</li>
+<li class="flex items-start gap-4 p-3 rounded-lg hover:bg-surface-variant/30 transition-colors">
+<span class="material-symbols-outlined text-error mt-1" data-icon="cloud_off">cloud_off</span>
+<div>
+<p class="font-body-sm text-body-sm font-bold text-on-surface">Offline Fragility</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Zero operational capability during regional network outages.</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<!-- Recommendations Section -->
+<div class="md:col-span-12 mt-8">
+<div class="flex items-center justify-between mb-8">
+<h3 class="font-headline-lg text-headline-lg text-white">AI Strategic Recommendations</h3>
+<button class="flex items-center gap-2 text-primary font-mono-label text-mono-label hover:underline">
+                            RECALCULATE <span class="material-symbols-outlined text-sm" data-icon="refresh">refresh</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Rec 1 -->
+<div class="glass-panel rounded-xl p-6 border-l-4 border-l-primary-container hover:bg-surface-container-high transition-all">
+<div class="flex justify-between items-start mb-6">
+<div class="w-10 h-10 bg-primary-container/10 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container" data-icon="hub">hub</span>
+</div>
+<span class="text-[10px] font-mono-label bg-primary-container text-on-primary-fixed px-2 py-0.5 rounded">PRIORITY: P0</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-3">Mesh Network Topology</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Replace star topology with decentralized peer nodes for zero-latency local coordination.</p>
+<div class="pt-4 border-t border-outline-variant">
+<div class="flex justify-between items-center">
+<span class="font-mono-label text-[10px] text-on-surface-variant">EFFICACY</span>
+<div class="w-24 h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="w-[92%] h-full bg-primary-container"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Rec 2 -->
+<div class="glass-panel rounded-xl p-6 border-l-4 border-l-outline-variant hover:bg-surface-container-high transition-all">
+<div class="flex justify-between items-start mb-6">
+<div class="w-10 h-10 bg-surface-container-highest rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="verified_user">verified_user</span>
+</div>
+<span class="text-[10px] font-mono-label bg-surface-container-highest text-on-surface-variant px-2 py-0.5 rounded">PRIORITY: P1</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-3">Zero-Knowledge Identity</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Implement ZK-Proofs for cargo verification to maintain privacy while ensuring regulatory trust.</p>
+<div class="pt-4 border-t border-outline-variant">
+<div class="flex justify-between items-center">
+<span class="font-mono-label text-[10px] text-on-surface-variant">EFFICACY</span>
+<div class="w-24 h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="w-[78%] h-full bg-primary-container"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Rec 3 -->
+<div class="glass-panel rounded-xl p-6 border-l-4 border-l-outline-variant hover:bg-surface-container-high transition-all">
+<div class="flex justify-between items-start mb-6">
+<div class="w-10 h-10 bg-surface-container-highest rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<span class="text-[10px] font-mono-label bg-surface-container-highest text-on-surface-variant px-2 py-0.5 rounded">PRIORITY: P1</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-3">Predictive Re-Routing</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">ML-driven dynamic pathing that adapts to local bottlenecks before they propagate upstream.</p>
+<div class="pt-4 border-t border-outline-variant">
+<div class="flex justify-between items-center">
+<span class="font-mono-label text-[10px] text-on-surface-variant">EFFICACY</span>
+<div class="w-24 h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="w-[85%] h-full bg-primary-container"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Innovation Roadmap Timeline -->
+<div class="md:col-span-12 mt-12">
+<h3 class="font-headline-lg text-headline-lg text-white mb-10 text-center">Innovation Roadmap</h3>
+<div class="relative">
+<!-- Timeline Line -->
+<div class="absolute left-1/2 transform -translate-x-1/2 w-px h-full bg-outline-variant hidden md:block"></div>
+<div class="space-y-12 relative">
+<!-- Phase 1 -->
+<div class="flex flex-col md:flex-row items-center md:justify-between w-full">
+<div class="md:w-5/12 text-center md:text-right">
+<h5 class="font-headline-md text-headline-md text-primary-container mb-2">Phase 01: MVP Protocol</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Establish local P2P mesh for isolated warehouses. Test basic state reconciliation.</p>
+</div>
+<div class="w-10 h-10 bg-black border-2 border-primary-container rounded-full flex items-center justify-center z-10 my-4 md:my-0">
+<div class="w-4 h-4 bg-primary-container rounded-full"></div>
+</div>
+<div class="md:w-5/12 hidden md:block">
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
+<p class="font-mono-label text-[10px] text-on-surface-variant">EST. COMPLETION: Q3 2024</p>
+</div>
+</div>
+</div>
+<!-- Phase 2 -->
+<div class="flex flex-col md:flex-row items-center md:justify-between w-full">
+<div class="md:w-5/12 hidden md:block">
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant text-right">
+<p class="font-mono-label text-[10px] text-on-surface-variant">EST. COMPLETION: Q1 2025</p>
+</div>
+</div>
+<div class="w-10 h-10 bg-black border-2 border-outline-variant rounded-full flex items-center justify-center z-10 my-4 md:my-0">
+<div class="w-2 h-2 bg-outline-variant rounded-full"></div>
+</div>
+<div class="md:w-5/12 text-center md:text-left">
+<h5 class="font-headline-md text-headline-md text-white mb-2">Phase 02: ZK Integration</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Deploy privacy layer for multi-carrier verification. Unified ledger expansion.</p>
+</div>
+</div>
+<!-- Phase 3 -->
+<div class="flex flex-col md:flex-row items-center md:justify-between w-full">
+<div class="md:w-5/12 text-center md:text-right">
+<h5 class="font-headline-md text-headline-md text-white mb-2">Phase 03: Autonomous Scalability</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Nation-wide mesh deployment with full AI-driven routing and automated governance.</p>
+</div>
+<div class="w-10 h-10 bg-black border-2 border-outline-variant rounded-full flex items-center justify-center z-10 my-4 md:my-0">
+<div class="w-2 h-2 bg-outline-variant rounded-full"></div>
+</div>
+<div class="md:w-5/12 hidden md:block">
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
+<p class="font-mono-label text-[10px] text-on-surface-variant">EST. COMPLETION: Q4 2025</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- CTA Section -->
+<div class="md:col-span-12 mt-20 flex flex-col items-center">
+<button class="neon-glow group flex items-center gap-4 px-12 py-5 bg-primary-container text-on-primary-fixed rounded-full transition-all duration-300 transform active:scale-95 shadow-[0_0_30px_rgba(57,255,20,0.2)]">
+<span class="font-button text-headline-md tracking-tight uppercase">Generate Technical Architecture</span>
+<span class="material-symbols-outlined transition-transform group-hover:translate-x-2" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<p class="mt-6 font-mono-label text-mono-label text-on-surface-variant">Proceeding will consume 12 Innovation Tokens</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe h-20 md:hidden bg-surface-container/80 backdrop-blur-xl border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-mono-label text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold bg-primary-container/20 rounded-xl px-3 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+<span class="font-mono-label text-[10px]">Agents</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+<span class="font-mono-label text-[10px]">Projects</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="folder_special">folder_special</span>
+<span class="font-mono-label text-[10px]">Vault</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-mono-label text-[10px]">AI</span>
+</a>
+</nav>
+<!-- Floating Atmosphere Elements -->
+<div class="fixed top-1/4 right-0 w-[500px] h-[500px] bg-primary-container/5 blur-[150px] -z-10 rounded-full opacity-50"></div>
+<div class="fixed bottom-0 left-0 w-[600px] h-[600px] bg-primary/5 blur-[180px] -z-10 rounded-full opacity-30"></div>
+<script>
+        // Micro-interactions for recommendation cards
+        document.querySelectorAll('.glass-panel').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Simple visibility observer for timeline
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.roadmap-item').forEach(item => {
+            item.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(item);
+        });
+    </script>
+</body></html>

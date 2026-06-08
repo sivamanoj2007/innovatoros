@@ -1,0 +1,362 @@
+[
+  {
+    "id": "ed-1",
+    "title": "Adaptive Tutoring Recommendation Engine",
+    "text": "Adaptive Tutoring Recommendation Engine requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Adaptive Tutoring Recommendation Engine",
+      "domain": "Education",
+      "difficulty": "Medium",
+      "impact_score": 8.3,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Education Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ed-2",
+    "title": "Campus Mentorship Matching",
+    "text": "Campus Mentorship Matching requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Campus Mentorship Matching",
+      "domain": "Education",
+      "difficulty": "Medium",
+      "impact_score": 8.6,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Education Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ed-3",
+    "title": "Curriculum Gap Analysis Tool",
+    "text": "Curriculum Gap Analysis Tool requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Curriculum Gap Analysis Tool",
+      "domain": "Education",
+      "difficulty": "High",
+      "impact_score": 8.9,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Education Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ed-4",
+    "title": "Student Engagement Early Warning",
+    "text": "Student Engagement Early Warning requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Student Engagement Early Warning",
+      "domain": "Education",
+      "difficulty": "Medium",
+      "impact_score": 9.2,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Education Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ed-5",
+    "title": "Hybrid Learning Experience Personalization",
+    "text": "Hybrid Learning Experience Personalization requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Hybrid Learning Experience Personalization",
+      "domain": "Education",
+      "difficulty": "Medium",
+      "impact_score": 8.0,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Education Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ed-6",
+    "title": "Learning Resource Discovery",
+    "text": "Learning Resource Discovery requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Learning Resource Discovery",
+      "domain": "Education",
+      "difficulty": "High",
+      "impact_score": 8.3,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Education Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ed-7",
+    "title": "Career Pathway Visualization",
+    "text": "Career Pathway Visualization requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Career Pathway Visualization",
+      "domain": "Education",
+      "difficulty": "Medium",
+      "impact_score": 8.6,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Education Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ed-8",
+    "title": "Assessment Feedback Automation",
+    "text": "Assessment Feedback Automation requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Assessment Feedback Automation",
+      "domain": "Education",
+      "difficulty": "Medium",
+      "impact_score": 8.9,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Education Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ed-9",
+    "title": "Study Group Formation Platform",
+    "text": "Study Group Formation Platform requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Study Group Formation Platform",
+      "domain": "Education",
+      "difficulty": "High",
+      "impact_score": 9.2,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Education Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ed-10",
+    "title": "Academic Support Chatbot",
+    "text": "Academic Support Chatbot requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Academic Support Chatbot",
+      "domain": "Education",
+      "difficulty": "Medium",
+      "impact_score": 8.0,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Education Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ed-11",
+    "title": "Scholarship Opportunity Alerting",
+    "text": "Scholarship Opportunity Alerting requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Scholarship Opportunity Alerting",
+      "domain": "Education",
+      "difficulty": "Medium",
+      "impact_score": 8.3,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Education Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ed-12",
+    "title": "Registrar Workflow Simplification",
+    "text": "Registrar Workflow Simplification requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Registrar Workflow Simplification",
+      "domain": "Education",
+      "difficulty": "High",
+      "impact_score": 8.6,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Education Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ed-13",
+    "title": "Classroom Accessibility Enhancements",
+    "text": "Classroom Accessibility Enhancements requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Classroom Accessibility Enhancements",
+      "domain": "Education",
+      "difficulty": "Medium",
+      "impact_score": 8.9,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Education Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ed-14",
+    "title": "Peer Review Coordination",
+    "text": "Peer Review Coordination requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Peer Review Coordination",
+      "domain": "Education",
+      "difficulty": "Medium",
+      "impact_score": 9.2,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Education Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ed-15",
+    "title": "Skill Credentialing Tracker",
+    "text": "Skill Credentialing Tracker requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Skill Credentialing Tracker",
+      "domain": "Education",
+      "difficulty": "High",
+      "impact_score": 8.0,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Education Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ed-16",
+    "title": "Faculty Availability Matching",
+    "text": "Faculty Availability Matching requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Faculty Availability Matching",
+      "domain": "Education",
+      "difficulty": "Medium",
+      "impact_score": 8.3,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Education Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ed-17",
+    "title": "Extracurricular Impact Analysis",
+    "text": "Extracurricular Impact Analysis requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Extracurricular Impact Analysis",
+      "domain": "Education",
+      "difficulty": "Medium",
+      "impact_score": 8.6,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Education Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ed-18",
+    "title": "Onboarding Guidance for New Students",
+    "text": "Onboarding Guidance for New Students requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Onboarding Guidance for New Students",
+      "domain": "Education",
+      "difficulty": "High",
+      "impact_score": 8.9,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Education Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ed-19",
+    "title": "Learning Outcome Transparency",
+    "text": "Learning Outcome Transparency requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Learning Outcome Transparency",
+      "domain": "Education",
+      "difficulty": "Medium",
+      "impact_score": 9.2,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Education Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ed-20",
+    "title": "Continuing Education Path Planner",
+    "text": "Continuing Education Path Planner requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Continuing Education Path Planner",
+      "domain": "Education",
+      "difficulty": "Medium",
+      "impact_score": 8.0,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Education Research Report",
+      "sourceType": "Report"
+    }
+  }
+]

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>InnovatorOS | Architecture Agent</title>
+<!-- Google Fonts: Geist & JetBrains Mono -->
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=JetBrains+Mono:wght@100..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#1b1b1b",
+                    "surface-tint": "#2ae500",
+                    "surface-container-highest": "#343535",
+                    "primary-fixed-dim": "#2ae500",
+                    "outline-variant": "#3c4b35",
+                    "outline": "#85967c",
+                    "tertiary-fixed": "#e5e2e1",
+                    "secondary-fixed-dim": "#c6c6c6",
+                    "inverse-surface": "#e3e2e2",
+                    "inverse-primary": "#106e00",
+                    "background": "#121414",
+                    "surface-dim": "#121414",
+                    "on-surface": "#e3e2e2",
+                    "tertiary-fixed-dim": "#c8c6c5",
+                    "secondary-fixed": "#e2e2e2",
+                    "on-primary-fixed-variant": "#095300",
+                    "on-secondary-container": "#b5b5b5",
+                    "on-tertiary-fixed": "#1c1b1b",
+                    "surface-variant": "#343535",
+                    "surface-bright": "#383939",
+                    "on-tertiary": "#313030",
+                    "on-secondary-fixed-variant": "#474747",
+                    "primary-container": "#39ff14",
+                    "on-surface-variant": "#baccb0",
+                    "on-primary": "#053900",
+                    "on-error": "#690005",
+                    "tertiary": "#fdf9f9",
+                    "primary-fixed": "#79ff5b",
+                    "on-background": "#e3e2e2",
+                    "error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#474646",
+                    "on-primary-container": "#107100",
+                    "secondary": "#c6c6c6",
+                    "surface-container-high": "#292a2a",
+                    "surface-container-low": "#1a1c1c",
+                    "error": "#ffb4ab",
+                    "surface": "#121414",
+                    "on-primary-fixed": "#022100",
+                    "secondary-container": "#474747",
+                    "primary": "#efffe3",
+                    "on-error-container": "#ffdad6",
+                    "surface-container": "#1e2020",
+                    "on-tertiary-container": "#626161",
+                    "inverse-on-surface": "#2f3131",
+                    "tertiary-container": "#e0dddc",
+                    "surface-container-lowest": "#0d0e0f",
+                    "on-secondary": "#303030"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "unit": "4px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "40px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Geist"],
+                    "body-sm": ["Geist"],
+                    "mono-label": ["JetBrains Mono"],
+                    "button": ["Geist"],
+                    "body-lg": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "display-lg": ["Geist"],
+                    "headline-lg-mobile": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "mono-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "button": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(18, 20, 20, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid #2A2A2A;
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+        }
+        .pulse-dot {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .5; transform: scale(1.2); }
+        }
+        .diagram-line {
+            stroke-dasharray: 10;
+            animation: dash 5s linear infinite;
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: -100; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-sm selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-background/70 backdrop-blur-xl border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="terminal">terminal</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold tracking-tighter text-primary">InnovatorOS</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A high-contrast profile avatar of a tech professional in a dark studio setting. The lighting is dramatic with neon green rim light highlights, reflecting the InnovatorOS brand aesthetic of technical sophistication and high-performance AI development environments." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvTuZfAL15ypYHM1dx9nzhPRjWwUBGy1PAXj27JFbSAEC8cEMbHjlhM9qG4l-8WsDKwyTF3hHcidL9HxmiiQhGiV2LiCBX8H_vDAqT0XBLVURHSPJyTDTbh59xsuPO2dVKihErSkSvi4CsiO2ES7EQgZlsOclTG_RpHj5JepgaIhDzalO1EOM2ARQj9yS9RkqLZRg78L8DNdDYees_HVKLkYIQbIsp4BX3uWp00GKlOEhChwrFKRvrlZyByYdYFoo4pbGCgEXgInOP"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-32 px-margin-mobile max-w-md mx-auto">
+<!-- Header Section -->
+<section class="mb-8">
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded bg-primary-container/10 border border-primary/20 text-primary font-mono-label text-mono-label">Active Project</span>
+<span class="text-on-surface-variant font-mono-label text-mono-label">v1.0.4</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-1">Architecture Agent</h1>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Project: Autonomous Logistics Sync</p>
+<p class="mt-4 text-on-surface/80 leading-relaxed">Designing high-performance technical systems with real-time AI synchronization and distributed node scaling.</p>
+</section>
+<!-- System Architecture Diagram (High-Fidelity UI Component) -->
+<section class="mb-8 overflow-hidden">
+<h2 class="font-mono-label text-mono-label uppercase tracking-widest text-on-surface-variant mb-4 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary pulse-dot"></span>
+                System Blueprint
+            </h2>
+<div class="glass-card rounded-xl p-6 relative aspect-square flex items-center justify-center bg-surface-container-lowest">
+<!-- SVG Diagram Background -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none px-4" viewbox="0 0 400 400">
+<path class="diagram-line stroke-primary/30 stroke-2 fill-none" d="M200 80 L200 150"></path>
+<path class="diagram-line stroke-primary/30 stroke-2 fill-none" d="M200 250 L200 320"></path>
+<path class="diagram-line stroke-primary/30 stroke-2 fill-none" d="M100 200 L160 200"></path>
+<path class="diagram-line stroke-primary/30 stroke-2 fill-none" d="M240 200 L300 200"></path>
+<path class="diagram-line stroke-primary/20 stroke-1 fill-none" d="M100 200 Q200 50 300 200" stroke-dasharray="4"></path>
+</svg>
+<!-- Nodes -->
+<div class="relative w-full h-full">
+<!-- Top: AI Layer -->
+<div class="absolute top-[10%] left-1/2 -translate-x-1/2 flex flex-col items-center">
+<div class="w-12 h-12 rounded-lg bg-primary-container/20 border border-primary/40 flex items-center justify-center text-primary neon-glow">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+</div>
+<span class="mt-2 font-mono-label text-mono-label text-primary">AI LAYER</span>
+</div>
+<!-- Center: Backend -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+<div class="w-16 h-16 rounded-full bg-surface-container-high border-2 border-primary/60 flex items-center justify-center text-primary shadow-[0_0_20px_rgba(57,255,20,0.2)]">
+<span class="material-symbols-outlined text-3xl" data-icon="dns">dns</span>
+</div>
+<span class="mt-2 font-mono-label text-[10px] text-on-surface">CORE API</span>
+</div>
+<!-- Left: Frontend -->
+<div class="absolute top-1/2 left-0 -translate-y-1/2 flex flex-col items-center">
+<div class="w-12 h-12 rounded-lg bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="web">web</span>
+</div>
+<span class="mt-2 font-mono-label text-[10px] text-on-surface-variant">FRONTEND</span>
+</div>
+<!-- Right: DB -->
+<div class="absolute top-1/2 right-0 -translate-y-1/2 flex flex-col items-center">
+<div class="w-12 h-12 rounded-lg bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+</div>
+<span class="mt-2 font-mono-label text-[10px] text-on-surface-variant">POSTGRES</span>
+</div>
+<!-- Bottom: Deployment -->
+<div class="absolute bottom-[10%] left-1/2 -translate-x-1/2 flex flex-col items-center">
+<div class="w-12 h-12 rounded-lg bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="cloud_sync">cloud_sync</span>
+</div>
+<span class="mt-2 font-mono-label text-[10px] text-on-surface-variant">DEPLOYMENT</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Recommended Tech Stack -->
+<section class="mb-8">
+<h2 class="font-mono-label text-mono-label uppercase tracking-widest text-on-surface-variant mb-4">Architecture Stack</h2>
+<div class="space-y-3">
+<!-- Stack Item 1 -->
+<div class="glass-card rounded-xl p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-lg" data-icon="layers">layers</span>
+</div>
+<div>
+<p class="font-mono-label text-mono-label text-on-surface-variant">Frontend</p>
+<p class="font-headline-md text-headline-md text-on-surface">Next.js 14</p>
+</div>
+</div>
+<span class="text-primary material-symbols-outlined" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<!-- Stack Item 2 -->
+<div class="glass-card rounded-xl p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-lg" data-icon="bolt">bolt</span>
+</div>
+<div>
+<p class="font-mono-label text-mono-label text-on-surface-variant">AI Logic</p>
+<p class="font-headline-md text-headline-md text-on-surface">PyTorch / LangChain</p>
+</div>
+</div>
+<span class="text-primary material-symbols-outlined" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<!-- Stack Item 3 -->
+<div class="glass-card rounded-xl p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-lg" data-icon="storage">storage</span>
+</div>
+<div>
+<p class="font-mono-label text-mono-label text-on-surface-variant">Database</p>
+<p class="font-headline-md text-headline-md text-on-surface">PostgreSQL (Supabase)</p>
+</div>
+</div>
+<span class="text-primary material-symbols-outlined" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</section>
+<!-- Development Complexity Card -->
+<section class="mb-8">
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-5 overflow-hidden relative">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h2 class="font-mono-label text-mono-label text-on-surface-variant uppercase mb-1">Estimated Complexity</h2>
+<p class="font-display-lg text-display-lg text-on-surface">High</p>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-error font-mono-label text-mono-label bg-error-container/20 px-2 py-0.5 rounded">Risk Level: 4/5</span>
+</div>
+</div>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between font-mono-label text-mono-label mb-1.5">
+<span class="text-on-surface-variant">Real-time Requirements</span>
+<span class="text-primary">92%</span>
+</div>
+<div class="h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[92%] rounded-full shadow-[0_0_8px_rgba(57,255,20,0.5)]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-mono-label text-mono-label mb-1.5">
+<span class="text-on-surface-variant">Security Architecture</span>
+<span class="text-primary">78%</span>
+</div>
+<div class="h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[78%] rounded-full shadow-[0_0_8px_rgba(57,255,20,0.5)]"></div>
+</div>
+</div>
+</div>
+<div class="mt-6 flex gap-2">
+<div class="flex-1 bg-surface-container-high rounded-lg p-3 border border-outline-variant/30 text-center">
+<p class="font-mono-label text-mono-label text-on-surface-variant">Est. Effort</p>
+<p class="font-headline-md text-headline-md text-on-surface">320 hrs</p>
+</div>
+<div class="flex-1 bg-surface-container-high rounded-lg p-3 border border-outline-variant/30 text-center">
+<p class="font-mono-label text-mono-label text-on-surface-variant">Team Size</p>
+<p class="font-headline-md text-headline-md text-on-surface">4 Units</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Primary Action Button -->
+<button class="w-full py-4 bg-primary-container text-on-primary-container font-button text-button rounded-xl font-bold uppercase tracking-widest neon-glow active:scale-95 transition-transform flex items-center justify-center gap-2">
+            Generate Team Plan
+            <span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+</button>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe h-20 bg-surface-container/80 backdrop-blur-xl border-t border-outline-variant shadow-2xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-mono-label text-mono-label">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold bg-primary-container/20 rounded-xl px-3 py-1 scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+<span class="font-mono-label text-mono-label">Agents</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+<span class="font-mono-label text-mono-label">Projects</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="folder_special">folder_special</span>
+<span class="font-mono-label text-mono-label">Vault</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-mono-label text-mono-label">AI</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interactions
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.classList.add('opacity-80', 'scale-95');
+            });
+            el.addEventListener('mouseup', () => {
+                el.classList.remove('opacity-80', 'scale-95');
+            });
+            el.addEventListener('mouseleave', () => {
+                el.classList.remove('opacity-80', 'scale-95');
+            });
+        });
+    </script>
+</body></html>

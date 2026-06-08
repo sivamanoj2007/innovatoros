@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(18, 18, 18, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid #2A2A2A;
+        }
+        .neon-glow:hover {
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+        }
+        .pulse-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #39ff14;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #39ff14;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.7; }
+        }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #000000; }
+        ::-webkit-scrollbar-thumb { background: #2A2A2A; border-radius: 10px; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#fdf9f9",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-container": "#626161",
+                        "surface-variant": "#343535",
+                        "outline": "#85967c",
+                        "primary-fixed-dim": "#2ae500",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "tertiary-container": "#e0dddc",
+                        "on-primary-fixed": "#022100",
+                        "primary-container": "#39ff14",
+                        "secondary": "#c6c6c6",
+                        "on-surface": "#e3e2e2",
+                        "surface-container-lowest": "#0d0e0f",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "inverse-surface": "#e3e2e2",
+                        "surface-container-low": "#1a1c1c",
+                        "background": "#121414",
+                        "on-primary": "#053900",
+                        "error-container": "#93000a",
+                        "inverse-on-surface": "#2f3131",
+                        "primary-fixed": "#79ff5b",
+                        "on-secondary": "#303030",
+                        "on-secondary-fixed": "#1b1b1b",
+                        "on-error": "#690005",
+                        "secondary-container": "#474747",
+                        "on-primary-container": "#107100",
+                        "on-tertiary": "#313030",
+                        "on-surface-variant": "#baccb0",
+                        "tertiary-fixed": "#e5e2e1",
+                        "surface-container": "#1e2020",
+                        "on-secondary-fixed-variant": "#474747",
+                        "error": "#ffb4ab",
+                        "secondary-fixed": "#e2e2e2",
+                        "surface-tint": "#2ae500",
+                        "outline-variant": "#3c4b35",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-primary-fixed-variant": "#095300",
+                        "primary": "#efffe3",
+                        "on-secondary-container": "#b5b5b5",
+                        "surface-bright": "#383939",
+                        "surface-dim": "#121414",
+                        "surface-container-highest": "#343535",
+                        "surface-container-high": "#292a2a",
+                        "on-tertiary-fixed-variant": "#474646",
+                        "surface": "#121414",
+                        "on-background": "#e3e2e2",
+                        "inverse-primary": "#106e00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "unit": "4px",
+                        "container-max": "1440px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "body-lg": ["Geist"],
+                        "button": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-sm": ["Geist"],
+                        "mono-label": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "button": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "mono-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-lg min-h-screen pb-24">
+<!-- Top Navigation -->
+<header class="fixed top-0 w-full z-50 bg-background/70 backdrop-blur-md border-b border-outline-variant flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 w-full">
+<div class="flex items-center gap-3">
+<span class="font-headline-lg-mobile md:font-headline-lg text-primary-container tracking-tight">InnovatorOS</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-6 mr-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-button text-button" href="#">Dashboard</a>
+<a class="text-primary transition-colors font-button text-button" href="#">Vault</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-button text-button" href="#">Settings</a>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-primary-container/30 cursor-pointer active:opacity-80">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEXg2XOSufRRDqtynXrlI3eGyIkPzTAU7SSYdBxnqlSguQN5A9wM_MxqzhAJUcrcuCOh_E4k_3az24X52sTj9BVaXi-Up3VqHVerTsJhFOF8uuMGBSAqTnhocpoyATSCKg3QL64r0IcdrWgwgyEmqlz23IWI9dLa7R0d3CmHpueA4Jv1IMPfGLGfWIXsUnupDrDVizfsmlQUBPDFKO_nefWV24etmGG2M5i5wOTAT17Hyiz8DKolz7n3Pa7vt-mDq5ZGKFFYyDNIGa"/>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">settings</span>
+</div>
+</header>
+<main class="pt-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Hero Search Section -->
+<div class="mb-10">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">Project Vault</h1>
+<p class="font-body-sm text-on-surface-variant mb-8 max-w-2xl">Secure centralized storage for architectural blueprints, market data, and legal documentation. Optimized for AI retrieval and analysis.</p>
+<div class="relative group max-w-3xl">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant group-focus-within:text-primary-container transition-colors">search</span>
+</div>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-xl py-4 pl-12 pr-4 text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container/20 transition-all" placeholder="Search assets by name, type, or tag..." type="text"/>
+<div class="absolute inset-y-0 right-4 flex items-center">
+<kbd class="hidden md:block font-mono-label text-mono-label bg-surface-container px-2 py-1 rounded border border-outline-variant text-on-surface-variant">⌘ K</kbd>
+</div>
+</div>
+</div>
+<!-- Filter Tabs -->
+<div class="flex items-center gap-2 mb-8 overflow-x-auto pb-2 scrollbar-hide">
+<button class="px-6 py-2 rounded-full bg-primary-container text-on-primary-container font-button text-button whitespace-nowrap shadow-[0_0_15px_rgba(57,255,20,0.2)]">All Assets</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface border border-outline-variant font-button text-button whitespace-nowrap transition-colors">Blueprints</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface border border-outline-variant font-button text-button whitespace-nowrap transition-colors">Data Sets</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface border border-outline-variant font-button text-button whitespace-nowrap transition-colors">Legal</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface border border-outline-variant font-button text-button whitespace-nowrap transition-colors">Media</button>
+</div>
+<!-- File Grid/List Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Statistics Sidebar (Bento Style) -->
+<div class="lg:col-span-3 space-y-4">
+<div class="glass-card p-6 rounded-xl border border-outline-variant">
+<span class="font-mono-label text-mono-label text-primary-container mb-2 block uppercase tracking-widest">Storage Status</span>
+<div class="text-3xl font-bold text-on-surface mb-2">12.4 <span class="text-lg font-normal text-on-surface-variant">GB</span></div>
+<div class="w-full h-1 bg-surface-container rounded-full overflow-hidden mb-4">
+<div class="h-full bg-gradient-to-r from-primary-container to-primary-fixed-dim w-[65%]"></div>
+</div>
+<div class="flex justify-between font-mono-label text-mono-label text-on-surface-variant">
+<span>Used: 65%</span>
+<span>Total: 20 GB</span>
+</div>
+</div>
+<div class="glass-card p-6 rounded-xl border border-outline-variant">
+<span class="font-mono-label text-mono-label text-primary-container mb-4 block uppercase tracking-widest">Recent Activity</span>
+<div class="space-y-4">
+<div class="flex gap-3">
+<div class="pulse-dot mt-2"></div>
+<div>
+<p class="text-body-sm text-on-surface font-medium">Vault Sync Complete</p>
+<p class="text-mono-label text-on-surface-variant">2 mins ago</p>
+</div>
+</div>
+<div class="flex gap-3 opacity-70">
+<div class="w-1.5 h-1.5 rounded-full bg-on-surface-variant mt-2"></div>
+<div>
+<p class="text-body-sm text-on-surface">Legal_NDA_v2.pdf shared</p>
+<p class="text-mono-label text-on-surface-variant">1 hour ago</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Main File List -->
+<div class="lg:col-span-9">
+<div class="glass-card rounded-xl border border-outline-variant overflow-hidden">
+<div class="grid grid-cols-12 px-6 py-4 border-b border-outline-variant bg-surface-container-low font-mono-label text-mono-label text-on-surface-variant uppercase tracking-wider">
+<div class="col-span-6 md:col-span-7">File Name</div>
+<div class="hidden md:block col-span-2 text-center">Size</div>
+<div class="col-span-6 md:col-span-3 text-right">Last Modified</div>
+</div>
+<div class="divide-y divide-outline-variant">
+<!-- File Entry 1 -->
+<div class="grid grid-cols-12 px-6 py-4 hover:bg-white/5 transition-colors items-center cursor-pointer group">
+<div class="col-span-6 md:col-span-7 flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-red-500/10 flex items-center justify-center text-red-500">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div class="overflow-hidden">
+<p class="text-body-sm font-medium text-on-surface truncate">Market_Validation_Report.pdf</p>
+<p class="text-mono-label text-on-surface-variant">Legal &amp; Marketing</p>
+</div>
+</div>
+<div class="hidden md:block col-span-2 text-center text-mono-label text-on-surface-variant">2.4 MB</div>
+<div class="col-span-6 md:col-span-3 text-right">
+<p class="text-body-sm text-on-surface">Oct 24, 2023</p>
+<p class="text-mono-label text-on-surface-variant">by AI-Agent-Alpha</p>
+</div>
+</div>
+<!-- File Entry 2 -->
+<div class="grid grid-cols-12 px-6 py-4 hover:bg-white/5 transition-colors items-center cursor-pointer group">
+<div class="col-span-6 md:col-span-7 flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-primary-container/10 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined">data_object</span>
+</div>
+<div class="overflow-hidden">
+<p class="text-body-sm font-medium text-on-surface truncate">Autonomous_Logistics_Blueprint.json</p>
+<p class="text-mono-label text-on-surface-variant">Blueprints</p>
+</div>
+</div>
+<div class="hidden md:block col-span-2 text-center text-mono-label text-on-surface-variant">842 KB</div>
+<div class="col-span-6 md:col-span-3 text-right">
+<p class="text-body-sm text-on-surface">Oct 23, 2023</p>
+<p class="text-mono-label text-on-surface-variant">by User</p>
+</div>
+</div>
+<!-- File Entry 3 -->
+<div class="grid grid-cols-12 px-6 py-4 hover:bg-white/5 transition-colors items-center cursor-pointer group">
+<div class="col-span-6 md:col-span-7 flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-500">
+<span class="material-symbols-outlined">category</span>
+</div>
+<div class="overflow-hidden">
+<p class="text-body-sm font-medium text-on-surface truncate">System_Architecture_Diagram.svg</p>
+<p class="text-mono-label text-on-surface-variant">Assets</p>
+</div>
+</div>
+<div class="hidden md:block col-span-2 text-center text-mono-label text-on-surface-variant">1.2 MB</div>
+<div class="col-span-6 md:col-span-3 text-right">
+<p class="text-body-sm text-on-surface">Oct 21, 2023</p>
+<p class="text-mono-label text-on-surface-variant">by AI-Agent-Beta</p>
+</div>
+</div>
+<!-- File Entry 4 -->
+<div class="grid grid-cols-12 px-6 py-4 hover:bg-white/5 transition-colors items-center cursor-pointer group">
+<div class="col-span-6 md:col-span-7 flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-500">
+<span class="material-symbols-outlined">policy</span>
+</div>
+<div class="overflow-hidden">
+<p class="text-body-sm font-medium text-on-surface truncate">IP_Agreement_InnovatorOS.pdf</p>
+<p class="text-mono-label text-on-surface-variant">Legal</p>
+</div>
+</div>
+<div class="hidden md:block col-span-2 text-center text-mono-label text-on-surface-variant">4.1 MB</div>
+<div class="col-span-6 md:col-span-3 text-right">
+<p class="text-body-sm text-on-surface">Oct 19, 2023</p>
+<p class="text-mono-label text-on-surface-variant">by Legal_Admin</p>
+</div>
+</div>
+<!-- File Entry 5 -->
+<div class="grid grid-cols-12 px-6 py-4 hover:bg-white/5 transition-colors items-center cursor-pointer group">
+<div class="col-span-6 md:col-span-7 flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">folder</span>
+</div>
+<div class="overflow-hidden">
+<p class="text-body-sm font-medium text-on-surface truncate">Archive_2022_Metadata</p>
+<p class="text-mono-label text-on-surface-variant">Folder</p>
+</div>
+</div>
+<div class="hidden md:block col-span-2 text-center text-mono-label text-on-surface-variant">--</div>
+<div class="col-span-6 md:col-span-3 text-right">
+<p class="text-body-sm text-on-surface">Oct 15, 2023</p>
+<p class="text-mono-label text-on-surface-variant">System</p>
+</div>
+</div>
+</div>
+<div class="p-4 bg-surface-container-lowest text-center">
+<button class="text-button font-button text-primary-container hover:underline">View All Assets</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-8 md:bottom-12 md:right-12 w-16 h-16 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-[0_8px_32px_rgba(57,255,20,0.4)] hover:scale-110 active:scale-95 transition-all z-40 group">
+<span class="material-symbols-outlined text-3xl font-bold">add</span>
+<span class="absolute right-20 bg-background border border-outline-variant px-3 py-1 rounded text-mono-label text-on-surface whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Upload New Asset</span>
+</button>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center py-2 px-4 pb-safe bg-background/80 backdrop-blur-xl border-t border-outline-variant z-50 md:hidden">
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all duration-300 active:scale-95">
+<span class="material-symbols-outlined">home</span>
+<span class="font-mono-label text-mono-label">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all duration-300 active:scale-95">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-mono-label text-mono-label">Agents</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all duration-300 active:scale-95">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-mono-label text-mono-label">Projects</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary-container bg-primary-container/10 rounded-xl px-3 py-1 shadow-[0_0_15px_rgba(57,255,20,0.2)]">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-mono-label text-mono-label">Vault</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all duration-300 active:scale-95">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-mono-label text-mono-label">AI</span>
+</div>
+</nav>
+<script>
+        // Simple search highlight micro-interaction
+        document.querySelector('input[type="text"]').addEventListener('input', function(e) {
+            const items = document.querySelectorAll('.divide-y > div');
+            const term = e.target.value.toLowerCase();
+            
+            items.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(term)) {
+                    item.style.display = 'grid';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        // Tab selection logic
+        const tabs = document.querySelectorAll('.flex.items-center.gap-2 button');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => {
+                    t.classList.remove('bg-primary-container', 'text-on-primary-container', 'shadow-[0_0_15px_rgba(57,255,20,0.2)]');
+                    t.classList.add('bg-surface-container-low', 'text-on-surface-variant', 'border', 'border-outline-variant');
+                });
+                tab.classList.remove('bg-surface-container-low', 'text-on-surface-variant', 'border', 'border-outline-variant');
+                tab.classList.add('bg-primary-container', 'text-on-primary-container', 'shadow-[0_0_15px_rgba(57,255,20,0.2)]');
+            });
+        });
+    </script>
+</body></html>

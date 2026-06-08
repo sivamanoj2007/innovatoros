@@ -1,0 +1,362 @@
+[
+  {
+    "id": "ag-1",
+    "title": "Precision Irrigation Scheduling",
+    "text": "Precision Irrigation Scheduling requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Precision Irrigation Scheduling",
+      "domain": "Agriculture",
+      "difficulty": "Medium",
+      "impact_score": 8.3,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Agriculture Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ag-2",
+    "title": "Crop Disease Early Detection",
+    "text": "Crop Disease Early Detection requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Crop Disease Early Detection",
+      "domain": "Agriculture",
+      "difficulty": "Medium",
+      "impact_score": 8.6,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Agriculture Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ag-3",
+    "title": "Farm-to-Market Logistics Optimization",
+    "text": "Farm-to-Market Logistics Optimization requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Farm-to-Market Logistics Optimization",
+      "domain": "Agriculture",
+      "difficulty": "High",
+      "impact_score": 8.9,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Agriculture Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ag-4",
+    "title": "Soil Health Recommendation System",
+    "text": "Soil Health Recommendation System requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Soil Health Recommendation System",
+      "domain": "Agriculture",
+      "difficulty": "Medium",
+      "impact_score": 9.2,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Agriculture Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ag-5",
+    "title": "Smallholder Financial Access",
+    "text": "Smallholder Financial Access requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Smallholder Financial Access",
+      "domain": "Agriculture",
+      "difficulty": "Medium",
+      "impact_score": 8.0,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Agriculture Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ag-6",
+    "title": "Predictive Harvest Planning",
+    "text": "Predictive Harvest Planning requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Predictive Harvest Planning",
+      "domain": "Agriculture",
+      "difficulty": "High",
+      "impact_score": 8.3,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Agriculture Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ag-7",
+    "title": "Weather-Adaptive Planting Guidance",
+    "text": "Weather-Adaptive Planting Guidance requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Weather-Adaptive Planting Guidance",
+      "domain": "Agriculture",
+      "difficulty": "Medium",
+      "impact_score": 8.6,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Agriculture Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ag-8",
+    "title": "Supply Chain Traceability Dashboard",
+    "text": "Supply Chain Traceability Dashboard requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Supply Chain Traceability Dashboard",
+      "domain": "Agriculture",
+      "difficulty": "Medium",
+      "impact_score": 8.9,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Agriculture Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ag-9",
+    "title": "Sustainable Nutrient Management",
+    "text": "Sustainable Nutrient Management requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Sustainable Nutrient Management",
+      "domain": "Agriculture",
+      "difficulty": "High",
+      "impact_score": 9.2,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Agriculture Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ag-10",
+    "title": "Farm Equipment Utilization Tracking",
+    "text": "Farm Equipment Utilization Tracking requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Farm Equipment Utilization Tracking",
+      "domain": "Agriculture",
+      "difficulty": "Medium",
+      "impact_score": 8.0,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Agriculture Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ag-11",
+    "title": "Livestock Health Monitoring",
+    "text": "Livestock Health Monitoring requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Livestock Health Monitoring",
+      "domain": "Agriculture",
+      "difficulty": "Medium",
+      "impact_score": 8.3,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Agriculture Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ag-12",
+    "title": "Water Usage Efficiency Alerts",
+    "text": "Water Usage Efficiency Alerts requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Water Usage Efficiency Alerts",
+      "domain": "Agriculture",
+      "difficulty": "High",
+      "impact_score": 8.6,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Agriculture Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ag-13",
+    "title": "Farmer Training Content Delivery",
+    "text": "Farmer Training Content Delivery requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Farmer Training Content Delivery",
+      "domain": "Agriculture",
+      "difficulty": "Medium",
+      "impact_score": 8.9,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Agriculture Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ag-14",
+    "title": "Market Price Forecasting",
+    "text": "Market Price Forecasting requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Market Price Forecasting",
+      "domain": "Agriculture",
+      "difficulty": "Medium",
+      "impact_score": 9.2,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Agriculture Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ag-15",
+    "title": "Agri-input Waste Reduction",
+    "text": "Agri-input Waste Reduction requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Agri-input Waste Reduction",
+      "domain": "Agriculture",
+      "difficulty": "High",
+      "impact_score": 8.0,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Agriculture Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ag-16",
+    "title": "Rural Distribution Network Mapping",
+    "text": "Rural Distribution Network Mapping requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Rural Distribution Network Mapping",
+      "domain": "Agriculture",
+      "difficulty": "Medium",
+      "impact_score": 8.3,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Agriculture Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ag-17",
+    "title": "Community Seed Exchange Platform",
+    "text": "Community Seed Exchange Platform requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Community Seed Exchange Platform",
+      "domain": "Agriculture",
+      "difficulty": "Medium",
+      "impact_score": 8.6,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Agriculture Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ag-18",
+    "title": "Crop Rotation Decision Support",
+    "text": "Crop Rotation Decision Support requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Crop Rotation Decision Support",
+      "domain": "Agriculture",
+      "difficulty": "High",
+      "impact_score": 8.9,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Agriculture Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ag-19",
+    "title": "Urban Agriculture Resource Matching",
+    "text": "Urban Agriculture Resource Matching requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Urban Agriculture Resource Matching",
+      "domain": "Agriculture",
+      "difficulty": "Medium",
+      "impact_score": 9.2,
+      "required_skills": [
+        "Data Analysis",
+        "Systems Design",
+        "UX"
+      ],
+      "source": "Agriculture Research Report",
+      "sourceType": "Report"
+    }
+  },
+  {
+    "id": "ag-20",
+    "title": "Smart Pest Management",
+    "text": "Smart Pest Management requires more intelligent workflows, real-time insights, and better coordination in modern systems.",
+    "metadata": {
+      "title": "Smart Pest Management",
+      "domain": "Agriculture",
+      "difficulty": "Medium",
+      "impact_score": 8.0,
+      "required_skills": [
+        "AI",
+        "API Design",
+        "Product Strategy"
+      ],
+      "source": "Agriculture Research Report",
+      "sourceType": "Report"
+    }
+  }
+]
