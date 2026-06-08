@@ -1,168 +1,247 @@
 import { Link } from "react-router-dom";
 
-const WORKFLOW_STEPS = [
+const NAV_ITEMS = [
+  { label: "Product", href: "#product" },
+  { label: "Workflow", href: "#workflow" },
+  { label: "Agents", href: "#agents" },
+  { label: "Customers", href: "#customers" },
+];
+
+const STATS = [
+  { value: "+2,500", label: "Ideas surfaced" },
+  { value: "98%", label: "AI-backed confidence" },
+  { value: "14", label: "Workflow stages" },
+  { value: "120+", label: "Pitch decks generated" },
+];
+
+const FEATURES = [
   {
-    title: "Problem Discovery",
-    path: "/innovatoros",
-    description:
-      "Start by identifying the problems that matter most to your users and your project.",
-    enabled: true,
+    title: "Problem discovery engine",
+    description: "Surface the highest potential problems with topic-aware AI analysis.",
   },
   {
-    title: "Problem Intelligence",
-    path: "/problem-intelligence-agent",
-    description:
-      "Analyze the strongest problem opportunities before moving into solutions.",
-    enabled: false,
+    title: "Structured validation scoring",
+    description: "Validate demand, feasibility, and competitive strength in one dashboard.",
   },
   {
-    title: "Validation",
-    path: "/validation-agent",
-    description:
-      "Confirm your idea with feasibility checks and user-focused validation.",
-    enabled: false,
+    title: "Solution landscape analysis",
+    description: "Compare candidate approaches for clarity and differentiation.",
   },
   {
-    title: "Solution Landscape",
-    path: "/solution-landscape-agent",
-    description:
-      "Design the best solution only after you've validated the problem.",
-    enabled: false,
+    title: "Architecture recommendations",
+    description: "Generate deployment-ready system and AI design proposals.",
   },
+  {
+    title: "Team formation planner",
+    description: "Turn skill gaps into a practical execution team blueprint.",
+  },
+  {
+    title: "Pitch deck & story",
+    description: "Export investor-ready decks with a single click.",
+  },
+];
+
+const WORKFLOW = [
+  { step: "Discover", detail: "Identify the highest-impact problem." },
+  { step: "Intelligence", detail: "Gather market context and stakeholders." },
+  { step: "Validate", detail: "Score idea feasibility and demand." },
+  { step: "Design", detail: "Build solution and architecture strategy." },
+  { step: "Present", detail: "Publish pitch decks and launch plans." },
 ];
 
 const AGENTS = [
   {
-    title: "Intelligence Agent",
-    icon: "psychology",
-    description:
-      "Synthesizes data from academic papers and market reports.",
+    title: "Discovery Agent",
+    description: "Find problem spaces with the strongest impact signals.",
   },
   {
-    title: "Validation Guard",
-    icon: "shield",
-    description:
-      "Stress-tests project assumptions against real-world constraints.",
+    title: "Validation Agent",
+    description: "Assess demand, competition, and execution risk.",
   },
   {
-    title: "Architect Agent",
-    icon: "code",
-    description: "Generates scalable system designs and database schemas.",
+    title: "Architecture Agent",
+    description: "Recommend scalable, student-friendly tech architectures.",
+  },
+];
+
+const TESTIMONIALS = [
+  {
+    quote: "InnovatorOS turned our vague idea into a clear roadmap and pitch in one afternoon.",
+    name: "Aisha M.",
+    role: "Founder, Campus Startup",
+  },
+  {
+    quote: "The workflow feels polished, fast, and made it easy to communicate our vision.",
+    name: "Daniel K.",
+    role: "Product Designer",
   },
 ];
 
 export default function Home() {
   return (
-    <div className="page page-home">
-      <section className="hero-section">
-        <div className="hero-copy">
-          <div className="hero-badge">
-            <span className="pulse-dot" />
-            Now in Beta v1.0.4
+    <div className="mx-auto max-w-[1400px] space-y-16 px-4 py-8 sm:px-6 lg:px-8">
+      <section className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] items-center">
+        <div className="space-y-8">
+          <div className="inline-flex items-center gap-3 rounded-full border border-accent/20 bg-accent/10 px-4 py-2 text-sm text-accent">
+            <span className="h-2.5 w-2.5 rounded-full bg-accent" />
+            Designed for founders, builders, and student teams
           </div>
-          <h1>
-            The AI Operating System for <span>Student Innovation</span>
-          </h1>
-          <p>
-            Transform ideas into impactful projects through AI-powered problem discovery,
-            validation, innovation, and execution.
-          </p>
-          <div className="hero-buttons">
-            <Link to="/innovatoros/discover" className="button button-primary">
-              Start Building
-              <span className="material-symbols-outlined">bolt</span>
+          <div className="space-y-5">
+            <h1 className="max-w-3xl text-5xl font-semibold tracking-tight text-white sm:text-6xl">
+              The AI operating system for turning ideas into investor-ready products.
+            </h1>
+            <p className="max-w-2xl text-lg leading-8 text-muted">
+              Discover high-potential problems, validate solutions, build architecture, and export polished pitch decks — all from one modern workflow.
+            </p>
+          </div>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <Link to="/innovatoros" className="button button-primary inline-flex items-center justify-center gap-2 px-6 py-4">
+              Launch InnovatorOS
             </Link>
-            <Link to="/login" className="button button-outline">
-              Login
+            <Link to="/signup" className="button button-outline inline-flex items-center justify-center gap-2 px-6 py-4">
+              Start free trial
             </Link>
           </div>
-        </div>
-
-        <div className="hero-preview">
-          <div className="terminal-bar">
-            <span className="dot red" />
-            <span className="dot yellow" />
-            <span className="dot green" />
-          </div>
-          <div className="preview-card">
-            <img
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdFNBQTSUJNIkEE2kU8hgVoThvUjs0I7NHB49AU8O09VgAwDAzweXnKglmoFk0VxUIZI5Sq2mtTKupgbpjr3K-Tm_xiRuydL8ET-L53gyXirob7ojAjgiHRzA4Flhr3NzWyddtRxKEuDkZA0pSVe3Afx60kkPu4JYl97_bJjPdqqLCO8lJi8G0VYq-XcL8EDzmCIqE47RcMmhX-_RFIkyPAPjyHkr5K9n_nspyTYqOWY1ZxApQITHeDVjsXbnkQ0zMYCNVRDeQILvx"
-              alt="InnovatorOS Interface Preview"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="section centered">
-        <span className="section-label">The Challenge</span>
-        <h2>Bridging the Innovation Gap</h2>
-        <p>
-          Most student projects fail not because of a lack of effort, but due to solving the wrong problems.
-          InnovatorOS helps you start with the right problem before you build the solution.
-        </p>
-      </section>
-
-      <section className="section workflow-section">
-        <h2>Follow the Step-by-Step Flow</h2>
-        <div className="workflow-grid">
-          {WORKFLOW_STEPS.map((step) => (
-            <article
-              key={step.title}
-              className={`glass-card ${step.enabled ? "" : "disabled"}`}
-            >
-              <h3>{step.title}</h3>
-              <p>{step.description}</p>
-              {step.enabled ? (
-                <Link to={step.path} className="button button-primary">
-                  Begin
-                </Link>
-              ) : (
-                <button className="button button-outline" disabled>
-                  Locked
-                </button>
-              )}
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="section agents-section">
-        <div className="agents-copy">
-          <span className="section-label">Our Intelligence Layer</span>
-          <h2>Specialized AI Agents for Every Stage</h2>
-          <div className="agent-list">
-            {AGENTS.map((agent) => (
-              <div key={agent.title} className="agent-item">
-                <span className="material-symbols-outlined">{agent.icon}</span>
-                <div>
-                  <h4>{agent.title}</h4>
-                  <p>{agent.description}</p>
-                </div>
+          <div className="grid gap-4 sm:grid-cols-4">
+            {STATS.map((stat) => (
+              <div key={stat.label} className="rounded-[20px] border border-white/10 bg-[#111111]/95 px-5 py-4 text-white">
+                <p className="text-2xl font-semibold">{stat.value}</p>
+                <p className="mt-2 text-sm text-muted">{stat.label}</p>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="agents-visual">
-          <div className="visual-card">
-            <img
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnKviT_azd0mUQAyiAHFtGImgzG1zE2wwd4y6ZOpRJrL1y-otNy_JaYMWsR-obPDEPFvcCBCpoWygZcqDCho68wxxtYk261L1wP2PWnHxfjIGKDKuWfnUGSVmXn6Nd_hLeSH3KHVncTmFjKcLj-QIysUBgdYox197tD2-QQNHvGQ_OzohSYeErAXxsGbIFvrrdxF-CH_EZ2QhVKtOm4aaH4nTSgLQAlOecsuS5I_CJdYfzvjERd3j-LKtNmV7fRQdMKzx1sU1IgPdZ"
-              alt="AI Core Illustration"
-            />
+        <div className="rounded-[28px] border border-white/10 bg-[#0f0f0f]/95 p-6 shadow-glow">
+          <div className="flex items-center justify-between rounded-[20px] border border-white/10 bg-white/5 px-4 py-3 text-sm text-muted">
+            <span>Live project dashboard</span>
+            <span className="rounded-full bg-white/5 px-3 py-1 text-xs uppercase tracking-[0.24em] text-accent">Beta</span>
+          </div>
+          <div className="mt-6 space-y-5">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="rounded-[20px] border border-white/10 bg-[#111111]/95 p-5">
+                <p className="text-xs uppercase tracking-[0.24em] text-muted">Project score</p>
+                <p className="mt-3 text-3xl font-semibold text-white">89 / 100</p>
+              </div>
+              <div className="rounded-[20px] border border-white/10 bg-[#111111]/95 p-5">
+                <p className="text-xs uppercase tracking-[0.24em] text-muted">Stage</p>
+                <p className="mt-3 text-3xl font-semibold text-white">Validation</p>
+              </div>
+            </div>
+            <div className="rounded-[24px] border border-white/10 bg-[#111111]/95 p-5">
+              <div className="flex items-center justify-between text-sm text-muted">
+                <span>Problem discovery</span>
+                <span>89%</span>
+              </div>
+              <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-white/10">
+                <div className="h-full w-[89%] rounded-full bg-accent" />
+              </div>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="rounded-[20px] border border-white/10 bg-[#111111]/95 p-5">
+                <p className="text-sm text-muted">Next step</p>
+                <p className="mt-2 text-white">Review competitive landscape</p>
+              </div>
+              <div className="rounded-[20px] border border-white/10 bg-[#111111]/95 p-5">
+                <p className="text-sm text-muted">Confidence</p>
+                <p className="mt-2 text-white">High</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="section cta-section">
-        <div className="cta-card">
-          <h2>Ready to lead the next wave of innovation?</h2>
-          <p>
-            Join over 5,000+ student innovators who are building the future with AI.
+      <section id="product" className="grid gap-6">
+        <div className="space-y-3">
+          <p className="text-sm uppercase tracking-[0.24em] text-accent">Product</p>
+          <h2 className="text-3xl font-semibold text-white">Everything your team needs in a premium product flow.</h2>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {FEATURES.map((feature) => (
+            <div key={feature.title} className="rounded-[24px] border border-white/10 bg-[#111111]/95 p-6 shadow-glow">
+              <h3 className="text-xl font-semibold text-white">{feature.title}</h3>
+              <p className="mt-3 text-sm leading-6 text-muted">{feature.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="workflow" className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="space-y-3">
+          <p className="text-sm uppercase tracking-[0.24em] text-accent">Workflow</p>
+          <h2 className="text-3xl font-semibold text-white">A timeline built for high-velocity product teams.</h2>
+          <p className="max-w-xl text-muted">
+            Follow a simple, actionable path from discovery to pitch, with each stage surfaced in clean, card-based steps.
           </p>
-          <Link to="/signup" className="button button-primary button-cta">
-            Launch Your First Project
-            <span className="material-symbols-outlined">rocket</span>
-          </Link>
+        </div>
+        <div className="space-y-4">
+          {WORKFLOW.map((item, index) => (
+            <div key={item.step} className="flex items-start gap-4 rounded-[24px] border border-white/10 bg-[#111111]/95 p-6 shadow-glow">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5 text-lg font-semibold text-white">
+                {index + 1}
+              </div>
+              <div>
+                <h3 className="text-xl font-semibold text-white">{item.step}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted">{item.detail}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="agents" className="grid gap-6">
+        <div className="space-y-3">
+          <p className="text-sm uppercase tracking-[0.24em] text-accent">AI Agents</p>
+          <h2 className="text-3xl font-semibold text-white">Intelligent assistants for every phase.</h2>
+        </div>
+        <div className="grid gap-4 md:grid-cols-3">
+          {AGENTS.map((agent) => (
+            <div key={agent.title} className="rounded-[24px] border border-white/10 bg-[#111111]/95 p-6 shadow-glow">
+              <h3 className="text-xl font-semibold text-white">{agent.title}</h3>
+              <p className="mt-3 text-sm leading-6 text-muted">{agent.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="customers" className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="space-y-3">
+          <p className="text-sm uppercase tracking-[0.24em] text-accent">Customers</p>
+          <h2 className="text-3xl font-semibold text-white">Loved by founders and campus teams.</h2>
+          <p className="max-w-xl text-muted">
+            InnovatorOS brings clarity to every stage, helping teams share stronger ideas and better presentations.
+          </p>
+        </div>
+        <div className="grid gap-4">
+          {TESTIMONIALS.map((item) => (
+            <div key={item.name} className="rounded-[24px] border border-white/10 bg-[#111111]/95 p-6 shadow-glow">
+              <p className="text-lg leading-8 text-white">“{item.quote}”</p>
+              <div className="mt-5 space-y-1 text-sm text-muted">
+                <p>{item.name}</p>
+                <p className="uppercase tracking-[0.24em] text-accent">{item.role}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="rounded-[28px] border border-white/10 bg-[#0d0d0d]/95 p-10 shadow-glow">
+        <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+          <div className="space-y-4">
+            <p className="text-sm uppercase tracking-[0.24em] text-accent">Ready to move faster?</p>
+            <h2 className="text-4xl font-semibold text-white">Start the AI-powered workflow that keeps your team aligned.</h2>
+            <p className="max-w-2xl text-muted">
+              Get started with InnovatorOS and turn your next idea into a polished, high-confidence pitch.
+            </p>
+          </div>
+          <div className="flex flex-col gap-4 sm:flex-row">
+            <Link to="/innovatoros" className="button button-primary inline-flex items-center justify-center gap-2 px-6 py-4">
+              Launch InnovatorOS
+            </Link>
+            <Link to="/signup" className="button button-outline inline-flex items-center justify-center gap-2 px-6 py-4">
+              Create account
+            </Link>
+          </div>
         </div>
       </section>
     </div>

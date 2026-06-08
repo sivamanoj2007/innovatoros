@@ -1,5 +1,11 @@
 import { useState } from "react";
+import { jsPDF } from "jspdf";
 import { Link, useNavigate, useLocation } from "react-router-dom";
+import DashboardHeader from "../components/ui/DashboardHeader";
+import SectionCard from "../components/ui/SectionCard";
+import MetricCard from "../components/ui/MetricCard";
+import ScoreGauge from "../components/ui/ScoreGauge";
+import ComparisonTable from "../components/ui/ComparisonTable";
 
 const FLOW_STEPS = [
   {
@@ -45,8 +51,8 @@ const FLOW_STEPS = [
     description: "Turn the architecture into a week-by-week execution roadmap.",
   },
   {
-    key: "build",
-    title: "Build",
+    key: "team",
+    title: "Team Formation",
     subtitle: "Team Formation",
     description: "Allocate roles, tasks, and deliverables for a focused student team.",
   },
@@ -57,16 +63,16 @@ const FLOW_STEPS = [
     description: "Generate task-specific learning resources for every role.",
   },
   {
-    key: "present",
-    title: "Present",
-    subtitle: "Pitch Deck Agent",
-    description: "Produce presentation-ready storytelling for your project.",
-  },
-  {
     key: "predict",
     title: "Predict",
     subtitle: "Success Predictor",
     description: "Score the project on innovation, feasibility, and hackathon potential.",
+  },
+  {
+    key: "present",
+    title: "Present",
+    subtitle: "Pitch Deck Agent",
+    description: "Produce presentation-ready storytelling for your project.",
   },
 ];
 
@@ -76,6 +82,15 @@ const domainHints = [
   { match: /edu|school|college|student/i, domain: "Education" },
   { match: /transport|mobility|traffic|commute/i, domain: "Smart Mobility" },
   { match: /energy|power|solar|battery/i, domain: "Clean Energy" },
+];
+
+const QUERY_SUGGESTIONS = [
+  "Healthcare",
+  "Education",
+  "Agriculture",
+  "FinTech",
+  "Smart Cities",
+  "ClimateTech",
 ];
 
 function normalizeDomain(query) {
@@ -488,79 +503,532 @@ function generateRoadmap(problem, validation, landscape, innovation, architectur
   };
 }
 
-function generateTeamPlan() {
-  return [
-    {
-      role: "Frontend Developer",
-      responsibilities: "Build the UX, search flow, and visualization dashboards.",
-      deliverables: "Interactive search bar, stage cards, and responsive UI.",
-      deadline: "Week 2",
-    },
-    {
-      role: "Backend Developer",
-      responsibilities: "Implement API orchestration, data flow, and stage services.",
-      deliverables: "Node.js backend, database integration, API endpoints.",
-      deadline: "Week 3",
-    },
-    {
-      role: "AI Engineer",
-      responsibilities: "Develop retrieval and prompt orchestration for the innovation pipeline.",
-      deliverables: "Problem discovery and validation agent logic.",
-      deadline: "Week 3",
-    },
-    {
-      role: "UI/UX Designer",
-      responsibilities: "Design clear stage transitions, user feedback, and presentation content.",
-      deliverables: "Flow states, pitch deck layout, and interaction polish.",
-      deadline: "Week 4",
-    },
-  ];
-}
+function generateTeamPlan(payload) {
+  const currentSkills = payload?.existingSkills?.length ? payload.existingSkills : ["React", "Node.js", "Express"];
+  const requiredSkills = ["RAG development", "Prompt engineering", "AI orchestration", "Vector databases", "LLM evaluation"];
+  const missingSkills = requiredSkills.filter((skill) => !currentSkills.includes(skill));
+  const projectName = payload?.selectedProblem?.title || payload?.problem?.title || "Selected project";
+  const innovationFocus = payload?.innovationReport?.recommendedInnovationPath || "selected innovation path";
 
-function generateResources() {
-  return [
-    {
-      title: "OpenAI Prompt Engineering Guide",
-      type: "Article",
-      source: "OpenAI",
-      url: "https://platform.openai.com/docs/guides/prompting",
-    },
-    {
-      title: "Modern React Patterns",
-      type: "Video",
-      source: "YouTube",
-      url: "https://www.youtube.com/watch?v=Ke90Tje7VS0",
-    },
-    {
-      title: "System Architecture Best Practices",
-      type: "Blog",
-      source: "Medium",
-      url: "https://medium.com/system-design"
-    },
-  ];
-}
+  const weeklyAssignments = payload?.roadmapReport?.weeklyRoadmap?.map((week) => ({
+    week: week.week,
+    focus: week.objectives?.join(" • ") || "Execution focus",
+    assignments: [
+      {
+        role: "Project Lead",
+        tasks: [
+          `Align the team around ${innovationFocus} and confirm priorities for ${week.week}.`,
+          "Run sprint planning, standups, and milestone reviews.",
+        ],
+      },
+      {
+        role: "Frontend Developer",
+        tasks: [
+          `Build and polish UI components that support the roadmap goals for ${week.week}.`,
+          "Implement key screens, user flows, and responsive states.",
+        ],
+      },
+      {
+        role: "Backend Developer",
+        tasks: [
+          `Deliver APIs and service integration required by the roadmap for ${week.week}.`,
+          "Complete backend workflows, database support, and deployment readiness.",
+        ],
+      },
+      {
+        role: "AI Engineer",
+        tasks: [
+          `Execute the AI features required by the architecture and innovation plan for ${week.week}.`,
+          "Validate model prompts, embeddings, and retrieval accuracy.",
+        ],
+      },
+      {
+        role: "UI/UX Designer",
+        tasks: [
+          `Design screens, interactions, and user validation deliverables for ${week.week}.`,
+          "Review usability and hand off specs to engineering.",
+        ],
+      },
+      {
+        role: "QA Engineer",
+        tasks: [
+          "Create test cases for the deliverables produced during this week.",
+          "Run integration checks on the latest workflow and AI outputs.",
+        ],
+      },
+    ],
+  })) || [];
 
-function generatePitchDeck(problem, validation, innovation, architecture) {
   return {
-    title: `${problem.title} — InnovatorOS Pitch Deck`,
-    problemStatement: problem.description,
-    solutionOverview: `A guided AI workflow that solves ${problem.domain.toLowerCase()} challenges with data-driven recommendations and technical guidance.`,
-    validationHighlights: `Approved as ${validation.recommendation} with a demand score of ${validation.demandScore} and feasibility above 70%.`, 
-    innovationHighlights: `${innovation.title} focuses on personalization, predictive guidance, and evaluation dashboards.`,
-    architectureSummary: `A React + Node.js architecture with PostgreSQL, AI orchestration, and scalable deployment.`,
-    impact: `Improves student outcomes while enabling faster product validation and execution.`,
-    futureScope: `Expand into adjacent domains, add more integrations, and automate outcome tracking.`,
+    teamStructure: [
+      { role: "Project Lead", count: 1, purpose: "Owns the roadmap, priorities and team delivery." },
+      { role: "Frontend Developer", count: 1, purpose: "Builds the user experience and interface layers." },
+      { role: "Backend Developer", count: 1, purpose: "Implements APIs, data flows, and service orchestration." },
+      { role: "AI Engineer", count: 1, purpose: "Delivers the Gemini/RAG intelligence and model integration." },
+      { role: "UI/UX Designer", count: 1, purpose: "Shapes interactions, wireframes, and usability." },
+      { role: "QA Engineer", count: 1, purpose: "Ensures quality, reliability, and launch readiness." },
+    ],
+    roleResponsibilities: [
+      {
+        role: "Project Lead",
+        responsibilities: [
+          "Coordinate the team around architecture and roadmap priorities.",
+          "Ensure milestones and deliverables are clearly assigned.",
+          "Track risks and maintain execution readiness.",
+        ],
+        ownershipAreas: ["Project vision", "Cross-team alignment", "Milestone tracking"],
+        deliverables: ["Execution plan", "Sprint reviews", "Stakeholder updates"],
+      },
+      {
+        role: "Frontend Developer",
+        responsibilities: [
+          "Build the InnovatorOS UI and team planning experience.",
+          "Implement responsive, accessible interfaces for each workflow stage.",
+          "Integrate frontend components with backend stage APIs.",
+        ],
+        ownershipAreas: ["User-facing workflows", "Dashboard pages", "UI interactions"],
+        deliverables: ["Team planning board", "Role dashboards", "Kanban task boards"],
+      },
+      {
+        role: "Backend Developer",
+        responsibilities: [
+          "Implement the /api/flow orchestration and data persistence.",
+          "Build endpoints for architecture, roadmap, and team planning reports.",
+          "Manage integration with authentication and deployment tooling.",
+        ],
+        ownershipAreas: ["API layer", "Data services", "Security and deployment"],
+        deliverables: ["Flow service APIs", "Database models", "Report persistence"],
+      },
+      {
+        role: "AI Engineer",
+        responsibilities: [
+          "Translate architecture and roadmap context into team-ready tasks.",
+          "Tune prompt and retrieval quality for reliable plan outputs.",
+          "Validate that AI recommendations align with the roadmap deliverables.",
+        ],
+        ownershipAreas: ["AI workflows", "Gemini/RAG integration", "Data grounding"],
+        deliverables: ["Team plan logic", "Resource mapping", "AI validation metrics"],
+      },
+      {
+        role: "UI/UX Designer",
+        responsibilities: [
+          "Design a clear team hierarchy and responsibility matrix.",
+          "Shape the deliverables timeline and weekly task board.",
+          "Ensure the plan is usable by hackathon and student teams.",
+        ],
+        ownershipAreas: ["Dashboard UX", "Team collaboration flow", "Visual clarity"],
+        deliverables: ["Team hierarchy view", "Weekly kanban board", "Responsibility matrix"],
+      },
+      {
+        role: "QA Engineer",
+        responsibilities: [
+          "Define acceptance criteria for team deliverables.",
+          "Test readiness across technical, AI, and execution dimensions.",
+          "Verify that risks are tracked and mitigated.",
+        ],
+        ownershipAreas: ["Quality assurance", "Release readiness", "Risk validation"],
+        deliverables: ["Test plans", "Readiness reports", "Risk assessments"],
+      },
+    ],
+    weeklyAssignments,
+    deliverables: payload?.roadmapReport?.milestones?.map((milestone) => ({
+      milestone: milestone.id,
+      name: milestone.name,
+      responsible: milestone.role || "Project Lead",
+      description: milestone.description,
+    })) || [
+      { milestone: "Milestone 1", name: "Problem Validation Complete", responsible: "Project Lead", description: "Validation and problem alignment confirmed." },
+      { milestone: "Milestone 2", name: "MVP Complete", responsible: "Frontend Developer", description: "Core workflow and backend functionality delivered." },
+      { milestone: "Milestone 3", name: "AI Integration Complete", responsible: "AI Engineer", description: "AI-driven innovation and architecture outputs are operational." },
+    ],
+    skillGapAnalysis: {
+      required: requiredSkills,
+      current: currentSkills,
+      missing: missingSkills,
+    },
+    mentorRecommendations: [
+      { role: "Prompt Engineering Mentor", recommendation: "Help the team craft effective Gemini prompts and improve RAG signal quality." },
+      { role: "Domain Expert", recommendation: "Validate problem fit, business assumptions, and user needs for the selected domain." },
+      { role: "Deployment Advisor", recommendation: "Recommend CI/CD, hosting, and production readiness practices for the final MVP." },
+    ],
+    teamReadiness: {
+      technicalReadiness: 7,
+      aiReadiness: 6,
+      executionReadiness: 8,
+    },
+    riskAssessment: {
+      teamRisks: [
+        "Small team size increases workload per role.",
+        "Dependency on a single AI engineer for the Gemini/RAG pipeline.",
+      ],
+      skillRisks: [
+        "Limited experience with ChromaDB and LLM evaluation.",
+        "Prompt engineering expertise is not fully available in the current team.",
+      ],
+      executionRisks: [
+        "Roadmap milestones may slip if architecture assumptions change.",
+        "Integration risk between frontend, backend, and AI layers.",
+      ],
+    },
   };
 }
 
-function generatePrediction(problem, validation, architecture) {
+function generateResources(payload) {
+  const problem = payload?.selectedProblem || payload?.problem || {};
+  const architecture = payload?.architectureReport || payload?.architecture || {};
+  const teamPlan = payload?.teamPlan || {};
+  const skillGap = payload?.skillGapAnalysis || teamPlan?.skillGapAnalysis || { required: [], current: [], missing: [] };
+  const missingSkills = Array.isArray(skillGap.missing) && skillGap.missing.length ? skillGap.missing : skillGap.required || [];
+  const provider = architecture.aiLayer?.llmProvider || "Gemini";
+  const vectorDb = architecture.aiLayer?.vectorDatabase || "ChromaDB";
+  const frontendTech = architecture.techStack?.frontend || "React";
+  const backendTech = architecture.techStack?.backend || "Node.js";
+  const roleList = teamPlan.teamStructure?.map((item) => item.role) || ["Frontend Developer", "Backend Developer", "AI Engineer", "Project Lead"];
+
   return {
-    innovationScore: 90,
-    feasibilityScore: validation.feasibilityScore,
-    marketRelevanceScore: validation.marketRelevance,
-    technicalComplexityScore: 68,
-    successPotential: "Excellent",
-    recommendation: "Proceed with an MVP and focus on rapid prototyping for early user feedback.",
+    learningResources: missingSkills.map((skill) => ({
+      skill,
+      resources: [
+        {
+          title: `${skill} Official Documentation`,
+          type: "Documentation",
+          source: "Official",
+          url: `https://www.google.com/search?q=${encodeURIComponent(skill + " documentation")}`,
+        },
+        {
+          title: `${skill} Tutorial`,
+          type: "Tutorial",
+          source: "Video",
+          url: `https://www.youtube.com/results?search_query=${encodeURIComponent(skill + " tutorial")}`,
+        },
+        {
+          title: `${skill} Integration Guide`,
+          type: "Guide",
+          source: "Search",
+          url: `https://www.google.com/search?q=${encodeURIComponent(skill + " integration guide")}`,
+        },
+      ],
+    })),
+    technologyResources: [
+      { title: `${frontendTech} Official Docs`, type: "Documentation", source: frontendTech, url: "https://react.dev/" },
+      { title: `${backendTech} API Reference`, type: "Documentation", source: backendTech, url: "https://nodejs.org/en/docs/" },
+      { title: "Express.js Guide", type: "Documentation", source: "Express", url: "https://expressjs.com/" },
+      { title: `${vectorDb} Docs`, type: "Guide", source: vectorDb, url: "https://www.trychroma.com/docs/" },
+      { title: `${provider} API Guide`, type: "Official Guide", source: provider, url: "https://developers.generativeai.google/" },
+      { title: "RAG Development Patterns", type: "Article", source: "AI Engineering", url: "https://www.assemblyai.com/blog/rag-retrieval-augmented-generation-guide/" },
+    ],
+    roleBasedResources: roleList.map((role) => ({
+      role,
+      learningMaterials: [
+        { title: `${role} Learning Path`, type: "Learning Material", url: `https://www.google.com/search?q=${encodeURIComponent(role + " learning path")}` },
+      ],
+      referenceDocumentation: [
+        { title: `${role} Best Practices`, type: "Reference", url: `https://www.google.com/search?q=${encodeURIComponent(role + " best practices")}` },
+      ],
+      bestPractices: [
+        `Align ${role} work with ${role === "AI Engineer" ? provider : role === "Frontend Developer" ? frontendTech : role === "Backend Developer" ? backendTech : "project delivery"}.`,
+      ],
+    })),
+    githubRecommendations: [
+      { name: "facebook/react", description: "React best practices and sample apps for frontend architecture.", url: "https://github.com/facebook/react" },
+      { name: "expressjs/express", description: "Express server patterns and middleware examples.", url: "https://github.com/expressjs/express" },
+      { name: vectorDb, description: `${vectorDb} open source examples for vector search and retrieval pipelines.`, url: "https://github.com/chroma-core/chroma" },
+      { name: "langgraph/langgraph", description: "Graph-based AI orchestration templates for complex workflows.", url: "https://github.com/langgraph/langgraph" },
+      { name: "microsoft/bobai", description: "RAG starter templates and best practice implementations.", url: "https://github.com/microsoft/bobai" },
+    ],
+    implementationResources: [
+      { title: "Architecture Reference Patterns", description: `Reference architecture documentation for ${problem.domain || "your domain"} workflows and AI integration.`, url: "https://www.cleveroad.com/blog/software-architecture-patterns" },
+      { title: "API Design Guide", description: "Design and document robust stage orchestration APIs.", url: "https://swagger.io/resources/articles/adopting-openapi/" },
+      { title: "Deployment Guidance", description: "Deploy the stack with React, Node.js, and AI integration.", url: "https://vercel.com/docs" },
+    ],
+    executionResources: [
+      { title: "Sprint Planning Templates", description: "Templates for agile execution and team planning.", url: "https://www.atlassian.com/agile/scrum/sprint-planning" },
+      { title: "Collaboration Tools", description: "Recommended tools for team coordination and documentation.", url: "https://www.atlassian.com/software/jira" },
+      { title: "Hackathon Delivery Checklist", description: "Checklist for staying aligned during execution and demo preparation.", url: "https://blog.hackathon.com/hackathon-checklist/" },
+    ],
+  };
+}
+
+function generatePitchDeck(payload) {
+  const problem = payload.problem || payload.selectedProblem || {};
+  const intelligence = payload.intelligenceReport || payload.intelligence || {};
+  const validation = payload.validation || payload.validationReport || {};
+  const solutionLandscape = payload.solutionLandscapeReport || payload.solutionLandscape || payload.landscape || {};
+  const innovation = payload.innovation || payload.innovationReport || {};
+  const architecture = payload.architecture || payload.architectureReport || {};
+  const roadmap = payload.roadmap || payload.roadmapReport || {};
+  const teamPlan = payload.teamPlan || {};
+  const resources = payload.resources || {};
+  const prediction = payload.prediction || payload.successPrediction || {};
+
+  const slides = [
+    {
+      title: "Problem Statement",
+      content: [
+        problem.description || `A focused project targeting ${problem.domain || "a key domain"} challenges.`,
+        intelligence.impactAnalysis || `This problem matters because it affects users, operations, and growth in ${problem.domain || "the target domain"}.`,
+        `Why it matters: this project addresses a validated need with measurable impact.`,
+      ].filter(Boolean),
+    },
+    {
+      title: "Current Challenges",
+      content: [
+        ...(Array.isArray(intelligence.currentChallenges) ? intelligence.currentChallenges : [intelligence.currentChallenges]).filter(Boolean),
+        ...(Array.isArray(intelligence.existingSolutionLimitations) ? intelligence.existingSolutionLimitations : [intelligence.existingSolutionLimitations]).filter(Boolean),
+        ...(Array.isArray(solutionLandscape.commonGaps) ? solutionLandscape.commonGaps : [solutionLandscape.commonGaps]).filter(Boolean),
+      ].slice(0, 6),
+    },
+    {
+      title: "Solution Overview",
+      content: [
+        innovation.recommendedInnovationPath || innovation.title || `A differentiated solution for ${problem.title || "the selected problem"}.`,
+        innovation.summary || `The generated solution uses AI-driven workflows to connect users with intelligent guidance and execution support.`,
+        `Key benefits include faster delivery, stronger alignment, and improved stakeholder confidence.`,
+      ].filter(Boolean),
+    },
+    {
+      title: "Innovation & Differentiation",
+      content: [
+        ...(Array.isArray(innovation.innovationOpportunities) ? innovation.innovationOpportunities : [innovation.innovationOpportunities]).filter(Boolean),
+        innovation.differentiationAnalysis || `The project differentiates through novel AI workflows and execution support.`,
+        ...(Array.isArray(innovation.novelFeatures) ? innovation.novelFeatures : [innovation.novelFeatures]).filter(Boolean),
+      ].slice(0, 6),
+    },
+    {
+      title: "Architecture",
+      content: [
+        architecture.systemOverview || `A modular technical blueprint with separate frontend, backend, and AI layers.`,
+        architecture.aiLayer ? `AI components include: ${JSON.stringify(architecture.aiLayer)}` : "AI components support personalized guidance and retrieval-augmented workflows.",
+        architecture.techStack ? `Technology stack: ${JSON.stringify(architecture.techStack)}` : "Built on modern web and AI technologies for scalability.",
+      ].filter(Boolean),
+    },
+    {
+      title: "Roadmap",
+      content: [
+        roadmap.projectPhases ? `Phases: ${Array.isArray(roadmap.projectPhases) ? roadmap.projectPhases.join(" • ") : roadmap.projectPhases}` : "A clear roadmap stages the work toward delivery and demo readiness.",
+        roadmap.milestones ? `Milestones: ${Array.isArray(roadmap.milestones) ? roadmap.milestones.join(" • ") : roadmap.milestones}` : "Milestones align with sprint goals and validation checkpoints.",
+        roadmap.executionStrategy || "The execution strategy balances speed with quality and risk mitigation.",
+      ].filter(Boolean),
+    },
+    {
+      title: "Team Plan",
+      content: [
+        teamPlan.teamStructure ? `Team structure: ${teamPlan.teamStructure.map((role) => role.role || role).join(" • ")}` : "A balanced team structure supports the project scope.",
+        teamPlan.roleResponsibilities ? `Key responsibilities: ${Array.isArray(teamPlan.roleResponsibilities) ? teamPlan.roleResponsibilities.join(" • ") : teamPlan.roleResponsibilities}` : "Roles are aligned to milestones and delivery ownership.",
+        teamPlan.teamReadiness ? `Readiness: ${JSON.stringify(teamPlan.teamReadiness)}` : "The team readiness plan includes skills and risk mitigation.",
+      ].filter(Boolean),
+    },
+    {
+      title: "Resources & Execution Support",
+      content: [
+        resources.learningResources ? `Learning resources target ${resources.learningResources.length} skill areas.` : "Recommended resources support skill gaps and execution readiness.",
+        resources.technologyResources ? `Technology resources: ${resources.technologyResources.length} references available.` : "Technology guides and architecture references are prepared.",
+        resources.implementationResources ? `Implementation support includes ${resources.implementationResources.length} key references.` : "Execution support content is aligned to project needs.",
+      ].filter(Boolean),
+    },
+    {
+      title: "Success Prediction",
+      content: [
+        `Innovation Score: ${prediction.innovationScore ?? "N/A"}`,
+        `Feasibility Score: ${prediction.feasibilityScore ?? "N/A"}`,
+        `Market Relevance: ${prediction.marketRelevanceScore ?? "N/A"}`,
+        `Success Probability: ${prediction.successProbability ?? "N/A"}%`,
+      ],
+    },
+    {
+      title: "Impact & Future Scope",
+      content: [
+        intelligence.impactAnalysis || `Expected impact: improved outcomes, reduced friction, and stronger decision-making.`,
+        innovation.futureScope || `Future scope includes expanded domain coverage and deeper automation.`,
+        `Long-term vision: scale the platform into a startup-ready, team-focused execution engine.`,
+      ].filter(Boolean),
+    },
+  ];
+
+  return {
+    title: `${problem.title || "Project"} — InnovatorOS Pitch Deck`,
+    elevatorPitch: `A polished pitch deck for ${problem.title || "the selected project"}, presenting a validated problem, differentiated solution, technical architecture, execution plan, and success outlook.`,
+    oneLineDescription: `${problem.title || "The project"} uses AI-driven workflows to solve a validated problem with strong hackathon and startup potential.`,
+    executiveSummary: `This deck summarizes the problem, validation, innovation, architecture, roadmap, team plan, resources, and success prediction into a professional narrative ready for hackathon and investor review.`,
+    exportHints: {
+      pdfReady: true,
+      pptReady: true,
+      slideCount: slides.length,
+    },
+    slides,
+  };
+}
+
+function generatePrediction(payload) {
+  const problem = payload.problem || payload.selectedProblem || {};
+  const validation = payload.validation || payload.validationReport || {};
+  const innovation = payload.innovation || payload.innovationReport || {};
+  const architecture = payload.architecture || payload.architectureReport || {};
+  const roadmap = payload.roadmap || payload.roadmapReport || {};
+  const teamPlan = payload.teamPlan || {};
+  const resources = payload.resources || {};
+
+  const innovationSignal = [
+    innovation.differentiationAnalysis,
+    ...(Array.isArray(innovation.novelFeatures) ? innovation.novelFeatures : []),
+    innovation.innovationOpportunities,
+    innovation.summary,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const marketSignal = [
+    validation.marketRelevance,
+    validation.demandScore,
+    validation.impactAnalysis,
+    validation.recommendation,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const executionSignal = [
+    architecture.complexityAssessment,
+    architecture.timeline,
+    roadmap.projectPhases,
+    roadmap.milestones,
+    teamPlan.teamReadiness,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const teamScore = Number(teamPlan.teamReadiness || teamPlan.teamReadinessScore || 6);
+  const roadmapScore = Number(roadmap.projectPhases?.length ? Math.min(8, roadmap.projectPhases.length * 1.2) : 6);
+  const architectureScore = architecture.systemOverview ? 7 : 5;
+
+  const innovationScore = Number(
+    Math.min(
+      10,
+      Math.max(
+        0,
+        (typeof innovation.innovationScore === "number" ? innovation.innovationScore : 6) * 0.5 +
+          (innovationSignal.length > 0 ? 1 : 0) * 1.5 +
+          (innovation.novelFeatures?.length ? Math.min(2, innovation.novelFeatures.length) : 0) * 1.2
+      )
+    ).toFixed(1)
+  );
+
+  const feasibilityScore = Number(
+    Math.min(
+      10,
+      Math.max(
+        0,
+        (typeof validation.feasibilityScore === "number" ? validation.feasibilityScore : 6) * 0.6 +
+          teamScore * 0.2 +
+          (architecture.integrations ? 1 : 0) +
+          (resources.learningResources ? 1 : 0)
+      )
+    ).toFixed(1)
+  );
+
+  const marketRelevanceScore = Number(
+    Math.min(
+      10,
+      Math.max(
+        0,
+        (typeof validation.marketRelevance === "number" ? validation.marketRelevance : 6) * 0.65 +
+          (typeof validation.demandScore === "number" ? validation.demandScore : 5) * 0.25 +
+          (marketSignal.length > 0 ? 0.8 : 0.5)
+      )
+    ).toFixed(1)
+  );
+
+  const executionReadinessScore = Number(
+    Math.min(
+      10,
+      Math.max(
+        0,
+        teamScore * 0.35 + roadmapScore * 0.3 + architectureScore * 0.35
+      )
+    ).toFixed(1)
+  );
+
+  const successProbability = Number(
+    Math.min(
+      98,
+      Math.max(
+        10,
+        Math.round(
+          innovationScore * 0.18 +
+            feasibilityScore * 0.25 +
+            marketRelevanceScore * 0.27 +
+            executionReadinessScore * 0.3
+        )
+      )
+    )
+  );
+
+  const hackathonSuccess = {
+    level:
+      executionReadinessScore >= 8 && feasibilityScore >= 7 && innovationScore >= 7
+        ? "Very High"
+        : executionReadinessScore >= 7 && feasibilityScore >= 6
+        ? "High"
+        : executionReadinessScore >= 5
+        ? "Medium"
+        : "Low",
+    explanation: `Based on team readiness, architecture completeness, and feasibility, this project is ${
+      executionReadinessScore >= 8 && feasibilityScore >= 7 ? "well positioned" : executionReadinessScore >= 6 ? "in a strong position" : "at moderate risk"
+    } for hackathon delivery.`,
+  };
+
+  const startupPotential = {
+    level:
+      marketRelevanceScore >= 8 && innovationScore >= 7 && feasibilityScore >= 6
+        ? "Very High"
+        : marketRelevanceScore >= 7 && innovationScore >= 6
+        ? "High"
+        : marketRelevanceScore >= 5
+        ? "Medium"
+        : "Low",
+    explanation: `With market relevance at ${marketRelevanceScore} and innovation at ${innovationScore}, this idea has ${
+      marketRelevanceScore >= 8 && innovationScore >= 7 ? "strong" : marketRelevanceScore >= 6 ? "promising" : "limited"
+    } startup potential.`,
+  };
+
+  const technicalRisks = [
+    architecture.complexityAssessment ? "Architecture complexity and integration work may slow execution." : null,
+    !architecture.databaseDesign ? "Database design is not fully specified, which could create implementation risk." : null,
+  ].filter(Boolean);
+  const marketRisks = [
+    validation.competitionScore >= 8 ? "Strong competition is present and differentiation needs sharpening." : null,
+    validation.marketRelevance < 6 ? "Market relevance is moderate and will need stronger demand validation." : null,
+  ].filter(Boolean);
+  const teamRisks = [
+    teamScore < 6 ? "Team readiness and skill coverage are below ideal levels for the planned scope." : null,
+    !resources.learningResources?.length ? "The current resource plan is light on formal learning support for skill gaps." : null,
+  ].filter(Boolean);
+
+  const recommendations = [
+    executionReadinessScore < 7
+      ? "Strengthen roadmap milestones and clarify task ownership to improve execution readiness."
+      : "Keep executing the roadmap with weekly alignment checks to preserve momentum.",
+    feasibilityScore < 6
+      ? "Pilot a small technical spike to validate the riskiest architecture components early."
+      : "Continue validating integrations through working prototypes.",
+    marketRelevanceScore < 7
+      ? "Conduct focused user interviews to validate the core problem and refine the value proposition."
+      : "Use early feedback to sharpen positioning and go-to-market messaging.",
+  ];
+
+  return {
+    innovationScore,
+    feasibilityScore,
+    marketRelevanceScore,
+    executionReadinessScore,
+    hackathonSuccess,
+    startupPotential,
+    riskAnalysis: {
+      technicalRisks,
+      marketRisks,
+      teamRisks,
+    },
+    successProbability,
+    recommendations,
   };
 }
 
@@ -613,18 +1081,14 @@ function localStageData(stage, payload) {
         payload.innovationReport,
         payload.architecture
       ) };
+    case "team":
     case "build":
-      return { teamPlan: generateTeamPlan() };
+      return generateTeamPlan(payload);
     case "resources":
       return { resources: generateResources() };
     case "present":
       return {
-        pitchDeck: generatePitchDeck(
-          payload.problem,
-          payload.validation,
-          payload.innovation,
-          payload.architecture
-        ),
+        pitchDeck: generatePitchDeck(payload),
       };
     case "predict":
       return {
@@ -656,14 +1120,21 @@ export default function InnovatorOS() {
   const [selectedInnovation, setSelectedInnovation] = useState(null);
   const [architecture, setArchitecture] = useState(null);
   const [roadmap, setRoadmap] = useState({});
-  const [teamPlan, setTeamPlan] = useState([]);
-  const [resources, setResources] = useState([]);
+  const [teamPlan, setTeamPlan] = useState({});
+  const [teamSize, setTeamSize] = useState("4");
+  const [teamMembers, setTeamMembers] = useState("");
+  const [existingSkills, setExistingSkills] = useState("");
+  const [resources, setResources] = useState({});
   const [pitchDeck, setPitchDeck] = useState(null);
+  const [selectedSlideIndex, setSelectedSlideIndex] = useState(0);
   const [prediction, setPrediction] = useState(null);
   const [searchSources, setSearchSources] = useState([]);
   const [searchSummary, setSearchSummary] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [pdfExportError, setPdfExportError] = useState("");
+  const [stageHistory, setStageHistory] = useState([]);
+  const [savedStageResults, setSavedStageResults] = useState({});
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -679,11 +1150,234 @@ export default function InnovatorOS() {
     innovate: "Exploring innovation directions and unique features.",
     architect: "Architecting a strong technical solution.",
     plan: "Planning the execution roadmap.",
-    build: "Forming the team and assigning roles.",
+    team: "Forming the team and assigning roles.",
     resources: "Gathering resources and learning paths.",
     present: "Creating a compelling presentation story.",
     predict: "Predicting the success potential of your project.",
   }[currentStep.key] || "Advancing through the workflow.";
+
+  function saveStageResults(stepKey, data) {
+    setSavedStageResults((prev) => ({
+      ...prev,
+      [stepKey]: {
+        ...prev[stepKey],
+        ...data,
+      },
+    }));
+  }
+
+  function navigateToStage(stageKey, recordHistory = true) {
+    if (recordHistory && currentStep.key && currentStep.key !== stageKey) {
+      setStageHistory((prev) => [...prev, currentStep.key]);
+    }
+    navigate(stageKey);
+  }
+
+  function openCompletedStage(stageKey) {
+    navigateToStage(stageKey, false);
+  }
+
+  function handleGoBack() {
+    if (stageHistory.length > 0) {
+      const previousStage = stageHistory[stageHistory.length - 1];
+      setStageHistory((prev) => prev.slice(0, -1));
+      navigate(previousStage);
+      return;
+    }
+
+    if (currentStageIndex > 0) {
+      navigate(FLOW_STEPS[currentStageIndex - 1].key);
+    }
+  }
+
+  function getStageStatus(index) {
+    if (index < currentStageIndex) return "complete";
+    if (index === currentStageIndex) return "active";
+    return "upcoming";
+  }
+
+  function formatPdfContent(value) {
+    if (typeof value === "string") return value.trim() || "Not available.";
+    if (Array.isArray(value)) return value.length > 0 ? value.join("\n") : "Not available.";
+    if (typeof value === "object" && value !== null) return JSON.stringify(value, null, 2);
+    return "Not available.";
+  }
+
+  function addPdfSection(doc, title, body, yPosition, margin, maxWidth) {
+    const headerSize = 14;
+    const textSize = 10;
+    const textLines = doc.splitTextToSize(body, maxWidth);
+    doc.setFontSize(headerSize);
+    doc.setTextColor("#A3FF6F");
+    doc.text(title, margin, yPosition);
+    yPosition += 18;
+    doc.setFontSize(textSize);
+    doc.setTextColor("#ffffff");
+    textLines.forEach((line) => {
+      if (yPosition > doc.internal.pageSize.getHeight() - 40) {
+        doc.addPage();
+        yPosition = 40;
+      }
+      doc.text(line, margin, yPosition);
+      yPosition += 13;
+    });
+    return yPosition + 10;
+  }
+
+  function generatePdfFileName() {
+    const projectName = selectedProblem?.title || pitchDeck?.title || "InnovatorOS";
+    const safeName = projectName.replace(/[^a-zA-Z0-9-_ ]/g, "").trim().replace(/\s+/g, "_");
+    return `InnovatorOS_${safeName || "Project"}_PitchDeck.pdf`;
+  }
+
+  function ensurePdfPage(doc, currentY, margin) {
+    if (currentY > doc.internal.pageSize.getHeight() - 60) {
+      doc.addPage();
+      return 40;
+    }
+    return currentY;
+  }
+
+  function buildPitchDeckPdf() {
+    const doc = new jsPDF({ unit: "pt", format: "letter" });
+    const margin = 40;
+    const maxWidth = doc.internal.pageSize.getWidth() - margin * 2;
+    let y = 40;
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(24);
+    doc.setTextColor("#A3FF6F");
+    doc.text("InnovatorOS Pitch Deck", margin, y);
+    y += 30;
+
+    doc.setFontSize(12);
+    doc.setTextColor("#ffffff");
+    doc.text(`Project: ${selectedProblem?.title || pitchDeck?.title || "Untitled Project"}`, margin, y);
+    y += 18;
+    doc.text(`Generated: ${new Date().toLocaleString()}`, margin, y);
+    y += 28;
+
+    y = addPdfSection(doc, "Selected Problem", formatPdfContent(selectedProblem?.problemStatement || selectedProblem?.title), y, margin, maxWidth);
+    y = addPdfSection(doc, "Selected Solution", formatPdfContent(selectedSolution?.description || selectedSolution?.name), y, margin, maxWidth);
+
+    const validationSummary = [
+      `Overview: ${formatPdfContent(validation?.summary)}`,
+      `Demand Score: ${validation?.demandScore ?? "N/A"}`,
+      `Feasibility Score: ${validation?.feasibilityScore ?? "N/A"}`,
+      `Competition Score: ${validation?.competitionScore ?? "N/A"}`,
+      `Recommendation: ${formatPdfContent(validation?.recommendation)}`,
+    ].join("\n\n");
+    y = addPdfSection(doc, "Validation Results", validationSummary, y, margin, maxWidth);
+
+    const architectureSummary = [
+      `System Overview: ${formatPdfContent(architecture?.systemOverview)}`,
+      `Frontend: ${formatPdfContent(architecture?.techStack?.frontend)}`,
+      `Backend: ${formatPdfContent(architecture?.techStack?.backend)}`,
+      `Database: ${formatPdfContent(architecture?.techStack?.database)}`,
+      `AI Layer: ${formatPdfContent(architecture?.aiLayer?.llmProvider)}`,
+    ].join("\n\n");
+    y = addPdfSection(doc, "Architecture", architectureSummary, y, margin, maxWidth);
+
+    const roadmapSummary = [
+      `Top Phases: ${formatPdfContent(roadmap.projectPhases?.map((item) => `${item.phase}: ${item.title}`).join("; "))}`,
+      `Milestones: ${formatPdfContent(roadmap.milestones?.map((item) => item.name).join(", "))}`,
+      `Success Metrics: ${formatPdfContent(roadmap.successMetrics?.map((item) => `${item.metric}: ${item.target}`).join("; "))}`,
+    ].join("\n\n");
+    y = addPdfSection(doc, "Roadmap", roadmapSummary, y, margin, maxWidth);
+
+    const teamSummary = [
+      `Team Summary: ${formatPdfContent(teamPlan.teamSummary)}`,
+      `Team Structure: ${formatPdfContent(teamPlan.teamStructure?.map((item) => `${item.role} (${item.count})`).join("; "))}`,
+      `Skill Gap: ${formatPdfContent(teamPlan.skillGapAnalysis?.missing?.join(", "))}`,
+    ].join("\n\n");
+    y = addPdfSection(doc, "Team Formation", teamSummary, y, margin, maxWidth);
+
+    const resourcesSummary = [
+      `Learning Resources: ${formatPdfContent(resources.learningResources?.map((item) => item.skill).join(", "))}`,
+      `Technology Resources: ${formatPdfContent(resources.technologyResources?.map((item) => item.title).join(", "))}`,
+    ].join("\n\n");
+    y = addPdfSection(doc, "Resources", resourcesSummary, y, margin, maxWidth);
+
+    const predictionSummary = [
+      `Success Probability: ${prediction?.successProbability ?? "N/A"}`,
+      `Startup Potential: ${formatPdfContent(prediction?.startupPotential?.level)}`,
+      `Hackathon Success: ${formatPdfContent(prediction?.hackathonSuccess?.level)}`,
+    ].join("\n\n");
+    y = addPdfSection(doc, "Success Prediction", predictionSummary, y, margin, maxWidth);
+
+    if (y > doc.internal.pageSize.getHeight() - 120) {
+      doc.addPage();
+      y = 40;
+    }
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(18);
+    doc.setTextColor("#A3FF6F");
+    doc.text("Pitch Deck Content", margin, y);
+    y += 24;
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(11);
+    doc.setTextColor("#ffffff");
+
+    y = ensurePdfPage(doc, y, margin);
+    const deckItems = [
+      { title: "Elevator Pitch", content: pitchDeck?.elevatorPitch },
+      { title: "One-Line Description", content: pitchDeck?.oneLineDescription },
+      { title: "Executive Summary", content: pitchDeck?.executiveSummary },
+    ];
+
+    deckItems.forEach((item) => {
+      y = ensurePdfPage(doc, y + 3, margin);
+      doc.setFont("helvetica", "bold");
+      doc.setTextColor("#A3FF6F");
+      doc.text(item.title, margin, y);
+      y += 16;
+      doc.setFont("helvetica", "normal");
+      const lines = doc.splitTextToSize(formatPdfContent(item.content), maxWidth);
+      lines.forEach((line) => {
+        y = ensurePdfPage(doc, y, margin);
+        doc.text(line, margin, y);
+        y += 13;
+      });
+      y += 10;
+    });
+
+    pitchDeck?.slides?.forEach((slide, index) => {
+      y = ensurePdfPage(doc, y + 3, margin);
+      doc.setFont("helvetica", "bold");
+      doc.setTextColor("#A3FF6F");
+      doc.text(`${index + 1}. ${slide.title}`, margin, y);
+      y += 16;
+      doc.setFont("helvetica", "normal");
+      const slideLines = doc.splitTextToSize(formatPdfContent(slide.content?.join("\n")), maxWidth);
+      slideLines.forEach((line) => {
+        y = ensurePdfPage(doc, y, margin);
+        doc.text(line, margin, y);
+        y += 13;
+      });
+      y += 10;
+    });
+
+    return doc;
+  }
+
+  function downloadPitchDeckPDF() {
+    setPdfExportError("");
+    if (!pitchDeck) {
+      setPdfExportError("No pitch deck is available to export. Please generate the deck first.");
+      return;
+    }
+
+    try {
+      const doc = buildPitchDeckPdf();
+      const filename = generatePdfFileName();
+      doc.save(filename);
+    } catch (err) {
+      console.error("PDF export failed:", err);
+      setPdfExportError("PDF export failed. Please try again or refresh the page.");
+    }
+  }
 
   async function handleSearch(event) {
     event.preventDefault();
@@ -712,32 +1406,62 @@ export default function InnovatorOS() {
     setSelectedInnovation(null);
     setArchitecture(null);
     setRoadmap({});
-    setTeamPlan([]);
-    setResources([]);
+    setTeamPlan({});
+    setResources({});
     setPitchDeck(null);
     setPrediction(null);
+    setStageHistory([]);
+    saveStageResults("discover", {
+      query,
+      problems: response.problems || [],
+      searchSources: response.sources || [],
+      searchSummary: response.summary || "",
+    });
     setActiveStage(0);
     setLoading(false);
-    navigate("discover");
+    navigateToStage("discover", false);
   }
 
   function renderSearchBar() {
     return (
-      <form onSubmit={handleSearch} className="flow-input-row top-search-bar">
-        <input
-          className="flow-search-input"
-          placeholder="e.g. AI solutions for healthcare or education hackathon projects"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          disabled={loading}
-        />
-        <div className="stage-actions">
-          <button type="submit" className="button button-primary" disabled={loading || !query.trim()}>
-            Discover Problems
-          </button>
-          {loading && <span className="flow-status">Loading…</span>}
+      <SectionCard title="Discover problems" subtitle="Search the AI workflow for high-impact opportunities." className="mb-8">
+        <div className="grid gap-8 lg:grid-cols-[1.3fr_0.7fr]">
+          <div className="space-y-4">
+            <span className="text-sm uppercase tracking-[0.3em] text-accent">Discovery</span>
+            <h2 className="text-3xl font-semibold text-white">Explore the problem landscape with one search.</h2>
+            <p className="max-w-xl text-muted">
+              Enter a domain, challenge, or idea and let InnovatorOS surface prioritized opportunities, relevant evidence, and the strongest next step.
+            </p>
+            <form onSubmit={handleSearch} className="grid gap-4 sm:grid-cols-[1fr_auto]">
+              <input
+                className="w-full rounded-[18px] border border-white/10 bg-[#0d0d0d] px-5 py-4 text-white outline-none transition focus:border-accent"
+                placeholder="AI healthcare solutions, agriculture innovation, fintech opportunities..."
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                disabled={loading}
+              />
+              <button type="submit" className="button button-primary px-6 py-4" disabled={loading || !query.trim()}>
+                Discover
+              </button>
+            </form>
+          </div>
+          <div className="rounded-[24px] border border-white/10 bg-[#090909]/95 p-6 text-sm text-muted shadow-glow">
+            <p className="text-white font-semibold">Suggested prompts</p>
+            <div className="mt-4 grid gap-3">
+              {QUERY_SUGGESTIONS.map((suggestion) => (
+                <button
+                  key={suggestion}
+                  type="button"
+                  className="rounded-[16px] border border-white/10 bg-white/5 px-4 py-3 text-left text-sm text-white transition hover:border-accent hover:text-accent"
+                  onClick={() => setQuery(suggestion)}
+                >
+                  {suggestion}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
-      </form>
+      </SectionCard>
     );
   }
 
@@ -746,9 +1470,13 @@ export default function InnovatorOS() {
     setLoading(true);
     const response = await requestStageData("understand", { problem });
     setIntelligence(response.intelligence || null);
+    saveStageResults("understand", {
+      selectedProblem: problem,
+      intelligence: response.intelligence || null,
+    });
     setActiveStage(1);
     setLoading(false);
-    navigate("understand");
+    navigateToStage("understand");
   }
 
   async function continueToValidation() {
@@ -758,9 +1486,12 @@ export default function InnovatorOS() {
       intelligenceReport: intelligence,
     });
     setValidation(response.validation || null);
+    saveStageResults("validate", {
+      validation: response.validation || null,
+    });
     setActiveStage(2);
     setLoading(false);
-    navigate("validate");
+    navigateToStage("validate");
   }
 
   async function continueToAnalysis() {
@@ -775,9 +1506,15 @@ export default function InnovatorOS() {
     setCommonGaps(response.commonGaps || []);
     setImprovementOpportunities(response.improvementOpportunities || []);
     setSelectedSolution(null);
+    saveStageResults("analyze", {
+      solutions: response.solutions || [],
+      comparison: response.comparison || [],
+      commonGaps: response.commonGaps || [],
+      improvementOpportunities: response.improvementOpportunities || [],
+    });
     setActiveStage(3);
     setLoading(false);
-    navigate("analyze");
+    navigateToStage("analyze");
   }
 
   async function continueToInnovation() {
@@ -800,9 +1537,14 @@ export default function InnovatorOS() {
     setInnovationReport(response.innovationReport || null);
     setInnovations(response.innovationReport?.innovationOpportunities || []);
     setSelectedInnovation(null);
+    saveStageResults("innovate", {
+      selectedSolution: solution,
+      innovationReport: response.innovationReport || null,
+      innovations: response.innovationReport?.innovationOpportunities || [],
+    });
     setActiveStage(4);
     setLoading(false);
-    navigate("innovate");
+    navigateToStage("innovate");
   }
 
   function chooseInnovation(innovation) {
@@ -829,9 +1571,13 @@ export default function InnovatorOS() {
     });
     setSelectedInnovation(innovation);
     setArchitecture(response.architecture || null);
+    saveStageResults("architect", {
+      selectedInnovation: innovation,
+      architecture: response.architecture || null,
+    });
     setActiveStage(5);
     setLoading(false);
-    navigate("architect");
+    navigateToStage("architect");
   }
 
   async function continueToPlan() {
@@ -849,41 +1595,92 @@ export default function InnovatorOS() {
       architecture,
     });
     setRoadmap(response.roadmap || {});
+    saveStageResults("plan", {
+      roadmap: response.roadmap || {},
+    });
     setActiveStage(6);
     setLoading(false);
-    navigate("plan");
+    navigateToStage("plan");
   }
 
   async function continueToTeam() {
     setLoading(true);
-    const response = await requestStageData("build", {});
-    setTeamPlan(response.teamPlan || []);
+    const response = await requestStageData("team", {
+      selectedProblem: selectedProblem,
+      innovationReport,
+      architectureReport: architecture,
+      roadmapReport: roadmap,
+      teamSize,
+      teamMembers: teamMembers.split(",").map((name) => name.trim()).filter(Boolean),
+      existingSkills: existingSkills.split(",").map((skill) => skill.trim()).filter(Boolean),
+    });
+    setTeamPlan(response || {});
+    saveStageResults("team", {
+      teamPlan: response || {},
+    });
     setActiveStage(7);
     setLoading(false);
-    navigate("build");
+    navigateToStage("team");
   }
 
   async function continueToResources() {
     setLoading(true);
-    const response = await requestStageData("resources", {});
-    setResources(response.resources || []);
+    const response = await requestStageData("resources", {
+      selectedProblem: selectedProblem,
+      architectureReport: architecture,
+      roadmapReport: roadmap,
+      teamPlan,
+      skillGapAnalysis: teamPlan.skillGapAnalysis,
+    });
+    setResources(response.resources || {});
+    saveStageResults("resources", {
+      resources: response.resources || {},
+    });
     setActiveStage(8);
     setLoading(false);
-    navigate("resources");
+    navigateToStage("resources");
   }
 
   async function continueToPitch() {
     setLoading(true);
     const response = await requestStageData("present", {
       problem: selectedProblem,
+      intelligenceReport: intelligence,
       validation,
+      solutionLandscapeReport: {
+        solutions,
+        comparison,
+        commonGaps,
+        improvementOpportunities,
+      },
       innovation: selectedInnovation,
+      innovationReport,
       architecture,
+      roadmap,
+      teamPlan,
+      resources,
+      prediction,
     });
     setPitchDeck(response.pitchDeck || null);
-    setActiveStage(9);
+    setSelectedSlideIndex(0);
+    saveStageResults("present", {
+      pitchDeck: response.pitchDeck || null,
+    });
+    setActiveStage(10);
     setLoading(false);
-    navigate("present");
+    navigateToStage("present");
+  }
+
+  function downloadPitchDeck() {
+    if (!pitchDeck) return;
+    const json = JSON.stringify(pitchDeck, null, 2);
+    const blob = new Blob([json], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${pitchDeck.title?.replace(/[^a-z0-9]+/gi, "_").toLowerCase() || "pitch_deck"}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
   }
 
   async function continueToPrediction() {
@@ -891,105 +1688,124 @@ export default function InnovatorOS() {
     const response = await requestStageData("predict", {
       problem: selectedProblem,
       validation,
+      solutionLandscapeReport: {
+        solutions,
+        comparison,
+        commonGaps,
+        improvementOpportunities,
+      },
+      innovationReport,
       architecture,
+      roadmap,
+      teamPlan,
+      resources,
+      selectedInnovation,
     });
     setPrediction(response.prediction || null);
-    setActiveStage(10);
+    saveStageResults("predict", {
+      prediction: response.prediction || null,
+    });
+    setActiveStage(9);
     setLoading(false);
-    navigate("predict");
+    navigateToStage("predict");
   }
 
   function renderStageContent() {
+    let stageContent;
+
     switch (currentStageIndex) {
       case 0:
-        return (
-          <section className="stage-card">
-            <div className="page-heading">
-              <span className="section-label">Problem Discovery</span>
-              <h2>Enter a single query to start the workflow</h2>
-              <p>
-                Use interests, skills, domains, or problem keywords to generate a set of validated innovation opportunities.
-              </p>
-            </div>
+        stageContent = (
+          <>
+            {renderSearchBar()}
+            <SectionCard title="Problem results" subtitle="High-impact opportunities surfaced from your query." className="space-y-6">
+              {searchSummary && (
+                <div className="rounded-[20px] border border-white/10 bg-white/5 p-5 text-sm text-muted shadow-glow">
+                  <strong className="text-white">Search summary:</strong> {searchSummary}
+                </div>
+              )}
 
-            {searchSummary && (
-              <div className="stage-banner">
-                <strong>Search summary:</strong> {searchSummary}
-              </div>
-            )}
-            {searchSources.length > 0 && (
-              <section className="search-sources">
-                <h4>Sources queried</h4>
-                <ul>
-                  {searchSources.map((source) => (
-                    <li key={source.id}>
-                      <strong>{source.name}</strong> – {source.description}
-                      <div className="source-meta">
-                        <small>
+              {searchSources.length > 0 && (
+                <div className="rounded-[20px] border border-white/10 bg-white/5 p-5 shadow-glow">
+                  <h3 className="text-lg font-semibold text-white">Sources queried</h3>
+                  <ul className="mt-4 space-y-3 text-sm text-muted">
+                    {searchSources.map((source) => (
+                      <li key={source.id} className="rounded-[16px] border border-white/10 bg-[#080808] p-4">
+                        <div className="flex items-center justify-between gap-4">
+                          <p className="font-medium text-white">{source.name}</p>
+                          <span className="text-xs uppercase tracking-[0.24em] text-accent">{source.type}</span>
+                        </div>
+                        <p className="mt-2 text-sm text-muted">{source.description}</p>
+                        <p className="mt-3 text-xs text-[#9ca3af]">
                           {source.domain ? `${source.domain} · ` : ""}
-                          {source.type}
-                          {source.similarity ? ` · Similarity: ${source.similarity}` : ""}
-                        </small>
+                          {source.similarity ? `Similarity: ${source.similarity}` : "Experience score"}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {problems.length > 0 && (
+                <div className="grid gap-4 lg:grid-cols-2">
+                  {problems.map((problem) => (
+                    <article
+                      key={problem.id}
+                      className={`rounded-[24px] border border-white/10 bg-[#090909]/95 p-6 transition hover:border-accent hover:bg-[#0f0f0f] ${selectedProblem?.id === problem.id ? "border-accent bg-[#0f180f]" : ""}`}
+                      onClick={() => chooseProblem(problem)}
+                    >
+                      <div className="flex items-start justify-between gap-4">
+                        <div>
+                          <h3 className="text-xl font-semibold text-white">{problem.title}</h3>
+                          <p className="mt-1 text-sm text-muted">{problem.domain}</p>
+                        </div>
+                        <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs uppercase tracking-[0.24em] text-accent">{problem.sourceType}</span>
                       </div>
-                    </li>
+                      <p className="mt-5 text-sm leading-7 text-muted">{problem.problemStatement}</p>
+                      <div className="mt-6 grid gap-3 sm:grid-cols-3">
+                        <div className="rounded-[18px] border border-white/10 bg-white/5 p-4 text-sm">
+                          <p className="text-xs uppercase tracking-[0.24em] text-muted">Impact</p>
+                          <p className="mt-2 text-lg font-semibold text-white">{problem.impactScore}</p>
+                        </div>
+                        <div className="rounded-[18px] border border-white/10 bg-white/5 p-4 text-sm">
+                          <p className="text-xs uppercase tracking-[0.24em] text-muted">Difficulty</p>
+                          <p className="mt-2 text-lg font-semibold text-white">{problem.difficulty}</p>
+                        </div>
+                        <div className="rounded-[18px] border border-white/10 bg-white/5 p-4 text-sm">
+                          <p className="text-xs uppercase tracking-[0.24em] text-muted">Confidence</p>
+                          <p className="mt-2 text-lg font-semibold text-white">{problem.similarity != null ? getRetrievalConfidence(problem.similarity).display : "N/A"}</p>
+                        </div>
+                      </div>
+                      <div className="mt-6 flex justify-end">
+                        <button type="button" className="button button-outline">
+                          Understand Problem
+                        </button>
+                      </div>
+                    </article>
                   ))}
-                </ul>
-              </section>
-            )}
-            {problems.length > 0 && (
-              <div className="stage-banner">
-                Found {problems.length} ideas from {searchSources.length} source categories.
-              </div>
-            )}
-            {problems.length > 0 && (
-              <div className="stage-grid">
-                {problems.map((problem) => (
-                  <article
-                    key={problem.id}
-                    className={`stage-card ${selectedProblem?.id === problem.id ? "selected" : ""}`}
-                    onClick={() => chooseProblem(problem)}
-                  >
-                    <h3>{problem.title}</h3>
-                    <p><strong>Problem statement:</strong> {problem.problemStatement}</p>
-                    <p>{problem.description}</p>
-                    <dl>
-                      <dt>Domain</dt>
-                      <dd>{problem.domain}</dd>
-                      <dt>Impact</dt>
-                      <dd>{problem.impactScore}</dd>
-                      <dt>Difficulty</dt>
-                      <dd>{problem.difficulty}</dd>
-                      <dt>Skills</dt>
-                      <dd>{problem.requiredSkills.join(", ")}</dd>
-                      <dt>Source</dt>
-                      <dd>{problem.source} · {problem.sourceType}</dd>
-                    </dl>
-                    {problem.similarity != null && (
-                      <div className="confidence-row">
-                        {(() => {
-                          const confidence = getRetrievalConfidence(problem.similarity);
-                          return (
-                            <span className={`confidence-badge ${confidence.variant}`}>
-                              {confidence.label} · {confidence.display}
-                            </span>
-                          );
-                        })()}
-                      </div>
-                    )}
-                    <div className="stage-actions">
-                      <button type="button" className="button button-outline">
-                        Select Problem
-                      </button>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
-          </section>
+                </div>
+              )}
+            </SectionCard>
+          </>
         );
-      case 1:
-        return (
-          <section className="stage-card">
+        break;
+      case 1: {
+        const hasOverview = !!intelligence?.overview?.trim();
+        const hasStakeholders = intelligence?.stakeholders?.length > 0;
+        const hasCurrentChallenges = intelligence?.currentChallenges?.length > 0;
+        const hasImpactAnalysis = !!intelligence?.impactAnalysis?.trim();
+        const hasSolutionLimitations = intelligence?.existingSolutionLimitations?.length > 0;
+        const hasInnovationOpportunities = intelligence?.innovationOpportunities?.length > 0;
+        const hasRecommendedNextStep = !!intelligence?.recommendedNextStep?.trim();
+        const hasIntelligenceSections =
+          hasOverview ||
+          hasStakeholders ||
+          hasCurrentChallenges ||
+          hasImpactAnalysis ||
+          hasSolutionLimitations ||
+          hasInnovationOpportunities;
+        stageContent = (
+          <section className="mx-auto max-w-[1200px] space-y-8 rounded-[28px] border border-white/10 bg-white/5 backdrop-blur-xl p-6 shadow-[0_20px_60px_rgba(163,255,111,0.12)]">
             <div className="page-heading">
               <span className="section-label">Problem Intelligence</span>
               <h2>Understand the problem in depth</h2>
@@ -998,52 +1814,70 @@ export default function InnovatorOS() {
             <div className="stage-actions">
               <span className="flow-status">Selected problem: {selectedProblem?.title}</span>
             </div>
-            <div className="stage-grid">
-              <article className="stage-card">
-                <h3>Problem Overview</h3>
-                <p>{intelligence?.overview || "Generating the intelligence report for the selected problem..."}</p>
+            {hasIntelligenceSections && (
+              <div className="grid gap-8 lg:grid-cols-2">
+                {hasOverview && (
+                  <article className="rounded-[24px] border border-white/10 bg-white/5 backdrop-blur-xl p-6 shadow-[0_20px_60px_rgba(163,255,111,0.12)]">
+                    <h3>Problem Overview</h3>
+                    <p>{intelligence?.overview || "Generating the intelligence report for the selected problem..."}</p>
+                  </article>
+                )}
+                {hasStakeholders && (
+                  <article className="rounded-[24px] border border-white/10 bg-white/5 backdrop-blur-xl p-6 shadow-[0_20px_60px_rgba(163,255,111,0.12)]">
+                    <h3>Stakeholders</h3>
+                    <div className="mt-4 flex flex-wrap gap-3">
+                      {intelligence?.stakeholders?.map((item) => (
+                        <span key={item} className="rounded-full border border-white/10 bg-white/5 px-3 py-2 text-sm text-white">
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </article>
+                )}
+                {hasCurrentChallenges && (
+                  <article className="rounded-[24px] border border-white/10 bg-white/5 backdrop-blur-xl p-6 shadow-[0_20px_60px_rgba(163,255,111,0.12)]">
+                    <h3>Current Challenges</h3>
+                    <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-7 text-muted">
+                      {intelligence?.currentChallenges?.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </article>
+                )}
+                {hasImpactAnalysis && (
+                  <article className="rounded-[24px] border border-white/10 bg-white/5 backdrop-blur-xl p-6 shadow-[0_20px_60px_rgba(163,255,111,0.12)]">
+                    <h3>Impact Analysis</h3>
+                    <p className="mt-4 text-sm leading-7 text-muted">{intelligence?.impactAnalysis}</p>
+                  </article>
+                )}
+                {hasSolutionLimitations && (
+                  <article className="rounded-[24px] border border-white/10 bg-white/5 backdrop-blur-xl p-6 shadow-[0_20px_60px_rgba(163,255,111,0.12)]">
+                    <h3>Existing Solution Limitations</h3>
+                    <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-7 text-muted">
+                      {intelligence?.existingSolutionLimitations?.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </article>
+                )}
+                {hasInnovationOpportunities && (
+                  <article className="rounded-[24px] border border-white/10 bg-white/5 backdrop-blur-xl p-6 shadow-[0_20px_60px_rgba(163,255,111,0.12)]">
+                    <h3>Innovation Opportunities</h3>
+                    <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-7 text-muted">
+                      {intelligence?.innovationOpportunities?.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </article>
+                )}
+              </div>
+            )}
+            {hasRecommendedNextStep && (
+              <article className="rounded-[24px] border border-white/10 bg-white/5 backdrop-blur-xl p-6 shadow-[0_20px_60px_rgba(163,255,111,0.12)]">
+                <h3>Recommended Next Step</h3>
+                <p>{intelligence?.recommendedNextStep}</p>
               </article>
-              <article className="stage-card">
-                <h3>Stakeholders</h3>
-                <ul>
-                  {intelligence?.stakeholders?.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </article>
-              <article className="stage-card">
-                <h3>Current Challenges</h3>
-                <ul>
-                  {intelligence?.currentChallenges?.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </article>
-              <article className="stage-card">
-                <h3>Impact Analysis</h3>
-                <p>{intelligence?.impactAnalysis}</p>
-              </article>
-              <article className="stage-card">
-                <h3>Existing Solution Limitations</h3>
-                <ul>
-                  {intelligence?.existingSolutionLimitations?.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </article>
-              <article className="stage-card">
-                <h3>Innovation Opportunities</h3>
-                <ul>
-                  {intelligence?.innovationOpportunities?.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </article>
-            </div>
-            <article className="stage-card">
-              <h3>Recommended Next Step</h3>
-              <p>{intelligence?.recommendedNextStep}</p>
-            </article>
+            )}
             <div className="stage-actions">
               <button type="button" className="button button-primary" onClick={continueToValidation} disabled={loading || !intelligence}>
                 Validate Problem
@@ -1051,148 +1885,212 @@ export default function InnovatorOS() {
             </div>
           </section>
         );
-      case 2:
-        return (
-          <section className="stage-card">
-            <div className="page-heading">
+        break;
+      }
+      case 2: {
+        const metrics = [
+          {
+            label: "Demand",
+            value: validation?.demandScore,
+            description: "Customer need and market pull for this concept.",
+          },
+          {
+            label: "Feasibility",
+            value: validation?.feasibilityScore,
+            description: "Technical readiness and execution confidence.",
+          },
+          {
+            label: "Competition",
+            value: validation?.competitionScore,
+            description: "Competitive intensity and differentiation gap.",
+          },
+          {
+            label: "Market Relevance",
+            value: validation?.marketRelevance,
+            description: "Alignment with current market demand and trends.",
+          },
+          {
+            label: "Innovation Potential",
+            value: validation?.innovationPotential,
+            description: "The idea's ability to create unique value.",
+          },
+        ].filter((item) => Number.isFinite(Number(item.value)));
+
+        const visibleSummary = !!validation?.summary?.trim();
+        const visibleRisks = validation?.risks?.length > 0;
+        const visibleOpportunities = validation?.opportunities?.length > 0;
+        const hasMetrics = metrics.length > 0;
+        const overallScore = hasMetrics
+          ? `${Math.round(metrics.reduce((sum, metric) => sum + Number(metric.value), 0) / metrics.length)}%`
+          : null;
+
+        const metricStatusClass = (value) => {
+          const score = Number(value);
+          if (score >= 80) return "bg-accent";
+          if (score >= 60) return "bg-yellow-400";
+          return "bg-red-500";
+        };
+
+        stageContent = (
+          <section className="mx-auto max-w-[1200px] space-y-8 rounded-[28px] border border-white/10 bg-white/5 backdrop-blur-xl p-6 shadow-[0_20px_60px_rgba(163,255,111,0.12)]">
+            <div className="rounded-[24px] border border-white/10 bg-[#111111]/90 p-6 shadow-[0_20px_40px_rgba(0,0,0,0.16)]">
               <span className="section-label">Validation</span>
-              <h2>Validate the idea with market and feasibility signals</h2>
-              <p>Review demand, competition, and feasibility before moving into solution design.</p>
+              <h2 className="mt-4 text-3xl font-semibold text-white">Validate the idea with market and feasibility signals</h2>
+              <p className="mt-3 max-w-3xl text-sm leading-7 text-muted">
+                Review demand, competition, and feasibility before moving into solution design.
+              </p>
+              {overallScore && (
+                <div className="mt-6 grid gap-4 sm:grid-cols-[1fr_auto] items-center">
+                  <div className="rounded-[20px] border border-white/10 bg-white/5 p-5">
+                    <p className="text-xs uppercase tracking-[0.24em] text-accent">Overall Validation Score</p>
+                    <p className="mt-3 text-4xl font-semibold text-white">{overallScore}</p>
+                    <p className="mt-2 text-sm text-muted">Average of the available validation dimensions.</p>
+                  </div>
+                  <div className="rounded-[20px] border border-white/10 bg-white/5 p-5">
+                    <p className="text-xs uppercase tracking-[0.24em] text-accent">Snapshot</p>
+                    <p className="mt-3 text-3xl font-semibold text-white">{overallScore}</p>
+                    <div className="mt-4 h-3 overflow-hidden rounded-full bg-white/10">
+                      <div className={`h-full rounded-full ${metricStatusClass(overallScore.replace("%", ""))}`} style={{ width: `${Number(overallScore.replace("%", ""))}%` }} />
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
-            <div className="validation-grid">
-              {[
-                { label: "Demand", value: validation?.demandScore },
-                { label: "Feasibility", value: validation?.feasibilityScore },
-                { label: "Competition", value: validation?.competitionScore },
-                { label: "Market Relevance", value: validation?.marketRelevance },
-                { label: "Innovation Potential", value: validation?.innovationPotential },
-              ].map((item) => (
-                <article key={item.label} className="stage-card validation-card">
-                  <div className="validation-card-header">
-                    <h3>{item.label}</h3>
-                    <span className={`score-pill ${scoreClass(item.value)}`}>
-                      {formatScore(item.value)}
-                    </span>
-                  </div>
-                  <div className="score-meter">
-                    <div
-                      className={`score-fill ${scoreClass(item.value)}`}
-                      style={{ width: `${Math.min(100, Math.max(0, Number(item.value) || 0) * 10)}%` }}
-                    />
-                  </div>
+
+            {hasMetrics && (
+              <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+                {metrics.map((metric) => {
+                  const score = Math.round(Number(metric.value));
+                  return (
+                    <article key={metric.label} className="rounded-[24px] border border-white/10 bg-white/5 p-6 shadow-[0_20px_40px_rgba(0,0,0,0.16)]">
+                      <div className="flex items-start justify-between gap-4">
+                        <div>
+                          <h3 className="text-lg font-semibold text-white">{metric.label}</h3>
+                          <p className="mt-2 text-sm leading-6 text-muted">{metric.description}</p>
+                        </div>
+                        <span className={`rounded-full px-3 py-1 text-sm font-semibold text-white ${metricStatusClass(metric.value)}`}>
+                          {score}%
+                        </span>
+                      </div>
+                      <div className="mt-5 h-3 overflow-hidden rounded-full bg-white/10">
+                        <div className={`h-full rounded-full ${metricStatusClass(metric.value)}`} style={{ width: `${Math.min(100, Math.max(0, score))}%` }} />
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+
+            <div className="grid gap-8 lg:grid-cols-3">
+              {visibleSummary && (
+                <article className="rounded-[24px] border border-white/10 bg-white/5 p-6 shadow-[0_20px_40px_rgba(0,0,0,0.16)] lg:col-span-1">
+                  <h3>Validation Overview</h3>
+                  <p className="mt-4 text-sm leading-7 text-muted">{validation?.summary}</p>
                 </article>
-              ))}
+              )}
+              {visibleRisks && (
+                <article className="rounded-[24px] border border-white/10 bg-white/5 p-6 shadow-[0_20px_40px_rgba(0,0,0,0.16)]">
+                  <h3>Key Risks</h3>
+                  <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-7 text-muted">
+                    {validation?.risks?.map((risk) => (
+                      <li key={risk}>{risk}</li>
+                    ))}
+                  </ul>
+                </article>
+              )}
+              {visibleOpportunities && (
+                <article className="rounded-[24px] border border-white/10 bg-white/5 p-6 shadow-[0_20px_40px_rgba(0,0,0,0.16)]">
+                  <h3>Key Opportunities</h3>
+                  <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-7 text-muted">
+                    {validation?.opportunities?.map((opportunity) => (
+                      <li key={opportunity}>{opportunity}</li>
+                    ))}
+                  </ul>
+                </article>
+              )}
             </div>
-            <div className="stage-grid validation-details-grid">
-              <article className="stage-card">
-                <h3>Validation Summary</h3>
-                <p>{validation?.summary}</p>
-              </article>
-              <article className="stage-card">
-                <h3>Key Risks</h3>
-                <ul className="validation-list">
-                  {validation?.risks?.map((risk) => (
-                    <li key={risk}>{risk}</li>
-                  ))}
-                </ul>
-              </article>
-              <article className="stage-card">
-                <h3>Key Opportunities</h3>
-                <ul className="validation-list">
-                  {validation?.opportunities?.map((opportunity) => (
-                    <li key={opportunity}>{opportunity}</li>
-                  ))}
-                </ul>
-              </article>
-            </div>
-            <div className="validation-footer">
-              <span className={`recommendation-badge ${scoreClass(validation?.demandScore)}`}>
-                {validation?.recommendation}
-              </span>
+
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              {validation?.recommendation && (
+                <span className="recommendation-badge high">
+                  {validation?.recommendation}
+                </span>
+              )}
               <button type="button" className="button button-primary" onClick={continueToAnalysis} disabled={loading || !validation}>
                 Analyze Existing Solutions
               </button>
             </div>
           </section>
         );
+        break;
+      }
       case 3:
-        return (
-          <section className="stage-card">
-            <div className="page-heading">
+        stageContent = (
+          <section className="space-y-8">
+            <div className="page-heading space-y-3">
               <span className="section-label">Solution Landscape</span>
               <h2>Compare existing solutions and uncover innovation gaps</h2>
-              <p>Review what competitors do, where they fall short, and how your idea can stand out.</p>
+              <p className="max-w-3xl text-muted">
+                Review what competitors do, where they fall short, and how your idea can stand out.
+              </p>
             </div>
-            <div className="solution-grid">
+
+            <div className="grid gap-4 md:grid-cols-3">
               {solutions.map((solution) => (
                 <article
                   key={solution.id}
-                  className={`stage-card solution-card ${selectedSolution?.id === solution.id ? "selected" : ""}`}
                   onClick={() => setSelectedSolution(solution)}
+                  className={`cursor-pointer rounded-[20px] border p-5 shadow-glow transition-all duration-200 ${
+                    selectedSolution?.id === solution.id
+                      ? "border-accent/40 bg-white/5 shadow-[0_20px_60px_rgba(163,255,111,0.18)]"
+                      : "border-white/10 bg-surface/95"
+                  }`}
                 >
-                  <h3>{solution.name}</h3>
-                  <p>{solution.description}</p>
-                  <dl>
-                    <dt>Tech Stack</dt>
-                    <dd>{solution.technologyStack || solution.technology}</dd>
-                    <dt>Advantages</dt>
-                    <dd>{solution.advantages}</dd>
-                    <dt>Limitations</dt>
-                    <dd>{solution.limitations}</dd>
+                  <h3 className="text-lg font-semibold text-white">{solution.name}</h3>
+                  <p className="mt-3 text-sm text-muted">{solution.description}</p>
+                  <dl className="mt-5 space-y-4 text-sm text-muted">
+                    <div>
+                      <dt className="font-semibold text-white">Tech Stack</dt>
+                      <dd>{solution.technologyStack || solution.technology}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-semibold text-white">Advantages</dt>
+                      <dd>{solution.advantages}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-semibold text-white">Limitations</dt>
+                      <dd>{solution.limitations}</dd>
+                    </div>
                   </dl>
                 </article>
               ))}
             </div>
-            <section className="section">
-              <div className="section-header">
-                <h3>Solution Comparison</h3>
-                <p>Side-by-side analysis of the current landscape.</p>
-              </div>
-              <div className="comparison-table-wrapper">
-                <table className="comparison-table">
-                  <thead>
-                    <tr>
-                      <th>Aspect</th>
-                      <th>Solution A</th>
-                      <th>Solution B</th>
-                      <th>Solution C</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {comparison.map((item) => (
-                      <tr key={item.aspect}>
-                        <td>{item.aspect}</td>
-                        <td>{item.optionA}</td>
-                        <td>{item.optionB}</td>
-                        <td>{item.optionC}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-            <section className="section gap-section">
-              <div className="section-header">
-                <h3>Common Gaps</h3>
-                <p>Recurring weaknesses across existing solutions.</p>
-              </div>
-              <ul className="gap-list">
-                {commonGaps.map((gap) => (
-                  <li key={gap}>{gap}</li>
-                ))}
-              </ul>
-            </section>
-            <section className="section gap-section">
-              <div className="section-header">
-                <h3>Innovation Opportunities</h3>
-                <p>Areas where your idea can deliver meaningful differentiation.</p>
-              </div>
-              <ul className="gap-list">
-                {improvementOpportunities.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </section>
+
+            <SectionCard title="Solution Comparison" subtitle="Side-by-side analysis of the current landscape.">
+              <ComparisonTable
+                headers={["Aspect", "Solution A", "Solution B", "Solution C"]}
+                rows={comparison.map((item) => [item.aspect, item.optionA, item.optionB, item.optionC])}
+              />
+            </SectionCard>
+
+            <div className="grid gap-4 lg:grid-cols-2">
+              <SectionCard title="Common Gaps" subtitle="Recurring weaknesses across existing solutions.">
+                <ul className="list-disc space-y-2 pl-5 text-sm text-muted">
+                  {commonGaps.map((gap) => (
+                    <li key={gap}>{gap}</li>
+                  ))}
+                </ul>
+              </SectionCard>
+
+              <SectionCard title="Innovation Opportunities" subtitle="Areas where your idea can deliver meaningful differentiation.">
+                <ul className="list-disc space-y-2 pl-5 text-sm text-muted">
+                  {improvementOpportunities.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </SectionCard>
+            </div>
+
             <div className="stage-actions">
               <button
                 type="button"
@@ -1205,64 +2103,68 @@ export default function InnovatorOS() {
             </div>
           </section>
         );
+        break;
       case 4:
-        return (
-          <section className="stage-card">
-            <div className="page-heading">
+        stageContent = (
+          <section className="space-y-8">
+            <div className="page-heading space-y-3">
               <span className="section-label">Innovation</span>
               <h2>Discover new innovation paths</h2>
-              <p>Review the innovation report and select the strongest path before generating the architecture.</p>
+              <p className="max-w-3xl text-muted">
+                Review the innovation report and select the strongest path before generating the architecture.
+              </p>
             </div>
-            <div className="stage-actions innovation-header">
-              <span className="flow-status">Selected problem: {selectedProblem?.title}</span>
+
+            <div className="flex flex-col gap-4 rounded-[20px] border border-white/10 bg-white/5 p-5 shadow-glow sm:flex-row sm:items-center sm:justify-between">
+              <span className="text-sm text-muted">Selected problem: {selectedProblem?.title || "Not selected yet"}</span>
               <span className={`recommendation-badge ${scoreClass(innovationReport?.innovationScore)}`}>
                 Innovation Score: {innovationReport?.innovationScore || "—"}
               </span>
             </div>
-            <article className="stage-card">
-              <h3>Recommended Path</h3>
-              <p>{innovationReport?.recommendedInnovationPath}</p>
-            </article>
-            <div className="stage-grid">
+
+            <SectionCard title="Recommended Path">
+              <p>{innovationReport?.recommendedInnovationPath || "Generating the innovation path..."}</p>
+            </SectionCard>
+
+            <div className="grid gap-4 md:grid-cols-2">
               {innovationReport?.innovationOpportunities?.map((item) => (
                 <article
                   key={item.id}
-                  className={`stage-card ${selectedInnovation?.id === item.id ? "selected" : ""}`}
+                  className={`rounded-[20px] border p-5 shadow-glow transition-all duration-200 ${
+                    selectedInnovation?.id === item.id ? "border-accent/40 bg-white/5" : "border-white/10 bg-surface/95"
+                  }`}
                   onClick={() => chooseInnovation(item)}
                 >
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
+                  <h3 className="text-lg font-semibold text-white">{item.title}</h3>
+                  <p className="mt-3 text-sm text-muted">{item.description}</p>
                 </article>
               ))}
             </div>
-            <section className="section gap-section">
-              <div className="section-header">
-                <h3>Differentiation Analysis</h3>
-              </div>
-              <p>{innovationReport?.differentiationAnalysis}</p>
-            </section>
-            <section className="section gap-section">
-              <div className="section-header">
-                <h3>Novel Features</h3>
-              </div>
-              <ul className="gap-list">
-                {innovationReport?.novelFeatures?.map((feature) => (
-                  <li key={feature}>{feature}</li>
-                ))}
-              </ul>
-            </section>
-            <section className="section gap-section">
-              <div className="section-header">
-                <h3>Innovation Roadmap</h3>
-              </div>
-              <ul className="gap-list">
-                {innovationReport?.innovationRoadmap?.map((step) => (
-                  <li key={step.phase}>
-                    <strong>{step.phase}:</strong> {step.focus}
-                  </li>
-                ))}
-              </ul>
-            </section>
+
+            <div className="grid gap-4 lg:grid-cols-3">
+              <SectionCard title="Differentiation Analysis">
+                <p>{innovationReport?.differentiationAnalysis || "Review the top differentiation signals once the innovation report is ready."}</p>
+              </SectionCard>
+
+              <SectionCard title="Novel Features">
+                <ul className="list-disc space-y-2 pl-5 text-sm text-muted">
+                  {innovationReport?.novelFeatures?.map((feature) => (
+                    <li key={feature}>{feature}</li>
+                  ))}
+                </ul>
+              </SectionCard>
+
+              <SectionCard title="Innovation Roadmap">
+                <ul className="list-disc space-y-2 pl-5 text-sm text-muted">
+                  {innovationReport?.innovationRoadmap?.map((step) => (
+                    <li key={step.phase}>
+                      <strong className="text-white">{step.phase}:</strong> {step.focus}
+                    </li>
+                  ))}
+                </ul>
+              </SectionCard>
+            </div>
+
             <div className="stage-actions">
               <button
                 type="button"
@@ -1275,110 +2177,134 @@ export default function InnovatorOS() {
             </div>
           </section>
         );
+        break;
       case 5:
-        return (
-          <section className="stage-card">
-            <div className="page-heading">
+        stageContent = (
+          <section className="space-y-8">
+            <div className="page-heading space-y-3">
               <span className="section-label">Architecture</span>
               <h2>Generate your technical architecture</h2>
-              <p>Review the tailored blueprint for the selected innovation path and move into execution planning.</p>
+              <p className="max-w-3xl text-muted">
+                Review the tailored blueprint for the selected innovation path and move into execution planning.
+              </p>
             </div>
-            <article className="stage-card architecture-overview">
-              <h3>System Overview</h3>
-              <p>{architecture?.systemOverview}</p>
-            </article>
-            <section className="architecture-grid">
-              <article className="stage-card">
-                <h3>Architecture Diagram</h3>
-                <dl>
-                  <dt>User</dt>
-                  <dd>{architecture?.architectureDiagram?.user}</dd>
-                  <dt>Frontend</dt>
-                  <dd>{architecture?.architectureDiagram?.frontend}</dd>
-                  <dt>Backend API</dt>
-                  <dd>{architecture?.architectureDiagram?.backendApi}</dd>
-                  <dt>Database</dt>
-                  <dd>{architecture?.architectureDiagram?.database}</dd>
-                  <dt>AI Layer</dt>
-                  <dd>{architecture?.architectureDiagram?.aiLayer}</dd>
-                  <dt>External Services</dt>
-                  <dd>{architecture?.architectureDiagram?.externalServices?.join(", ")}</dd>
+
+            <SectionCard title="System Overview">
+              <p>{architecture?.systemOverview || "Architecture details will appear once the innovation path is complete."}</p>
+            </SectionCard>
+
+            <div className="grid gap-4 lg:grid-cols-2">
+              <SectionCard title="Architecture Diagram">
+                <dl className="space-y-4 text-sm text-muted">
+                  <div>
+                    <dt className="font-semibold text-white">User</dt>
+                    <dd>{architecture?.architectureDiagram?.user}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold text-white">Frontend</dt>
+                    <dd>{architecture?.architectureDiagram?.frontend}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold text-white">Backend API</dt>
+                    <dd>{architecture?.architectureDiagram?.backendApi}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold text-white">Database</dt>
+                    <dd>{architecture?.architectureDiagram?.database}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold text-white">AI Layer</dt>
+                    <dd>{architecture?.architectureDiagram?.aiLayer}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold text-white">External Services</dt>
+                    <dd>{architecture?.architectureDiagram?.externalServices?.join(", ")}</dd>
+                  </div>
                 </dl>
-              </article>
-              <article className="stage-card">
-                <h3>Frontend Architecture</h3>
-                <ul>
-                  <li><strong>Framework:</strong> {architecture?.frontendArchitecture?.framework}</li>
-                  <li><strong>UI Components:</strong> {architecture?.frontendArchitecture?.uiComponents}</li>
-                  <li><strong>State Management:</strong> {architecture?.frontendArchitecture?.stateManagement}</li>
-                  <li><strong>Authentication:</strong> {architecture?.frontendArchitecture?.authenticationStrategy}</li>
+              </SectionCard>
+
+              <SectionCard title="Tech Stack">
+                <ul className="space-y-3 text-sm text-muted">
+                  <li><strong className="text-white">Frontend:</strong> {architecture?.techStack?.frontend}</li>
+                  <li><strong className="text-white">Backend:</strong> {architecture?.techStack?.backend}</li>
+                  <li><strong className="text-white">Database:</strong> {architecture?.techStack?.database}</li>
+                  <li><strong className="text-white">AI Layer:</strong> {architecture?.techStack?.aiLayer}</li>
+                  <li><strong className="text-white">Deployment:</strong> {architecture?.techStack?.deployment}</li>
                 </ul>
-              </article>
-              <article className="stage-card">
-                <h3>Backend Architecture</h3>
-                <ul>
-                  <li><strong>Framework:</strong> {architecture?.backendArchitecture?.framework}</li>
-                  <li><strong>API Structure:</strong> {architecture?.backendArchitecture?.apiStructure}</li>
-                  <li><strong>Service Layer:</strong> {architecture?.backendArchitecture?.serviceLayerDesign}</li>
-                  <li><strong>Orchestrator:</strong> {architecture?.backendArchitecture?.agentOrchestratorDesign}</li>
+              </SectionCard>
+            </div>
+
+            <div className="grid gap-4 lg:grid-cols-3">
+              <SectionCard title="Frontend Architecture">
+                <ul className="space-y-3 text-sm text-muted">
+                  <li><strong className="text-white">Framework:</strong> {architecture?.frontendArchitecture?.framework}</li>
+                  <li><strong className="text-white">UI Components:</strong> {architecture?.frontendArchitecture?.uiComponents}</li>
+                  <li><strong className="text-white">State Management:</strong> {architecture?.frontendArchitecture?.stateManagement}</li>
+                  <li><strong className="text-white">Authentication:</strong> {architecture?.frontendArchitecture?.authenticationStrategy}</li>
                 </ul>
-              </article>
-              <article className="stage-card">
-                <h3>Database Design</h3>
-                <ul>
+              </SectionCard>
+
+              <SectionCard title="Backend Architecture">
+                <ul className="space-y-3 text-sm text-muted">
+                  <li><strong className="text-white">Framework:</strong> {architecture?.backendArchitecture?.framework}</li>
+                  <li><strong className="text-white">API Structure:</strong> {architecture?.backendArchitecture?.apiStructure}</li>
+                  <li><strong className="text-white">Service Layer:</strong> {architecture?.backendArchitecture?.serviceLayerDesign}</li>
+                  <li><strong className="text-white">Orchestrator:</strong> {architecture?.backendArchitecture?.agentOrchestratorDesign}</li>
+                </ul>
+              </SectionCard>
+
+              <SectionCard title="Database Design">
+                <ul className="space-y-3 text-sm text-muted">
                   {architecture?.databaseDesign?.tables?.map((table) => (
-                    <li key={table.name}><strong>{table.name}:</strong> {table.description}</li>
+                    <li key={table.name}>
+                      <strong className="text-white">{table.name}:</strong> {table.description}
+                    </li>
                   ))}
                 </ul>
-                <p>{architecture?.databaseDesign?.relationships}</p>
-              </article>
-            </section>
-            <section className="architecture-grid">
-              <article className="stage-card">
-                <h3>AI Layer</h3>
-                <ul>
-                  <li><strong>LLM Provider:</strong> {architecture?.aiLayer?.llmProvider}</li>
-                  <li><strong>RAG Components:</strong> {architecture?.aiLayer?.ragComponents}</li>
-                  <li><strong>Embedding Model:</strong> {architecture?.aiLayer?.embeddingModel}</li>
-                  <li><strong>Vector Database:</strong> {architecture?.aiLayer?.vectorDatabase}</li>
-                  <li><strong>Orchestration:</strong> {architecture?.aiLayer?.promptOrchestrator}</li>
+                <p className="mt-4 text-sm text-muted">{architecture?.databaseDesign?.relationships}</p>
+              </SectionCard>
+            </div>
+
+            <div className="grid gap-4 lg:grid-cols-3">
+              <SectionCard title="AI Layer">
+                <ul className="space-y-3 text-sm text-muted">
+                  <li><strong className="text-white">LLM Provider:</strong> {architecture?.aiLayer?.llmProvider}</li>
+                  <li><strong className="text-white">RAG Components:</strong> {architecture?.aiLayer?.ragComponents}</li>
+                  <li><strong className="text-white">Embedding Model:</strong> {architecture?.aiLayer?.embeddingModel}</li>
+                  <li><strong className="text-white">Vector Database:</strong> {architecture?.aiLayer?.vectorDatabase}</li>
+                  <li><strong className="text-white">Orchestration:</strong> {architecture?.aiLayer?.promptOrchestrator}</li>
                 </ul>
-              </article>
-              <article className="stage-card">
-                <h3>Tech Stack</h3>
-                <ul>
-                  <li><strong>Frontend:</strong> {architecture?.techStack?.frontend}</li>
-                  <li><strong>Backend:</strong> {architecture?.techStack?.backend}</li>
-                  <li><strong>Database:</strong> {architecture?.techStack?.database}</li>
-                  <li><strong>AI Layer:</strong> {architecture?.techStack?.aiLayer}</li>
-                  <li><strong>Deployment:</strong> {architecture?.techStack?.deployment}</li>
+              </SectionCard>
+
+              <SectionCard title="Complexity Assessment">
+                <ul className="space-y-3 text-sm text-muted">
+                  <li><strong className="text-white">Technical Complexity:</strong> {architecture?.complexityAssessment?.technicalComplexity}</li>
+                  <li><strong className="text-white">Scalability:</strong> {architecture?.complexityAssessment?.scalability}</li>
+                  <li><strong className="text-white">Maintenance Complexity:</strong> {architecture?.complexityAssessment?.maintenanceComplexity}</li>
                 </ul>
-              </article>
-              <article className="stage-card">
-                <h3>Complexity Assessment</h3>
-                <ul>
-                  <li><strong>Technical Complexity:</strong> {architecture?.complexityAssessment?.technicalComplexity}</li>
-                  <li><strong>Scalability:</strong> {architecture?.complexityAssessment?.scalability}</li>
-                  <li><strong>Maintenance Complexity:</strong> {architecture?.complexityAssessment?.maintenanceComplexity}</li>
+              </SectionCard>
+            </div>
+
+            <div className="grid gap-4 lg:grid-cols-2">
+              <SectionCard title="Estimated Timeline">
+                <ul className="space-y-3 text-sm text-muted">
+                  <li><strong className="text-white">Phase 1:</strong> {architecture?.timeline?.phase1}</li>
+                  <li><strong className="text-white">Phase 2:</strong> {architecture?.timeline?.phase2}</li>
+                  <li><strong className="text-white">Phase 3:</strong> {architecture?.timeline?.phase3}</li>
                 </ul>
-              </article>
-            </section>
-            <section className="stage-card timeline-card">
-              <h3>Estimated Timeline</h3>
-              <ul>
-                <li><strong>Phase 1:</strong> {architecture?.timeline?.phase1}</li>
-                <li><strong>Phase 2:</strong> {architecture?.timeline?.phase2}</li>
-                <li><strong>Phase 3:</strong> {architecture?.timeline?.phase3}</li>
-              </ul>
-            </section>
-            <section className="stage-card strategy-card">
-              <h3>Implementation Strategy</h3>
-              <ol>
-                {architecture?.implementationStrategy?.map((item) => (
-                  <li key={item.step}>{item.step}: {item.detail}</li>
-                ))}
-              </ol>
-            </section>
+              </SectionCard>
+
+              <SectionCard title="Implementation Strategy">
+                <ol className="space-y-3 text-sm text-muted">
+                  {architecture?.implementationStrategy?.map((item) => (
+                    <li key={item.step}>
+                      <strong className="text-white">{item.step}:</strong> {item.detail}
+                    </li>
+                  ))}
+                </ol>
+              </SectionCard>
+            </div>
+
             <div className="stage-actions">
               <button type="button" className="button button-primary" onClick={continueToPlan} disabled={loading || !architecture}>
                 Generate Roadmap
@@ -1386,86 +2312,104 @@ export default function InnovatorOS() {
             </div>
           </section>
         );
+        break;
       case 6:
-        return (
-          <section className="stage-card">
-            <div className="page-heading">
+        stageContent = (
+          <section className="space-y-8">
+            <div className="page-heading space-y-3">
               <span className="section-label">Roadmap</span>
               <h2>Turn the architecture into a clear roadmap</h2>
-              <p>Review the execution plan built from your innovation path and architecture report.</p>
+              <p className="max-w-3xl text-muted">
+                Review the execution plan built from your innovation path and architecture report.
+              </p>
             </div>
-            <section className="section">
-              <h3>Project Phases</h3>
-              <div className="phase-grid">
-                {roadmap.projectPhases?.map((phase) => (
-                  <article key={phase.phase} className="stage-card">
-                    <h4>{phase.phase}</h4>
-                    <strong>{phase.title}</strong>
-                    <p>{phase.description}</p>
-                  </article>
-                ))}
-              </div>
-            </section>
-            <section className="section">
-              <h3>Weekly Roadmap</h3>
-              <div className="roadmap-grid">
+
+            <div className="grid gap-4 lg:grid-cols-2">
+              <SectionCard title="Project Phases">
+                <div className="space-y-4">
+                  {roadmap.projectPhases?.map((phase) => (
+                    <article key={phase.phase} className="rounded-[20px] border border-white/10 bg-white/5 p-4">
+                      <h4 className="text-lg font-semibold text-white">{phase.phase}</h4>
+                      <p className="mt-2 font-semibold text-white">{phase.title}</p>
+                      <p className="mt-2 text-sm text-muted">{phase.description}</p>
+                    </article>
+                  ))}
+                </div>
+              </SectionCard>
+
+              <SectionCard title="Milestones">
+                <ul className="space-y-3 text-sm text-muted">
+                  {roadmap.milestones?.map((item) => (
+                    <li key={item.id}>
+                      <strong className="text-white">{item.name}:</strong> {item.description}
+                    </li>
+                  ))}
+                </ul>
+              </SectionCard>
+            </div>
+
+            <SectionCard title="Weekly Roadmap">
+              <div className="grid gap-4 md:grid-cols-2">
                 {roadmap.weeklyRoadmap?.map((week) => (
-                  <article key={week.week} className="stage-card">
-                    <h4>{week.week}</h4>
-                    <p><strong>Objectives:</strong></p>
-                    <ul>
-                      {week.objectives?.map((item) => (<li key={item}>{item}</li>))}
-                    </ul>
-                    <p><strong>Deliverables:</strong></p>
-                    <ul>
-                      {week.deliverables?.map((item) => (<li key={item}>{item}</li>))}
-                    </ul>
-                    <p><strong>Expected Outcomes:</strong></p>
-                    <ul>
-                      {week.expectedOutcomes?.map((item) => (<li key={item}>{item}</li>))}
-                    </ul>
+                  <article key={week.week} className="rounded-[20px] border border-white/10 bg-white/5 p-5">
+                    <h4 className="text-lg font-semibold text-white">{week.week}</h4>
+                    <div className="mt-3 space-y-3 text-sm text-muted">
+                      <div>
+                        <p className="font-semibold text-white">Objectives</p>
+                        <ul className="list-disc pl-5">
+                          {week.objectives?.map((item) => (<li key={item}>{item}</li>))}
+                        </ul>
+                      </div>
+                      <div>
+                        <p className="font-semibold text-white">Deliverables</p>
+                        <ul className="list-disc pl-5">
+                          {week.deliverables?.map((item) => (<li key={item}>{item}</li>))}
+                        </ul>
+                      </div>
+                      <div>
+                        <p className="font-semibold text-white">Expected Outcomes</p>
+                        <ul className="list-disc pl-5">
+                          {week.expectedOutcomes?.map((item) => (<li key={item}>{item}</li>))}
+                        </ul>
+                      </div>
+                    </div>
                   </article>
                 ))}
               </div>
-            </section>
-            <section className="section">
-              <h3>Milestones</h3>
-              <ul className="milestone-list">
-                {roadmap.milestones?.map((item) => (
-                  <li key={item.id}>
-                    <strong>{item.name}:</strong> {item.description}
-                  </li>
-                ))}
-              </ul>
-            </section>
-            <section className="section roadmap-dashboard">
-              <div className="roadmap-panel">
-                <h3>Risk Areas</h3>
-                <ul>
+            </SectionCard>
+
+            <div className="grid gap-4 lg:grid-cols-2">
+              <SectionCard title="Risk Areas">
+                <ul className="space-y-3 text-sm text-muted">
                   {roadmap.riskAreas?.map((item) => (
-                    <li key={item.type}><strong>{item.type}:</strong> {item.description}</li>
+                    <li key={item.type}>
+                      <strong className="text-white">{item.type}:</strong> {item.description}
+                    </li>
                   ))}
                 </ul>
-              </div>
-              <div className="roadmap-panel">
-                <h3>Success Metrics</h3>
-                <ul>
+              </SectionCard>
+
+              <SectionCard title="Success Metrics">
+                <ul className="space-y-3 text-sm text-muted">
                   {roadmap.successMetrics?.map((metric) => (
-                    <li key={metric.metric}><strong>{metric.metric}:</strong> {metric.target}</li>
+                    <li key={metric.metric}>
+                      <strong className="text-white">{metric.metric}:</strong> {metric.target}
+                    </li>
                   ))}
                 </ul>
-              </div>
-            </section>
-            <section className="section">
-              <h3>Execution Strategy</h3>
-              <div className="strategy-flow">
+              </SectionCard>
+            </div>
+
+            <SectionCard title="Execution Strategy">
+              <div className="flex flex-wrap gap-2 text-sm text-muted">
                 {roadmap.executionStrategy?.map((step, index) => (
-                  <span key={step} className="strategy-step">
-                    {step}{index < (roadmap.executionStrategy?.length || 0) - 1 ? " → " : ""}
+                  <span key={`${step}-${index}`} className="rounded-full border border-white/10 bg-white/5 px-3 py-2">
+                    {step}
                   </span>
                 ))}
               </div>
-            </section>
+            </SectionCard>
+
             <div className="stage-actions">
               <button type="button" className="button button-primary" onClick={continueToTeam} disabled={loading || !roadmap.projectPhases?.length}>
                 Generate Team Plan
@@ -1473,54 +2417,388 @@ export default function InnovatorOS() {
             </div>
           </section>
         );
+        break;
       case 7:
-        return (
-          <section className="stage-card">
-            <div className="page-heading">
+        stageContent = (
+          <section className="space-y-8">
+            <div className="page-heading space-y-3">
               <span className="section-label">Team Formation</span>
-              <h2>Assign roles and build your team plan</h2>
-              <p>Review role responsibilities, deadlines, and deliverables before moving on.</p>
+              <h2>Convert architecture and roadmap into a practical execution team.</h2>
+              <p className="max-w-3xl text-muted">
+                Generate team structure, role responsibilities, and a ready-to-run weekly plan.
+              </p>
             </div>
-            <div className="stage-grid">
-              {teamPlan.map((member) => (
-                <article key={member.role} className="stage-card">
-                  <h3>{member.role}</h3>
-                  <p>{member.responsibilities}</p>
-                  <dl>
-                    <dt>Deliverables</dt>
-                    <dd>{member.deliverables}</dd>
-                    <dt>Deadline</dt>
-                    <dd>{member.deadline}</dd>
-                  </dl>
-                </article>
+
+            <SectionCard title="Team Inputs">
+              <div className="grid gap-4 md:grid-cols-3">
+                <div>
+                  <label className="block text-sm font-semibold text-white">Team size</label>
+                  <input
+                    type="text"
+                    value={teamSize}
+                    onChange={(event) => setTeamSize(event.target.value)}
+                    placeholder="4"
+                    className="mt-2 w-full rounded-[16px] border border-white/10 bg-[#0d0d0d]/95 p-3 text-white focus:outline-none focus:ring-2 focus:ring-accent/40"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-semibold text-white">Team member names</label>
+                  <input
+                    type="text"
+                    value={teamMembers}
+                    onChange={(event) => setTeamMembers(event.target.value)}
+                    placeholder="Alice, Bob, Charlie"
+                    className="mt-2 w-full rounded-[16px] border border-white/10 bg-[#0d0d0d]/95 p-3 text-white focus:outline-none focus:ring-2 focus:ring-accent/40"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-semibold text-white">Existing skills</label>
+                  <input
+                    type="text"
+                    value={existingSkills}
+                    onChange={(event) => setExistingSkills(event.target.value)}
+                    placeholder="React, Node.js, Prompt Engineering"
+                    className="mt-2 w-full rounded-[16px] border border-white/10 bg-[#0d0d0d]/95 p-3 text-white focus:outline-none focus:ring-2 focus:ring-accent/40"
+                  />
+                </div>
+              </div>
+            </SectionCard>
+
+            <SectionCard title="Team Summary">
+              <p>{teamPlan.teamSummary || "Generate the team plan to see the execution summary."}</p>
+            </SectionCard>
+
+            <div className="grid gap-4 lg:grid-cols-2">
+              <SectionCard title="Team Structure">
+                <div className="space-y-4">
+                  {teamPlan.teamStructure?.map((item) => (
+                    <article key={item.role} className="rounded-[18px] border border-white/10 bg-white/5 p-4">
+                      <h4 className="text-lg font-semibold text-white">{item.role}</h4>
+                      <p className="mt-2 text-sm text-muted">{item.purpose}</p>
+                      <p className="mt-3 text-sm">
+                        <strong>Count:</strong> {item.count}
+                      </p>
+                    </article>
+                  ))}
+                </div>
+              </SectionCard>
+
+              <SectionCard title="Role Responsibilities">
+                <div className="space-y-4">
+                  {teamPlan.roleResponsibilities?.map((role) => (
+                    <article key={role.role} className="rounded-[18px] border border-white/10 bg-white/5 p-4">
+                      <h4 className="text-lg font-semibold text-white">{role.role}</h4>
+                      <p className="mt-2 text-sm text-muted">
+                        <strong>Ownership:</strong> {role.ownershipAreas?.join(", ")}
+                      </p>
+                      <div className="mt-3 text-sm text-muted">
+                        <p className="font-semibold text-white">Responsibilities</p>
+                        <ul className="list-disc pl-5 space-y-2">
+                          {role.responsibilities?.map((task) => (
+                            <li key={task}>{task}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div className="mt-3 text-sm text-muted">
+                        <p className="font-semibold text-white">Deliverables</p>
+                        <ul className="list-disc pl-5 space-y-2">
+                          {role.deliverables?.map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </SectionCard>
+            </div>
+
+            <SectionCard title="Weekly Task Board">
+              <div className="grid gap-4 md:grid-cols-2">
+                {teamPlan.weeklyAssignments?.map((week) => (
+                  <article key={week.week} className="rounded-[18px] border border-white/10 bg-white/5 p-5">
+                    <h4 className="text-lg font-semibold text-white">{week.week}</h4>
+                    <p className="mt-2 text-sm text-muted">{week.focus}</p>
+                    <div className="mt-4 space-y-3 text-sm text-muted">
+                      {week.assignments?.map((assignment) => (
+                        <div key={assignment.role}>
+                          <p className="font-semibold text-white">{assignment.role}</p>
+                          <ul className="list-disc pl-5 space-y-2">
+                            {assignment.tasks?.map((task) => (
+                              <li key={task}>{task}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </SectionCard>
+
+            <div className="grid gap-4 lg:grid-cols-3">
+              <SectionCard title="Deliverables Timeline">
+                <ul className="space-y-4 text-sm text-muted">
+                  {teamPlan.deliverables?.map((item) => (
+                    <li key={item.milestone} className="space-y-1">
+                      <p>
+                        <strong className="text-white">{item.name}</strong> · {item.responsible}
+                      </p>
+                      <p>{item.description}</p>
+                    </li>
+                  ))}
+                </ul>
+              </SectionCard>
+
+              <SectionCard title="Skill Gap Analysis">
+                <p className="text-sm text-muted"><strong className="text-white">Required:</strong> {teamPlan.skillGapAnalysis?.required?.join(", ")}</p>
+                <p className="mt-2 text-sm text-muted"><strong className="text-white">Current:</strong> {teamPlan.skillGapAnalysis?.current?.join(", ")}</p>
+                <p className="mt-2 text-sm text-muted"><strong className="text-white">Missing:</strong> {teamPlan.skillGapAnalysis?.missing?.join(", ")}</p>
+              </SectionCard>
+
+              <SectionCard title="Mentor Recommendations">
+                <ul className="space-y-3 text-sm text-muted">
+                  {teamPlan.mentorRecommendations?.map((item) => (
+                    <li key={item.role}>
+                      <strong className="text-white">{item.role}:</strong> {item.recommendation}
+                    </li>
+                  ))}
+                </ul>
+              </SectionCard>
+            </div>
+
+            <div className="grid gap-4 lg:grid-cols-3">
+              {teamPlan.teamReadiness && [
+                { label: "Technical", value: teamPlan.teamReadiness.technicalReadiness },
+                { label: "AI", value: teamPlan.teamReadiness.aiReadiness },
+                { label: "Execution", value: teamPlan.teamReadiness.executionReadiness },
+              ].map((score) => (
+                <SectionCard key={score.label} title={`${score.label} Readiness`} className="bg-white/5">
+                  <p className={`score-pill ${score.value >= 7 ? "high" : score.value >= 5 ? "medium" : "low"}`}>{score.value}/10</p>
+                </SectionCard>
               ))}
             </div>
+
+            <div className="grid gap-4 lg:grid-cols-3">
+              <SectionCard title="Team Risks">
+                <ul className="space-y-3 text-sm text-muted">
+                  {teamPlan.riskAssessment?.teamRisks?.map((risk) => (
+                    <li key={risk}>{risk}</li>
+                  ))}
+                </ul>
+              </SectionCard>
+
+              <SectionCard title="Skill Risks">
+                <ul className="space-y-3 text-sm text-muted">
+                  {teamPlan.riskAssessment?.skillRisks?.map((risk) => (
+                    <li key={risk}>{risk}</li>
+                  ))}
+                </ul>
+              </SectionCard>
+
+              <SectionCard title="Execution Risks">
+                <ul className="space-y-3 text-sm text-muted">
+                  {teamPlan.riskAssessment?.executionRisks?.map((risk) => (
+                    <li key={risk}>{risk}</li>
+                  ))}
+                </ul>
+              </SectionCard>
+            </div>
+
             <div className="stage-actions">
               <button type="button" className="button button-primary" onClick={continueToResources} disabled={loading}>
-                Generate Resources
+                Generate Learning Resources
               </button>
             </div>
           </section>
         );
+        break;
       case 8:
-        return (
-          <section className="stage-card">
-            <div className="page-heading">
+        stageContent = (
+          <section className="space-y-8">
+            <div className="page-heading space-y-3">
               <span className="section-label">Resources</span>
-              <h2>Get task-specific learning resources</h2>
-              <p>Equip your team with tutorials, docs, and research for every role.</p>
+              <h2>Personalized resources for your project team</h2>
+              <p className="max-w-3xl text-muted">
+                Use your architecture, roadmap, team plan, and skill gaps to get tailored learning and execution resources.
+              </p>
             </div>
-            <div className="stage-grid">
-              {resources.map((item) => (
-                <article key={item.url} className="stage-card">
-                  <h3>{item.title}</h3>
-                  <p>{item.type} · {item.source}</p>
-                  <a href={item.url} target="_blank" rel="noreferrer" className="button button-outline">
-                    Open Resource
-                  </a>
-                </article>
-              ))}
+
+            <div className="grid gap-4">
+              <SectionCard title="Learning Resources">
+                <div className="grid gap-4 md:grid-cols-2">
+                  {resources.learningResources?.map((item) => (
+                    <article key={item.skill} className="rounded-[18px] border border-white/10 bg-white/5 p-5">
+                      <h4 className="text-lg font-semibold text-white">{item.skill}</h4>
+                      <ul className="mt-4 space-y-3 text-sm text-muted">
+                        {item.resources?.map((resource) => (
+                          <li key={resource.url}>
+                            <p className="font-semibold text-white">{resource.title}</p>
+                            <p>{resource.type} · {resource.source}</p>
+                            <a href={resource.url} target="_blank" rel="noreferrer" className="text-accent underline">
+                              Open
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  ))}
+                </div>
+              </SectionCard>
+
+              <SectionCard title="Technology Resources">
+                <div className="grid gap-4 md:grid-cols-3">
+                  {resources.technologyResources?.map((item) => (
+                    <article key={item.title} className="rounded-[18px] border border-white/10 bg-white/5 p-5">
+                      <h4 className="text-lg font-semibold text-white">{item.title}</h4>
+                      <p className="mt-2 text-sm text-muted">{item.type} · {item.source}</p>
+                      <a href={item.url} target="_blank" rel="noreferrer" className="button button-outline mt-4 inline-flex">
+                        Open
+                      </a>
+                    </article>
+                  ))}
+                </div>
+              </SectionCard>
+
+              <SectionCard title="Role-Based Resources">
+                <div className="grid gap-4 md:grid-cols-2">
+                  {resources.roleBasedResources?.map((item) => (
+                    <article key={item.role} className="rounded-[18px] border border-white/10 bg-white/5 p-5">
+                      <h4 className="text-lg font-semibold text-white">{item.role}</h4>
+                      <div className="mt-3 text-sm text-muted">
+                        <p className="font-semibold text-white">Learning</p>
+                        <ul className="list-disc pl-5 space-y-2">
+                          {item.learningMaterials?.map((resource) => (
+                            <li key={resource.url}>{resource.title}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div className="mt-3 text-sm text-muted">
+                        <p className="font-semibold text-white">Reference</p>
+                        <ul className="list-disc pl-5 space-y-2">
+                          {item.referenceDocumentation?.map((resource) => (
+                            <li key={resource.url}>{resource.title}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </SectionCard>
+
+              <SectionCard title="GitHub Recommendations">
+                <div className="grid gap-4 md:grid-cols-2">
+                  {resources.githubRecommendations?.map((item) => (
+                    <article key={item.url} className="rounded-[18px] border border-white/10 bg-white/5 p-5">
+                      <h4 className="text-lg font-semibold text-white">{item.name}</h4>
+                      <p className="mt-2 text-sm text-muted">{item.description}</p>
+                      <a href={item.url} target="_blank" rel="noreferrer" className="button button-outline mt-4 inline-flex">
+                        Open Repo
+                      </a>
+                    </article>
+                  ))}
+                </div>
+              </SectionCard>
+
+              <SectionCard title="Implementation Resources">
+                <div className="grid gap-4 md:grid-cols-2">
+                  {resources.implementationResources?.map((item) => (
+                    <article key={item.title} className="rounded-[18px] border border-white/10 bg-white/5 p-5">
+                      <h4 className="text-lg font-semibold text-white">{item.title}</h4>
+                      <p className="mt-2 text-sm text-muted">{item.description}</p>
+                      <a href={item.url} target="_blank" rel="noreferrer" className="button button-outline mt-4 inline-flex">
+                        Open
+                      </a>
+                    </article>
+                  ))}
+                </div>
+              </SectionCard>
+
+              <SectionCard title="Execution Resources">
+                <div className="grid gap-4 md:grid-cols-2">
+                  {resources.executionResources?.map((item) => (
+                    <article key={item.title} className="rounded-[18px] border border-white/10 bg-white/5 p-5">
+                      <h4 className="text-lg font-semibold text-white">{item.title}</h4>
+                      <p className="mt-2 text-sm text-muted">{item.description}</p>
+                      <a href={item.url} target="_blank" rel="noreferrer" className="button button-outline mt-4 inline-flex">
+                        Open
+                      </a>
+                    </article>
+                  ))}
+                </div>
+              </SectionCard>
             </div>
+
+            <div className="stage-actions">
+              <button type="button" className="button button-primary" onClick={continueToPrediction} disabled={loading}>
+                Predict Project Success
+              </button>
+            </div>
+          </section>
+        );
+        break;
+      case 9:
+        stageContent = (
+          <section className="space-y-8">
+            <div className="page-heading space-y-3">
+              <span className="section-label">Success Predictor</span>
+              <h2>Score the project for hackathon and startup potential</h2>
+              <p className="max-w-3xl text-muted">
+                Explore the model's prediction across innovation, feasibility, and market readiness.
+              </p>
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-4">
+              <MetricCard label="Innovation" value={prediction?.innovationScore ?? "—"} variant="high" />
+              <MetricCard label="Feasibility" value={prediction?.feasibilityScore ?? "—"} variant="medium" />
+              <MetricCard label="Market Relevance" value={prediction?.marketRelevanceScore ?? "—"} variant="high" />
+              <MetricCard label="Startup Potential" value={prediction?.startupPotential?.level || "—"} variant="medium" />
+            </div>
+
+            <div className="grid gap-4 lg:grid-cols-2">
+              <ScoreGauge
+                score={Number(prediction?.successProbability) || 0}
+                label="Success Probability"
+                details="Probability based on innovation, feasibility, and market alignment."
+              />
+              <SectionCard title="Probability Summary">
+                <p className="text-sm text-muted"><strong className="text-white">Hackathon success:</strong> {prediction?.hackathonSuccess?.level || "Unknown"}</p>
+                <p className="mt-3 text-sm text-muted"><strong className="text-white">Startup potential:</strong> {prediction?.startupPotential?.level || "Unknown"}</p>
+              </SectionCard>
+            </div>
+
+            <div className="grid gap-4 lg:grid-cols-3">
+              <SectionCard title="Technical Risks">
+                <ul className="space-y-3 text-sm text-muted">
+                  {prediction?.riskAnalysis?.technicalRisks?.map((risk, index) => (
+                    <li key={`tech-${index}`}>{risk}</li>
+                  ))}
+                </ul>
+              </SectionCard>
+              <SectionCard title="Market Risks">
+                <ul className="space-y-3 text-sm text-muted">
+                  {prediction?.riskAnalysis?.marketRisks?.map((risk, index) => (
+                    <li key={`market-${index}`}>{risk}</li>
+                  ))}
+                </ul>
+              </SectionCard>
+              <SectionCard title="Team Risks">
+                <ul className="space-y-3 text-sm text-muted">
+                  {prediction?.riskAnalysis?.teamRisks?.map((risk, index) => (
+                    <li key={`team-${index}`}>{risk}</li>
+                  ))}
+                </ul>
+              </SectionCard>
+            </div>
+
+            <SectionCard title="Recommendations">
+              <ul className="list-disc space-y-2 pl-5 text-sm text-muted">
+                {prediction?.recommendations?.map((item, index) => (
+                  <li key={`rec-${index}`}>{item}</li>
+                ))}
+              </ul>
+            </SectionCard>
+
             <div className="stage-actions">
               <button type="button" className="button button-primary" onClick={continueToPitch} disabled={loading}>
                 Generate Pitch Deck
@@ -1528,84 +2806,174 @@ export default function InnovatorOS() {
             </div>
           </section>
         );
-      case 9:
-        return (
-          <section className="stage-card">
-            <div className="page-heading">
-              <span className="section-label">Pitch Deck</span>
-              <h2>Build your presentation-ready story</h2>
-              <p>Use the generated pitch content to share your idea clearly and confidently.</p>
-            </div>
-            <div className="stage-grid">
-              <article className="stage-card">
-                <h3>Problem</h3>
-                <p>{pitchDeck?.problemStatement}</p>
-              </article>
-              <article className="stage-card">
-                <h3>Solution</h3>
-                <p>{pitchDeck?.solutionOverview}</p>
-              </article>
-              <article className="stage-card">
-                <h3>Impact</h3>
-                <p>{pitchDeck?.impact}</p>
-              </article>
-            </div>
-            <div className="stage-actions">
-              <button type="button" className="button button-primary" onClick={continueToPrediction} disabled={loading}>
-                Predict Success
-              </button>
-            </div>
-          </section>
-        );
+        break;
       case 10:
-        return (
-          <section className="stage-card">
-            <div className="page-heading">
-              <span className="section-label">Success Prediction</span>
-              <h2>Project Success Potential</h2>
-              <p>Review your final scores and recommended next steps.</p>
+        stageContent = (
+          <section className="space-y-8">
+            <div className="page-heading space-y-3">
+              <span className="section-label">Pitch Deck</span>
+              <h2>Review your generated presentation</h2>
+              <p className="max-w-3xl text-muted">
+                Navigate slides, review export-ready content, and prepare to share the deck.
+              </p>
             </div>
-            <div className="stage-grid">
-              <article className="stage-card">
-                <h3>Innovation Score</h3>
-                <p>{prediction?.innovationScore}%</p>
-              </article>
-              <article className="stage-card">
-                <h3>Feasibility Score</h3>
-                <p>{prediction?.feasibilityScore}%</p>
-              </article>
-              <article className="stage-card">
-                <h3>Market Relevance</h3>
-                <p>{prediction?.marketRelevanceScore}%</p>
-              </article>
+
+            <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
+              <SectionCard title="Slide Navigator">
+                <div className="space-y-3">
+                  {pitchDeck?.slides?.map((slide, index) => (
+                    <button
+                      key={slide.title}
+                      type="button"
+                      className={`button button-outline w-full justify-start ${selectedSlideIndex === index ? "border-accent/50 bg-white/10" : ""}`}
+                      onClick={() => setSelectedSlideIndex(index)}
+                    >
+                      <span className="mr-3 rounded-full bg-white/10 px-3 py-1 text-sm text-muted">{index + 1}</span>
+                      <span>{slide.title}</span>
+                    </button>
+                  ))}
+                </div>
+              </SectionCard>
+
+              <div className="space-y-6">
+                <SectionCard title={pitchDeck?.slides?.[selectedSlideIndex]?.title || "Slide Preview"}>
+                  <ul className="list-disc space-y-2 pl-5 text-sm text-muted">
+                    {pitchDeck?.slides?.[selectedSlideIndex]?.content?.map((line, index) => (
+                      <li key={index}>{line}</li>
+                    ))}
+                  </ul>
+                </SectionCard>
+
+                <div className="grid gap-4 md:grid-cols-3">
+                  <SectionCard title="Elevator Pitch">
+                    <p>{pitchDeck?.elevatorPitch || "Elevator pitch will appear here."}</p>
+                  </SectionCard>
+                  <SectionCard title="One-Line Description">
+                    <p>{pitchDeck?.oneLineDescription || "One-line description will appear here."}</p>
+                  </SectionCard>
+                  <SectionCard title="Executive Summary">
+                    <p>{pitchDeck?.executiveSummary || "Executive summary will appear here."}</p>
+                  </SectionCard>
+                </div>
+
+                <div className="flex flex-wrap gap-3">
+                  <button type="button" className="button button-primary" onClick={downloadPitchDeck}>
+                    Export JSON
+                  </button>
+                  <button type="button" className="button button-outline" onClick={downloadPitchDeckPDF} disabled={!pitchDeck || loading}>
+                    Export PDF
+                  </button>
+                  <button type="button" className="button button-outline" disabled>
+                    Export PPT
+                  </button>
+                </div>
+                {pdfExportError && (
+                  <p className="mt-3 text-sm text-red-300">{pdfExportError}</p>
+                )}
+              </div>
             </div>
-            <article className="stage-card">
-              <h3>Overall Recommendation</h3>
-              <p>{prediction?.recommendation}</p>
-            </article>
           </section>
         );
+        break;
       default:
         return null;
     }
+
+    return (
+      <>
+        {currentStageIndex > 0 && (
+          <div className="mb-6 flex justify-start">
+            <button type="button" className="button button-secondary" onClick={handleGoBack}>
+              Back to previous stage
+            </button>
+          </div>
+        )}
+        {stageContent}
+      </>
+    );
   }
 
   return (
-    <div className="page page-flow">
-      <div className="stage-header">
-        <span className="section-label">Current Stage</span>
-        <h2>Now: {currentStep.title}</h2>
-        <p>{currentStageText}</p>
-      </div>
-      {currentStageIndex === 0 && renderSearchBar()}
-      <main className="stage-content">
-        {renderStageContent()}
+    <div className="space-y-10 px-4 py-8 sm:px-6 lg:px-8">
+      <section className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="space-y-6 rounded-[28px] border border-white/10 bg-[#0d0d0d]/95 p-8 shadow-glow">
+          <div className="space-y-3">
+            <span className="text-sm uppercase tracking-[0.3em] text-accent">InnovatorOS</span>
+            <h1 className="text-4xl font-semibold text-white sm:text-5xl">AI-powered innovation operations for student founders.</h1>
+            <p className="max-w-2xl text-lg leading-8 text-muted">
+              Discover, validate, architect, and present breakthrough ideas through a unified workflow designed for premium execution.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div className="rounded-[20px] border border-white/10 bg-white/5 p-5 text-sm text-muted">
+              <p className="font-semibold text-white">Instant discovery</p>
+              Surface opportunity signals with one query.
+            </div>
+            <div className="rounded-[20px] border border-white/10 bg-white/5 p-5 text-sm text-muted">
+              <p className="font-semibold text-white">Validated roadmap</p>
+              Move from insight to execution with confidence.
+            </div>
+            <div className="rounded-[20px] border border-white/10 bg-white/5 p-5 text-sm text-muted">
+              <p className="font-semibold text-white">Pitch-ready output</p>
+              Generate story-driven pitch content in minutes.
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-[28px] border border-white/10 bg-[#0d0d0d]/95 p-8 shadow-glow">
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <p className="text-sm uppercase tracking-[0.3em] text-accent">Workflow</p>
+              <h2 className="mt-3 text-3xl font-semibold text-white">Current stage tracker</h2>
+            </div>
+            <div className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-white">
+              {currentStep.subtitle}
+            </div>
+          </div>
+          <div className="mt-8 space-y-4">
+            {FLOW_STEPS.map((step, index) => (
+              <button
+                key={step.key}
+                type="button"
+                disabled={index > currentStageIndex}
+                onClick={() => index <= currentStageIndex && openCompletedStage(step.key)}
+                className={`w-full text-left transition ${
+                  index === currentStageIndex
+                    ? "border-accent bg-[#152a10]"
+                    : index < currentStageIndex
+                    ? "border-white/10 bg-white/5 hover:border-accent"
+                    : "border-white/5 bg-[#090909] cursor-not-allowed"
+                } rounded-[20px] border px-5 py-4 ${index > currentStageIndex ? "opacity-70" : ""}`}
+              >
+                <div className="flex items-center gap-4">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/5 text-base font-semibold text-white">
+                    {index + 1}
+                  </div>
+                  <div>
+                    <p className="text-base font-semibold text-white">{step.title}</p>
+                    <p className="text-sm text-muted">{step.subtitle}</p>
+                  </div>
+                </div>
+                <span className="text-sm text-muted">{index === currentStageIndex ? "Active" : index < currentStageIndex ? "Completed" : "Upcoming"}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <main className="space-y-6">
+        <DashboardHeader
+          title={`Now: ${currentStep.title}`}
+          subtitle={currentStageText}
+          meta="Current Stage"
+        />
+        <div>{renderStageContent()}</div>
+        <div className="flex justify-end">
+          <Link to="/" className="button button-outline">
+            Back to Home
+          </Link>
+        </div>
       </main>
-      <div className="stage-footer section centered">
-        <Link to="/" className="button button-outline">
-          Back to Home
-        </Link>
-      </div>
     </div>
   );
 }

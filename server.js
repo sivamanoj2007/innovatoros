@@ -170,7 +170,7 @@ const AGENT_SYSTEM_PROMPTS = {
   plan: "You are the Roadmap Agent. Return structured roadmap information in JSON only.",
   build: "You are the Team Formation Agent. Return structured team roles and tasks in JSON only.",
   resources: "You are the Resource Recommendation Agent. Return structured resources in JSON only.",
-  present: "You are the Pitch Deck Agent. Return structured pitch deck fields in JSON only.",
+  present: "You are the Pitch Deck Agent. Generate a complete hackathon-ready and investor-ready deck. Return valid JSON only.",
   predict: "You are the Project Success Predictor. Return structured success prediction metrics in JSON only.",
 };
 
@@ -553,170 +553,338 @@ function generateRoadmap(problem, validation, landscape, innovation, architectur
 function generateTeamPlan(problem, innovation, architecture, roadmap, teamSize = "N/A", teamMembers = [], existingSkills = []) {
   const projectName = problem?.title || "Selected project";
   const innovationFocus = innovation?.recommendedInnovationPath || innovation?.innovationOpportunities?.[0]?.title || "selected innovation path";
+  const currentSkills = existingSkills.length ? existingSkills : ["React", "Node.js", "Express"];
+  const requiredSkills = ["RAG development", "Prompt engineering", "AI orchestration", "Vector databases", "LLM evaluation"];
+  const missingSkills = requiredSkills.filter((skill) => !currentSkills.includes(skill));
+
+  const weeklyAssignments = roadmap.weeklyRoadmap?.map((week) => ({
+    week: week.week,
+    focus: week.objectives?.join(" • ") || "Execution focus",
+    assignments: [
+      {
+        role: "Project Lead",
+        tasks: [
+          `Align the team around ${innovationFocus} and confirm priorities for ${week.week}.`,
+          "Run sprint planning, standups, and milestone reviews.",
+        ],
+      },
+      {
+        role: "Frontend Developer",
+        tasks: [
+          `Build and polish UI components that support the roadmap goals for ${week.week}.`,
+          "Implement key screens, user flows, and responsive states.",
+        ],
+      },
+      {
+        role: "Backend Developer",
+        tasks: [
+          `Deliver APIs and service integration required by the roadmap for ${week.week}.`,
+          "Complete backend workflows, database support, and deployment readiness.",
+        ],
+      },
+      {
+        role: "AI Engineer",
+        tasks: [
+          `Execute the AI features required by the architecture and innovation plan for ${week.week}.`,
+          "Validate model prompts, embeddings, and retrieval accuracy.",
+        ],
+      },
+      {
+        role: "UI/UX Designer",
+        tasks: [
+          `Design screens, interactions, and user validation deliverables for ${week.week}.`,
+          "Review usability and hand off specs to engineering.",
+        ],
+      },
+      {
+        role: "QA Engineer",
+        tasks: [
+          "Create test cases for the deliverables produced during this week.",
+          "Run integration checks on the latest workflow and AI outputs.",
+        ],
+      },
+    ],
+  })) || [];
 
   return {
     teamStructure: [
-      { role: "Project Lead", count: 1 },
-      { role: "Frontend Developer", count: 1 },
-      { role: "Backend Developer", count: 1 },
-      { role: "AI Engineer", count: 1 },
-      { role: "UI/UX Designer", count: 1 },
-      { role: "QA Engineer", count: 1 },
+      { role: "Project Lead", count: 1, purpose: "Owns the roadmap, priorities and team delivery." },
+      { role: "Frontend Developer", count: 1, purpose: "Builds the user experience and interface layers." },
+      { role: "Backend Developer", count: 1, purpose: "Implements APIs, data flows, and service orchestration." },
+      { role: "AI Engineer", count: 1, purpose: "Delivers the Gemini/RAG intelligence and model integration." },
+      { role: "UI/UX Designer", count: 1, purpose: "Shapes interactions, wireframes, and usability." },
+      { role: "QA Engineer", count: 1, purpose: "Ensures quality, reliability, and launch readiness." },
     ],
     roleResponsibilities: [
       {
         role: "Project Lead",
         responsibilities: [
-          "Coordinate the team and ensure the roadmap stays aligned with the innovation path.",
-          "Clarify requirements and manage stakeholder feedback.",
-          "Track delivery against milestones and risks.",
+          "Coordinate the team around architecture and roadmap priorities.",
+          "Ensure milestones and deliverables are clearly assigned.",
+          "Track risks and maintain execution readiness.",
         ],
-        ownership: ["Project vision", "Timeline management", "Stakeholder communication"],
-        deliverables: ["Project plan", "Team sync reports", "Milestone status updates"],
+        ownershipAreas: ["Project vision", "Cross-team alignment", "Milestone tracking"],
+        deliverables: ["Execution plan", "Sprint reviews", "Stakeholder updates"],
       },
       {
         role: "Frontend Developer",
         responsibilities: [
-          "Build the user workflow UI and stage selection pages.",
-          "Integrate backend APIs and architecture-driven components.",
-          "Ensure responsive design and accessible interfaces.",
+          "Build the InnovatorOS UI and team planning experience.",
+          "Implement responsive, accessible interfaces for each workflow stage.",
+          "Integrate frontend components with backend stage APIs.",
         ],
-        ownership: ["User interface", "State management", "Client-side routing"],
-        deliverables: ["Dashboard screens", "Workflow cards", "Architecture review pages"],
+        ownershipAreas: ["User-facing workflows", "Dashboard pages", "UI interactions"],
+        deliverables: ["Team planning board", "Role dashboards", "Kanban task boards"],
       },
       {
         role: "Backend Developer",
         responsibilities: [
-          "Implement the Express API and stage orchestration services.",
-          "Persist problem, innovation, architecture, and roadmap reports.",
-          "Build secure authentication and integration middleware.",
+          "Implement the /api/flow orchestration and data persistence.",
+          "Build endpoints for architecture, roadmap, and team planning reports.",
+          "Manage integration with authentication and deployment tooling.",
         ],
-        ownership: ["API endpoints", "Service layer", "Data persistence"],
-        deliverables: ["Stage orchestration API", "Database schema", "Report storage logic"],
+        ownershipAreas: ["API layer", "Data services", "Security and deployment"],
+        deliverables: ["Flow service APIs", "Database models", "Report persistence"],
       },
       {
         role: "AI Engineer",
         responsibilities: [
-          "Implement Gemini prompt orchestration and RAG retrieval.",
-          "Tune embeddings and ChromaDB search quality.",
-          "Validate AI outputs against the innovation and architecture reports.",
+          "Translate architecture and roadmap context into team-ready tasks.",
+          "Tune prompt and retrieval quality for reliable plan outputs.",
+          "Validate that AI recommendations align with the roadmap deliverables.",
         ],
-        ownership: ["AI workflows", "RAG pipeline", "Prompt engineering"],
-        deliverables: ["AI orchestration layer", "Semantic search integration", "Model evaluation reports"],
+        ownershipAreas: ["AI workflows", "Gemini/RAG integration", "Data grounding"],
+        deliverables: ["Team plan logic", "Resource mapping", "AI validation metrics"],
       },
       {
         role: "UI/UX Designer",
         responsibilities: [
-          "Design the roadmap, team, and architecture dashboards.",
-          "Create intuitive role assignment and task boards.",
-          "Ensure a clear, engaging user experience for the workflow." ,
+          "Design a clear team hierarchy and responsibility matrix.",
+          "Shape the deliverables timeline and weekly task board.",
+          "Ensure the plan is usable by hackathon and student teams.",
         ],
-        ownership: ["Visual design", "Interaction patterns", "Usability testing"],
-        deliverables: ["Roadmap UI", "Team planning dashboard", "Responsibility matrix"],
+        ownershipAreas: ["Dashboard UX", "Team collaboration flow", "Visual clarity"],
+        deliverables: ["Team hierarchy view", "Weekly kanban board", "Responsibility matrix"],
       },
       {
         role: "QA Engineer",
         responsibilities: [
-          "Define acceptance criteria and test cases.",
-          "Validate roadmap tasks, architecture outputs, and AI behavior.",
-          "Execute regression and integration testing.",
+          "Define acceptance criteria for team deliverables.",
+          "Test readiness across technical, AI, and execution dimensions.",
+          "Verify that risks are tracked and mitigated.",
         ],
-        ownership: ["Quality assurance", "Test automation", "Release readiness"],
-        deliverables: ["Test plans", "Issue reports", "Deployment verification"],
+        ownershipAreas: ["Quality assurance", "Release readiness", "Risk validation"],
+        deliverables: ["Test plans", "Readiness reports", "Risk assessments"],
       },
     ],
-    weeklyAssignments: roadmap.weeklyRoadmap?.map((week) => ({
-      week: week.week,
-      assignments: [
-        {
-          role: "Project Lead",
-          tasks: [
-            `Confirm project goals for ${projectName} and align the team with the innovation focus.`,
-            "Manage sprint planning and milestone reviews.",
-          ],
-        },
-        {
-          role: "Frontend Developer",
-          tasks: [
-            "Build workflow screens and wire up stage navigation.",
-            "Implement responsive dashboard components.",
-          ],
-        },
-        {
-          role: "Backend Developer",
-          tasks: [
-            "Create API endpoints for stage orchestration and report persistence.",
-            "Implement database models and schema migrations.",
-          ],
-        },
-        {
-          role: "AI Engineer",
-          tasks: [
-            "Integrate Gemini and ChromaDB for innovation and architecture reports.",
-            "Tune retrieval and prompt workflows.",
-          ],
-        },
-        {
-          role: "UI/UX Designer",
-          tasks: [
-            "Design task boards and responsibility matrices.",
-            "Refine the roadmap and team planning UI.",
-          ],
-        },
-        {
-          role: "QA Engineer",
-          tasks: [
-            "Write test cases for workflows and AI outputs.",
-            "Validate deliverables against acceptance criteria.",
-          ],
-        },
-      ],
-    })) || [],
-    deliverables: [
-      { milestone: "Milestone 1", name: "Problem Validation Complete", role: "Project Lead", description: "Validation report and problem alignment are confirmed." },
-      { milestone: "Milestone 2", name: "MVP Complete", role: "Frontend Developer", description: "Core workflow screens and backend APIs are functional." },
-      { milestone: "Milestone 3", name: "AI Integration Complete", role: "AI Engineer", description: "AI-driven innovation and architecture generation work reliably." },
-      { milestone: "Milestone 4", name: "Deployment Ready", role: "QA Engineer", description: "The product is tested and ready for production release." },
+    weeklyAssignments,
+    deliverables: roadmap.milestones?.map((milestone) => ({
+      milestone: milestone.id,
+      name: milestone.name,
+      responsible: milestone.role || "Project Lead",
+      description: milestone.description,
+    })) || [
+      { milestone: "Milestone 1", name: "Problem Validation Complete", responsible: "Project Lead", description: "Validation and problem alignment confirmed." },
+      { milestone: "Milestone 2", name: "MVP Complete", responsible: "Frontend Developer", description: "Core workflow and backend functionality delivered." },
+      { milestone: "Milestone 3", name: "AI Integration Complete", responsible: "AI Engineer", description: "AI-driven innovation and architecture outputs are operational." },
     ],
     skillGapAnalysis: {
-      required: ["RAG development", "Prompt engineering", "AI orchestration", "PostgreSQL schema design"],
-      currentTeam: existingSkills.length ? existingSkills : ["React", "Node.js", "Express"],
-      missing: existingSkills.length ? ["RAG development", "Prompt engineering", "AI evaluation"] : ["RAG development", "Prompt engineering", "AI evaluation"],
+      required: requiredSkills,
+      current: currentSkills,
+      missing: missingSkills,
     },
-    recommendations: [
-      { role: "AI Mentor", recommendation: "Engage a prompt engineering expert to ensure Gemini and RAG workflows deliver reliable outputs." },
-      { role: "Domain Expert", recommendation: "Include a domain specialist to validate the innovation path and product fit." },
-      { role: "DevOps Support", recommendation: "Add deployment support to streamline CI/CD and production readiness." },
+    mentorRecommendations: [
+      { role: "Prompt Engineering Mentor", recommendation: "Help the team craft effective Gemini prompts and improve RAG signal quality." },
+      { role: "Domain Expert", recommendation: "Validate problem fit, business assumptions, and user needs for the selected domain." },
+      { role: "Deployment Advisor", recommendation: "Recommend CI/CD, hosting, and production readiness practices for the final MVP." },
     ],
     teamReadiness: {
       technicalReadiness: 7,
       aiReadiness: 6,
-      executionReadiness: 7,
+      executionReadiness: 8,
     },
+    riskAssessment: {
+      teamRisks: [
+        "Small team size increases workload per role.",
+        "Dependency on a single AI engineer for the Gemini/RAG pipeline.",
+      ],
+      skillRisks: [
+        "Limited experience with ChromaDB and LLM evaluation.",
+        "Prompt engineering expertise is not fully available in the current team.",
+      ],
+      executionRisks: [
+        "Roadmap milestones may slip if architecture assumptions change.",
+        "Integration risk between frontend, backend, and AI layers.",
+      ],
+    },
+    teamSummary: `A ${teamSize || "small"} execution team with strong coverage in frontend, backend, AI, design, and QA. Focus on aligning roadmap milestones with AI-driven deliverables and risk mitigation.`,
   };
 }
 
-function generateResources() {
-  return [
+function generateResources(payload) {
+  const problem = payload?.selectedProblem || payload?.problem || {};
+  const architecture = payload?.architectureReport || payload?.architecture || {};
+  const roadmap = payload?.roadmapReport || payload?.roadmap || {};
+  const teamPlan = payload?.teamPlan || {};
+  const skillGap = payload?.skillGapAnalysis || teamPlan?.skillGapAnalysis || { required: [], current: [], missing: [] };
+  const projectName = problem.title || "this project";
+  const domain = problem.domain || "the selected domain";
+  const missingSkills = Array.isArray(skillGap.missing) && skillGap.missing.length ? skillGap.missing : skillGap.required || [];
+
+  const roleList = teamPlan.teamStructure?.map((item) => item.role) || ["Frontend Developer", "Backend Developer", "AI Engineer", "Project Lead"];
+  const provider = architecture.aiLayer?.llmProvider || "Gemini";
+  const vectorDb = architecture.aiLayer?.vectorDatabase || "ChromaDB";
+  const frontendTech = architecture.techStack?.frontend || "React";
+  const backendTech = architecture.techStack?.backend || "Node.js";
+
+  const technologyResources = [
     {
-      title: "Gemini Prompt Engineering Guide",
-      type: "Article",
-      source: "Google",
+      title: "React Official Documentation",
+      type: "Documentation",
+      source: "React",
+      url: "https://react.dev/",
+    },
+    {
+      title: "Node.js Runtime Guide",
+      type: "Documentation",
+      source: "Node.js",
+      url: "https://nodejs.org/en/docs/",
+    },
+    {
+      title: "Express.js API Reference",
+      type: "Documentation",
+      source: "Express",
+      url: "https://expressjs.com/",
+    },
+    {
+      title: `${vectorDb} Integration Guide`,
+      type: "Guide",
+      source: vectorDb,
+      url: "https://www.trychroma.com/docs/",
+    },
+    {
+      title: `${provider} API Developer Guide`,
+      type: "Official Guide",
+      source: provider,
       url: "https://developers.generativeai.google/",
     },
     {
-      title: "Modern React Patterns",
-      type: "Video",
-      source: "YouTube",
-      url: "https://www.youtube.com/watch?v=Ke90Tje7VS0",
-    },
-    {
-      title: "System Architecture Best Practices",
-      type: "Blog",
-      source: "Medium",
-      url: "https://medium.com/system-design",
+      title: "RAG Development Best Practices",
+      type: "Article",
+      source: "AI Engineering",
+      url: "https://www.assemblyai.com/blog/rag-retrieval-augmented-generation-guide/",
     },
   ];
+
+  return {
+    learningResources: missingSkills.map((skill) => ({
+      skill,
+      resources: [
+        {
+          title: `${skill} Official Documentation`,
+          type: "Documentation",
+          source: "Official",
+          url: `https://www.google.com/search?q=${encodeURIComponent(skill + " documentation")}`,
+        },
+        {
+          title: `${skill} Beginner Tutorial`,
+          type: "Tutorial",
+          source: "Video",
+          url: `https://www.youtube.com/results?search_query=${encodeURIComponent(skill + " tutorial")}`,
+        },
+        {
+          title: `${skill} Project Implementation Guide`,
+          type: "Guide",
+          source: "Search",
+          url: `https://www.google.com/search?q=${encodeURIComponent(skill + " integration guide")}`,
+        },
+      ],
+    })),
+    technologyResources,
+    roleBasedResources: roleList.map((role) => ({
+      role,
+      learningMaterials: [
+        {
+          title: `${role} Foundations for ${projectName}`,
+          type: "Learning Material",
+          source: "Project Playbook",
+          url: `https://www.google.com/search?q=${encodeURIComponent(role + " learning materials")}`,
+        },
+      ],
+      referenceDocumentation: [
+        {
+          title: `${role} Reference Best Practices`,
+          type: "Reference",
+          source: "Docs",
+          url: `https://www.google.com/search?q=${encodeURIComponent(role + " best practices")}`,
+        },
+      ],
+      bestPractices: [
+        `Focus on ${role === "AI Engineer" ? provider : role === "Frontend Developer" ? frontendTech : role === "Backend Developer" ? backendTech : "project delivery"} integration and iterative validation.`,
+      ],
+    })),
+    githubRecommendations: [
+      {
+        name: "React",
+        description: "Official React repository and examples for modern frontend architecture.",
+        url: "https://github.com/facebook/react",
+      },
+      {
+        name: "Express",
+        description: "Express.js repository with middleware patterns and API examples.",
+        url: "https://github.com/expressjs/express",
+      },
+      {
+        name: vectorDb,
+        description: `${vectorDb} open source examples for vector search and retrieval pipelines.`,
+        url: "https://github.com/chroma-core/chroma",
+      },
+      {
+        name: "LangGraph",
+        description: "Graph orchestration and pipeline templates for AI workflows.",
+        url: "https://github.com/langgraph/langgraph",
+      },
+      {
+        name: "RAG Starter",
+        description: "Starter template for retrieval-augmented generation architecture.",
+        url: "https://github.com/microsoft/bobai",
+      },
+    ],
+    implementationResources: [
+      {
+        title: "Architecture Reference Patterns",
+        description: `Architecture references tailored to the ${domain} problem and the selected AI workflow.`,
+        url: "https://www.cleveroad.com/blog/software-architecture-patterns",
+      },
+      {
+        title: "API Design and Documentation Guide",
+        description: "Best practices for designing the /api/flow endpoints and backend services.",
+        url: "https://swagger.io/resources/articles/adopting-openapi/",
+      },
+      {
+        title: "Deployment Guide for Node.js and React",
+        description: "Deployment resources for hosting the InnovatorOS stack in production.",
+        url: "https://vercel.com/docs",
+      },
+    ],
+    executionResources: [
+      {
+        title: "Sprint Planning Templates",
+        description: "Templates to accelerate sprint planning and team coordination.",
+        url: "https://www.atlassian.com/agile/scrum/sprint-planning",
+      },
+      {
+        title: "Team Collaboration Tools",
+        description: "Recommended tools for task management, communication, and collaboration.",
+        url: "https://www.atlassian.com/software/jira",
+      },
+      {
+        title: "Hackathon Execution Checklist",
+        description: "A practical checklist to keep the team aligned through the project timeline.",
+        url: "https://blog.hackathon.com/hackathon-checklist/",
+      },
+    ],
+  };
 }
 
 function buildAgentPrompt(stage, payload) {
@@ -735,14 +903,15 @@ function buildAgentPrompt(stage, payload) {
       return `Input:\n- selectedProblem: ${payload.problem?.title}\n- intelligenceReport: ${JSON.stringify(payload.intelligenceReport || payload.intelligence || {}, null, 2)}\n- validationReport: ${JSON.stringify(payload.validationReport || payload.validation || {}, null, 2)}\n- solutionLandscapeReport: ${JSON.stringify(payload.solutionLandscapeReport || payload.landscape || payload.solutionLandscape || {}, null, 2)}\n- innovationReport: ${JSON.stringify(payload.innovationReport || {}, null, 2)}\n- recommendedInnovationPath: ${payload.recommendedInnovationPath || payload.innovationReport?.recommendedInnovationPath || "N/A"}\n- selectedInnovation: ${payload.innovation?.title || payload.innovation?.name || payload.innovation}\n\nGenerate a senior architect-level technical blueprint tailored to the selected innovation path. Return valid JSON only with keys: systemOverview, architectureDiagram, frontendArchitecture, backendArchitecture, databaseDesign, aiLayer, integrations, techStack, complexityAssessment, timeline, implementationStrategy.`;
     case "plan":
       return `Input:\n- selectedProblem: ${payload.problem?.title}\n- validationReport: ${JSON.stringify(payload.validationReport || payload.validation || {}, null, 2)}\n- solutionLandscapeReport: ${JSON.stringify(payload.solutionLandscapeReport || payload.landscape || payload.solutionLandscape || {}, null, 2)}\n- innovationReport: ${JSON.stringify(payload.innovationReport || {}, null, 2)}\n- architectureReport: ${JSON.stringify(payload.architecture || {}, null, 2)}\n\nGenerate a detailed execution roadmap tailored to the selected innovation path and architecture blueprint. Return valid JSON only with keys: projectPhases, weeklyRoadmap, milestones, riskAreas, successMetrics, executionStrategy.`;
+    case "team":
     case "build":
-      return `Input:\n- selectedProblem: ${payload.problem?.title}\n- innovationReport: ${JSON.stringify(payload.innovationReport || {}, null, 2)}\n- architectureReport: ${JSON.stringify(payload.architecture || {}, null, 2)}\n- roadmapReport: ${JSON.stringify(payload.roadmapReport || payload.roadmap || {}, null, 2)}\n- teamSize: ${payload.teamSize || "unspecified"}\n- teamMembers: ${JSON.stringify(payload.teamMembers || [], null, 2)}\n- existingSkills: ${JSON.stringify(payload.existingSkills || [], null, 2)}\n\nGenerate a detailed team formation plan based on the selected innovation path, architecture, and roadmap. Return valid JSON only with keys: teamStructure, roleResponsibilities, weeklyAssignments, deliverables, skillGapAnalysis, recommendations, teamReadiness.`;
+      return `Input:\n- selectedProblem: ${payload.selectedProblem?.title || payload.problem?.title}\n- innovationReport: ${JSON.stringify(payload.innovationReport || payload.innovation || {}, null, 2)}\n- architectureReport: ${JSON.stringify(payload.architectureReport || payload.architecture || {}, null, 2)}\n- roadmapReport: ${JSON.stringify(payload.roadmapReport || payload.roadmap || {}, null, 2)}\n- teamSize: ${payload.teamSize || "unspecified"}\n- teamMembers: ${JSON.stringify(payload.teamMembers || [], null, 2)}\n- existingSkills: ${JSON.stringify(payload.existingSkills || [], null, 2)}\n\nUse the architecture report and roadmap report to generate a practical, hackathon-ready team plan. Include the recommended team structure, role responsibilities, weekly assignments, milestone deliverables mapping, skill gap analysis, mentor recommendations, readiness scores, and risk assessment. Return valid JSON only with keys: teamStructure, roleResponsibilities, weeklyAssignments, deliverables, skillGapAnalysis, mentorRecommendations, teamReadiness, riskAssessment.`;
     case "resources":
-      return `Return valid JSON with key: resources.`;
+      return `Input:\n- selectedProblem: ${payload.selectedProblem?.title || payload.problem?.title}\n- architectureReport: ${JSON.stringify(payload.architectureReport || payload.architecture || {}, null, 2)}\n- roadmapReport: ${JSON.stringify(payload.roadmapReport || payload.roadmap || {}, null, 2)}\n- teamPlan: ${JSON.stringify(payload.teamPlan || payload.teamPlan || {}, null, 2)}\n- skillGapAnalysis: ${JSON.stringify(payload.skillGapAnalysis || payload.teamPlan?.skillGapAnalysis || {}, null, 2)}\n\nRecommend learning resources, technology guides, GitHub examples, implementation references, and execution toolkits tailored to the project, team plan, and skill gaps. Return valid JSON only with keys: learningResources, technologyResources, roleBasedResources, githubRecommendations, implementationResources, executionResources.`;
     case "present":
-      return `Input:\n- problem: ${payload.problem?.title}\n- architecture: ${payload.architecture?.frontend}\n\nReturn valid JSON with key: pitchDeck.`;
+      return `Input:\n- selectedProblem: ${payload.problem?.title}\n- intelligenceReport: ${JSON.stringify(payload.intelligenceReport || payload.intelligence || {}, null, 2)}\n- validationReport: ${JSON.stringify(payload.validation || payload.validationReport || {}, null, 2)}\n- solutionLandscapeReport: ${JSON.stringify(payload.solutionLandscapeReport || payload.solutionLandscape || payload.landscape || {}, null, 2)}\n- innovationReport: ${JSON.stringify(payload.innovation || payload.innovationReport || {}, null, 2)}\n- architectureReport: ${JSON.stringify(payload.architecture || payload.architectureReport || {}, null, 2)}\n- roadmapReport: ${JSON.stringify(payload.roadmap || payload.roadmapReport || {}, null, 2)}\n- teamPlan: ${JSON.stringify(payload.teamPlan || {}, null, 2)}\n- resources: ${JSON.stringify(payload.resources || {}, null, 2)}\n- successPrediction: ${JSON.stringify(payload.prediction || payload.successPrediction || {}, null, 2)}\n\nGenerate a complete 10-slide pitch deck that is personalized to the selected project, innovation path, architecture, roadmap, team plan, resource recommendations, and success prediction. Return valid JSON only with a top-level key: slides. Each slide should include title and content array. Also include elevatorPitch, oneLineDescription, and executiveSummary keys for export-ready delivery.\n\nSlides should cover: Problem Statement, Current Challenges, Solution Overview, Innovation & Differentiation, Architecture, Roadmap, Team Plan, Resources & Execution Support, Success Prediction, Impact & Future Scope.`;
     case "predict":
-      return `Input:\n- problem: ${payload.problem?.title}\n- validation: ${payload.validation?.recommendation}\n\nReturn valid JSON with key: prediction.`;
+      return `Input:\n- selectedProblem: ${payload.problem?.title}\n- validationReport: ${JSON.stringify(payload.validation || payload.validationReport || {}, null, 2)}\n- solutionLandscapeReport: ${JSON.stringify(payload.solutionLandscapeReport || payload.solutionLandscape || payload.landscape || {}, null, 2)}\n- innovationReport: ${JSON.stringify(payload.innovationReport || payload.innovation || {}, null, 2)}\n- architectureReport: ${JSON.stringify(payload.architectureReport || payload.architecture || {}, null, 2)}\n- roadmapReport: ${JSON.stringify(payload.roadmapReport || payload.roadmap || {}, null, 2)}\n- teamPlan: ${JSON.stringify(payload.teamPlan || {}, null, 2)}\n- resources: ${JSON.stringify(payload.resources || {}, null, 2)}\n\nEvaluate the full workflow context and derive a success prediction that is based on actual project data, not random values. Return valid JSON only with keys: innovationScore, feasibilityScore, marketRelevanceScore, executionReadinessScore, hackathonSuccess, startupPotential, riskAnalysis, successProbability, recommendations.\n\n- innovationScore: 0-10 based on uniqueness, differentiation, and novel features.\n- feasibilityScore: 0-10 based on technical complexity, team capability, and resource availability.\n- marketRelevanceScore: 0-10 based on demand, impact, and industry fit.\n- executionReadinessScore: 0-10 based on team readiness, architecture completeness, and roadmap quality.\n- hackathonSuccess.level and startupPotential.level must be one of Very High, High, Medium, Low.\n- riskAnalysis must include technicalRisks, marketRisks, teamRisks arrays.\n- recommendations must include concise, prioritized next steps.`;
     default:
       return `Return valid JSON object only.`;
   }
@@ -901,26 +1070,28 @@ function localStageData(stage, payload) {
           payload.architecture
         ),
       };
+    case "team":
     case "build":
-      return { teamPlan: generateTeamPlan() };
-    case "resources":
-      return { resources: generateResources() };
-    case "present":
       return {
-        pitchDeck: generatePitchDeck(
-          payload.problem,
-          payload.validation,
-          payload.innovation,
-          payload.architecture
+        ...generateTeamPlan(
+          payload.selectedProblem || payload.problem,
+          payload.innovationReport || payload.innovation,
+          payload.architectureReport || payload.architecture,
+          payload.roadmapReport || payload.roadmap,
+          payload.teamSize,
+          payload.teamMembers,
+          payload.existingSkills
         ),
       };
+    case "resources":
+      return { resources: generateResources(payload) };
     case "predict":
       return {
-        prediction: generatePrediction(
-          payload.problem,
-          payload.validation,
-          payload.architecture
-        ),
+        prediction: generatePrediction(payload),
+      };
+    case "present":
+      return {
+        pitchDeck: generatePitchDeck(payload),
       };
     default:
       return {};
@@ -956,27 +1127,247 @@ function generateSearchSources(query) {
   ];
 }
 
-function generatePitchDeck(problem, validation, innovation, architecture) {
+function generatePitchDeck(payload) {
+  const problem = payload.problem || payload.selectedProblem || {};
+  const intelligence = payload.intelligenceReport || payload.intelligence || {};
+  const validation = payload.validation || payload.validationReport || {};
+  const solutionLandscape = payload.solutionLandscapeReport || payload.solutionLandscape || payload.landscape || {};
+  const innovation = payload.innovation || payload.innovationReport || {};
+  const architecture = payload.architecture || payload.architectureReport || {};
+  const roadmap = payload.roadmap || payload.roadmapReport || {};
+  const teamPlan = payload.teamPlan || {};
+  const resources = payload.resources || {};
+  const prediction = payload.prediction || payload.successPrediction || {};
+
+  const slideContent = [
+    {
+      title: "Problem Statement",
+      content: [
+        problem.description || `A focused project targeting ${problem.domain || "a key domain"} challenges.`,
+        intelligence.impactAnalysis || `This problem matters because it affects users, operations, and growth in ${problem.domain || "the target domain"}.`,
+        `Why it matters: ${problem.title || "The selected challenge"} addresses a high-impact gap in current workflows and user experiences.`,
+      ].filter(Boolean),
+    },
+    {
+      title: "Current Challenges",
+      content: [
+        ...(Array.isArray(intelligence.currentChallenges) ? intelligence.currentChallenges : [intelligence.currentChallenges]).filter(Boolean),
+        ...(Array.isArray(intelligence.existingSolutionLimitations) ? intelligence.existingSolutionLimitations : [intelligence.existingSolutionLimitations]).filter(Boolean),
+        ...(Array.isArray(solutionLandscape.commonGaps) ? solutionLandscape.commonGaps : [solutionLandscape.commonGaps]).filter(Boolean),
+      ].slice(0, 6),
+    },
+    {
+      title: "Solution Overview",
+      content: [
+        innovation.recommendedInnovationPath || innovation.title || `A differentiated solution for ${problem.title || problem.domain || "the selected problem"}.`,
+        innovation.summary || `The generated solution uses AI-driven workflows to connect users with intelligent guidance and execution support.`,
+        `Key benefits include improved speed, clarity, and execution confidence for hackathon teams and early startups.`,
+      ].filter(Boolean),
+    },
+    {
+      title: "Innovation & Differentiation",
+      content: [
+        ...(Array.isArray(innovation.innovationOpportunities) ? innovation.innovationOpportunities : [innovation.innovationOpportunities]).filter(Boolean),
+        innovation.differentiationAnalysis || `The project stands out by combining personalized AI decision support with a clear execution path.`,
+        ...(Array.isArray(innovation.novelFeatures) ? innovation.novelFeatures : [innovation.novelFeatures]).filter(Boolean),
+      ].slice(0, 6),
+    },
+    {
+      title: "Architecture",
+      content: [
+        architecture.systemOverview || `A modular architecture designed to scale the core solution with frontend, backend, and AI layers.`,
+        architecture.aiLayer ? `AI components include ${JSON.stringify(architecture.aiLayer)}` : "AI components are integrated to support decision automation and content generation.",
+        architecture.techStack ? `Technology stack: ${JSON.stringify(architecture.techStack)}` : "Built on modern web and AI technologies for rapid delivery.",
+      ].filter(Boolean),
+    },
+    {
+      title: "Roadmap",
+      content: [
+        roadmap.projectPhases ? `Project phases: ${Array.isArray(roadmap.projectPhases) ? roadmap.projectPhases.join(" • ") : roadmap.projectPhases}` : "A phased roadmap structures the work into clear milestones.",
+        roadmap.milestones ? `Milestones: ${Array.isArray(roadmap.milestones) ? roadmap.milestones.join(" • ") : roadmap.milestones}` : "Milestones are aligned to sprint outcomes and demo readiness.",
+        roadmap.executionStrategy || "The execution strategy focuses on fast prototyping, frequent validation, and risk mitigation.",
+      ].filter(Boolean),
+    },
+    {
+      title: "Team Plan",
+      content: [
+        teamPlan.teamStructure ? `Team structure: ${teamPlan.teamStructure.map((role) => role.role || role).join(" • ")}` : "A balanced team structure covers frontend, backend, AI, and delivery roles.",
+        teamPlan.roleResponsibilities ? `Responsibilities: ${JSON.stringify(teamPlan.roleResponsibilities)}` : "Roles are defined around project milestones and delivery ownership.",
+        teamPlan.teamReadiness ? `Readiness: ${JSON.stringify(teamPlan.teamReadiness)}` : "The team plan includes readiness checks and support mechanisms.",
+      ].filter(Boolean),
+    },
+    {
+      title: "Resources & Execution Support",
+      content: [
+        resources.learningResources ? `Learning resources including ${resources.learningResources.length} skills targets.` : "Recommended learning and technology resources support team readiness.",
+        resources.technologyResources ? `Technology resources available: ${resources.technologyResources.length}.` : "Execution support includes architecture references and implementation guides.",
+        resources.implementationResources ? `Implementation resources: ${resources.implementationResources.length}.` : "Resource recommendations are tailored to the project and team needs.",
+      ].filter(Boolean),
+    },
+    {
+      title: "Success Prediction",
+      content: [
+        `Innovation Score: ${prediction.innovationScore ?? "N/A"}`,
+        `Feasibility Score: ${prediction.feasibilityScore ?? "N/A"}`,
+        `Market Relevance: ${prediction.marketRelevanceScore ?? "N/A"}`,
+        `Success Probability: ${prediction.successProbability ?? "N/A"}%`,
+      ],
+    },
+    {
+      title: "Impact & Future Scope",
+      content: [
+        intelligence.impactAnalysis || `Expected impact: improved outcomes, reduced friction, and better decision-making for users.`,
+        innovation.futureScope || `Future expansion includes broader domain coverage and deeper integration with workflows.`,
+        `Long-term vision: build a scalable platform that empowers teams to make data-informed decisions quickly.`,
+      ].filter(Boolean),
+    },
+  ];
+
   return {
-    title: `${problem.title} � InnovatorOS Pitch Deck`,
-    problemStatement: problem.description,
-    solutionOverview: `A guided AI workflow that solves ${problem.domain.toLowerCase()} challenges with data-driven recommendations and technical guidance.`,
-    validationHighlights: `Approved as ${validation.recommendation} with a demand score of ${validation.demandScore} and feasibility above 70%.`,
-    innovationHighlights: `${innovation.title} focuses on personalization, predictive guidance, and evaluation dashboards.`,
-    architectureSummary: `A React + Node.js architecture with PostgreSQL, AI orchestration, and scalable deployment.`,
-    impact: `Improves student outcomes while enabling faster product validation and execution.`,
-    futureScope: `Expand into adjacent domains, add more integrations, and automate outcome tracking.`,
+    title: `${problem.title || "Project"} — InnovatorOS Pitch Deck`,
+    elevatorPitch: `A polished pitch deck for ${problem.title || "the selected project"}, focusing on problem validation, innovation, execution, and success potential.`,
+    oneLineDescription: `${problem.title || "The project"} uses AI-driven workflows to solve a validated problem with rapid hackathon execution and strong startup potential.`,
+    executiveSummary: `This deck presents a validated problem, differentiated solution, scalable architecture, execution roadmap, team plan, resources, and success prediction for a strong hackathon and startup narrative.`,
+    exportHints: {
+      pdfReady: true,
+      pptReady: true,
+      slides: slideContent.length,
+    },
+    slides: slideContent,
   };
 }
 
-function generatePrediction(problem, validation, architecture) {
+function generatePrediction(payload) {
+  const problem = payload.problem || payload.selectedProblem || {};
+  const validation = payload.validation || payload.validationReport || {};
+  const solutionLandscape = payload.solutionLandscapeReport || payload.solutionLandscape || payload.landscape || {};
+  const innovation = payload.innovation || payload.innovationReport || {};
+  const architecture = payload.architecture || payload.architectureReport || {};
+  const roadmap = payload.roadmap || payload.roadmapReport || {};
+  const teamPlan = payload.teamPlan || {};
+  const resources = payload.resources || {};
+
+  const innovationDetail = [
+    innovation.differentiationAnalysis,
+    ...(Array.isArray(innovation.novelFeatures) ? innovation.novelFeatures : []),
+    innovation.innovationOpportunities,
+    innovation.summary,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const marketDetail = [
+    validation.marketRelevance,
+    validation.demandScore,
+    validation.impactAnalysis,
+    solutionLandscape.commonGaps,
+    solutionLandscape.improvementOpportunities,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const executionDetail = [
+    architecture.complexityAssessment,
+    architecture.timeline,
+    roadmap.projectPhases,
+    roadmap.milestones,
+    teamPlan.teamReadiness,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const hasCompetitiveRisk = hasKeywords(marketDetail, ["competitor", "competition", "crowded", "saturated"]);
+  const hasTechnicalRisk = hasKeywords(executionDetail, ["complex", "uncertain", "integration", "dependency", "scalability"]);
+  const hasTeamRisk = hasKeywords(teamPlan.teamSummary || teamPlan.riskAssessment?.teamRisks?.join(" ") || "", ["single", "limited", "missing", "overloaded", "skill gap", "experience"]);
+
+  const noveltyScore = normalizeScore(4 + Math.min(4, countItems(innovation.novelFeatures)) * 0.8 + hasKeywords(innovationDetail, ["unique", "novel", "differentiated", "distinct"]));
+  const differentiationScore = normalizeScore(4 + hasKeywords(innovationDetail, ["unique", "novel", "differentiated", "distinct"]) * 1.5 + Math.min(3, countItems(innovation.novelFeatures)) * 0.7);
+  const innovationScore = normalizeScore((noveltyScore + differentiationScore + (typeof innovation.innovationScore === "number" ? innovation.innovationScore : 6)) / 3);
+
+  const architectureScore = normalizeScore(
+    5 + (architecture.systemOverview ? 1.5 : 0) + (architecture.techStack ? 1.2 : 0) + (architecture.integrations ? 0.8 : 0)
+  );
+  const roadmapScore = normalizeScore(
+    4 + (Array.isArray(roadmap.projectPhases) ? Math.min(4, roadmap.projectPhases.length * 0.9) : 0) + (roadmap.milestones ? 1 : 0)
+  );
+  const teamReadiness = normalizeScore(
+    (typeof teamPlan.teamReadiness === "number" ? teamPlan.teamReadiness : teamPlan.teamReadinessScore || 6) + (teamPlan.teamStructure?.length ? 0.5 : 0)
+  );
+
+  const feasibilityScore = normalizeScore(
+    ((typeof validation.feasibilityScore === "number" ? validation.feasibilityScore : 5) * 0.65) + (teamReadiness * 0.2) + (architecture.integrations ? 0.6 : 0) + ((10 - Math.min(8, hasTechnicalRisk * 3)) * 0.15)
+  );
+  const marketRelevanceScore = normalizeScore(
+    ((typeof validation.marketRelevance === "number" ? validation.marketRelevance : 5) * 0.7) + (typeof validation.demandScore === "number" ? validation.demandScore * 0.2 : 1) + (hasCompetitiveRisk ? -0.4 : 0.6)
+  );
+  const executionReadinessScore = normalizeScore(
+    (teamReadiness * 0.35) + (architectureScore * 0.3) + (roadmapScore * 0.35)
+  );
+
+  const baseProbability = Math.round(
+    (innovationScore * 0.18 + feasibilityScore * 0.25 + marketRelevanceScore * 0.27 + executionReadinessScore * 0.3) * 10
+  );
+  const successProbability = Math.max(5, Math.min(98, baseProbability + (hasTechnicalRisk ? -6 : 4) + (hasTeamRisk ? -5 : 3)));
+
+  const hackathonLevel =
+    executionReadinessScore >= 8 && feasibilityScore >= 7 && innovationScore >= 7
+      ? "Very High"
+      : executionReadinessScore >= 7 && feasibilityScore >= 6
+      ? "High"
+      : executionReadinessScore >= 5
+      ? "Medium"
+      : "Low";
+
+  const startupLevel =
+    marketRelevanceScore >= 8 && innovationScore >= 7 && feasibilityScore >= 6
+      ? "Very High"
+      : marketRelevanceScore >= 7 && innovationScore >= 6
+      ? "High"
+      : marketRelevanceScore >= 5
+      ? "Medium"
+      : "Low";
+
+  const technicalRisks = [
+    hasTechnicalRisk ? "Complex architecture or integration risk identified from the current technical blueprint." : null,
+    architecture.techStack && !architecture.databaseDesign ? "Incomplete database design may slow delivery and introduce data risk." : null,
+  ].filter(Boolean);
+
+  const marketRisks = [
+    hasCompetitiveRisk ? "Competitive pressure from established solutions may require strong differentiation." : null,
+    (typeof validation.demandScore === "number" && validation.demandScore < 6) ? "Demand signals are moderate and may require deeper user validation." : null,
+  ].filter(Boolean);
+
+  const teamRisks = [
+    hasTeamRisk ? "Team readiness or role coverage is not fully proven for the planned scope." : null,
+    (!teamPlan.teamStructure?.length ? "Team structure is thin and may struggle to execute all roadmap milestones." : null),
+  ].filter(Boolean);
+
+  const recommendations = [
+    executionReadinessScore < 7 ? "Clarify the roadmap milestones, dependencies, and execution checkpoints to boost readiness." : "Continue refining the plan through early prototype validation cycles.",
+    feasibilityScore < 6 ? "Use the resource recommendations to close skill gaps on the team and validate critical technical components quickly." : "Keep the technical design aligned with your chosen architecture and confirm integrations early.",
+    marketRelevanceScore < 7 ? "Validate the idea with target users and sharpen the value proposition based on real demand signals." : "Capture early feedback to confirm the differentiation and reduce market uncertainty.",
+  ];
+
   return {
-    innovationScore: 90,
-    feasibilityScore: validation.feasibilityScore,
-    marketRelevanceScore: validation.marketRelevance,
-    technicalComplexityScore: 68,
-    successPotential: "Excellent",
-    recommendation: "Proceed with an MVP and focus on rapid prototyping for early user feedback.",
+    innovationScore: Number(innovationScore.toFixed(1)),
+    feasibilityScore: Number(feasibilityScore.toFixed(1)),
+    marketRelevanceScore: Number(marketRelevanceScore.toFixed(1)),
+    executionReadinessScore: Number(executionReadinessScore.toFixed(1)),
+    hackathonSuccess: {
+      level: hackathonLevel,
+      explanation: `Based on execution readiness, team coverage, and technical feasibility, this project is ${hackathonLevel.toLowerCase()} for hackathon delivery.`,
+    },
+    startupPotential: {
+      level: startupLevel,
+      explanation: `Given market signals, innovation differentiation, and feasibility, the startup potential is ${startupLevel.toLowerCase()}.`,
+    },
+    riskAnalysis: {
+      technicalRisks,
+      marketRisks,
+      teamRisks,
+    },
+    successProbability,
+    recommendations,
   };
 }
 
